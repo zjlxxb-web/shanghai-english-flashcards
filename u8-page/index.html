@@ -272,13 +272,14 @@
   .t-orange { background: #f7c79c; border-color: #edb080; color: #7a441f; }
 
   /* 多卡词卡：色块优先同一行，窄卡（多列布局）放不下时换行，避免溢出裁切 */
-  .word-panel .tiles { flex-wrap: wrap; gap: 5px; }
+  .word-panel .tiles { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; gap: 5px; }
   .word-panel .tile { min-width: 0; padding: 6px 5px 4px; flex: 0 0 auto; }
   .word-panel .tile b { font-size: 19px; }
   .word-panel .tile small { font-size: 9px; }
 
-  .word-meta { min-width: 0; flex: 1; text-align: left; }
-  .word-meta .en { font-family: var(--en); font-size: 24px; font-weight: 850; letter-spacing: -0.025em; margin: 0 0 1px; }
+  /* 单词区保持完整宽度，不被色块挤压；极窄时按词换行而非裁切 */
+  .word-meta { min-width: 0; flex: 0 0 auto; max-width: 100%; text-align: left; }
+  .word-meta .en { font-family: var(--en); font-size: 24px; font-weight: 850; letter-spacing: -0.025em; margin: 0 0 1px; overflow-wrap: break-word; }
   .word-meta .ipa { font-family: var(--en); font-size: 13px; color: var(--ink-soft); margin: 0; }
   .word-meta .zh { font-size: 14px; font-weight: 600; color: var(--ink-soft); margin: 3px 0 0; }
 
