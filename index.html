@@ -11,6 +11,55 @@
   <title>单词放学啦！ · 沪教英语闪卡</title>
   <link rel="icon" href="assets/comic/book.webp" type="image/webp">
   <link rel="stylesheet" href="style.css?v=20">
+  <style>
+    .review-entry {
+      display: inline-flex; align-items: center; gap: 12px;
+      margin-top: 14px; padding: 9px 16px 9px 10px;
+      border: 1.5px solid rgba(235,247,131,.65); border-radius: 14px;
+      background: rgba(255,255,255,.10); color: #fff; text-decoration: none;
+      transition: background .18s, transform .18s, border-color .18s;
+    }
+    .review-entry:hover { background: rgba(255,255,255,.20); border-color: #ebf783; transform: translateY(-2px); }
+    .review-entry-icon {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px;
+      background: #ebf783; color: #1d2547; font-weight: 900; font-size: 15px; letter-spacing: -.04em;
+    }
+    .review-entry-text { font-size: 14px; font-weight: 800; line-height: 1.25; }
+    .review-entry-text small { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: #d8dcf5; }
+    .review-entry-arrow { font-size: 26px; line-height: 1; color: #ebf783; font-weight: 400; }
+    .review-rail {
+      display: flex; align-items: center; gap: 9px;
+      margin-top: 10px; padding: 7px 9px;
+      border: 1px dashed #c7d0ff; border-radius: 11px;
+      background: #f5f7ff; color: #29429c; text-decoration: none;
+      font-size: 13px; font-weight: 800;
+      transition: background .18s, border-color .18s;
+    }
+    .review-rail:hover { background: #e8edff; border-color: #8fa4ee; }
+    .review-rail-icon {
+      display: grid; place-items: center; width: 25px; height: 25px; border-radius: 7px;
+      background: #526ae0; color: #fff; font-size: 11px; font-weight: 900; letter-spacing: -.04em;
+    }
+    .review-rail small { display: block; margin-top: 1px; font-size: 10px; font-weight: 650; color: #6b78a8; }
+    .review-rail-arrow { margin-left: auto; font-size: 20px; line-height: 1; color: #526ae0; }
+    .top-right { display: flex; align-items: center; gap: 10px; }
+    .review-top {
+      flex: 0 0 auto; padding: 8px 13px;
+      border: 1px solid #c7d0ff; border-radius: 100px;
+      background: #eef1ff; color: #29429c; text-decoration: none;
+      font-size: 12px; font-weight: 800; white-space: nowrap;
+      transition: background .18s, border-color .18s;
+    }
+    .review-top:hover { background: #dfe5ff; border-color: #8fa4ee; }
+    @media (max-width: 690px) {
+      .review-entry { width: 100%; margin-top: 12px; }
+      .review-entry-text { font-size: 13px; }
+      .review-rail { display: none; }
+      .top-right { gap: 8px; }
+      .top-right .grade { display: none; }
+      .review-top { padding: 7px 10px; font-size: 11px; }
+    }
+  </style>
   <script src="words.js?v=10" defer></script>
   <script src="critical.js?v=5" defer></script>
   <script src="app.js?v=48" defer></script>
@@ -22,7 +71,10 @@
         <span class="brand-icon" aria-hidden="true">Aa</span>
         <span>单词放学啦！<small>WORD CLUB</small></span>
       </a>
-      <span class="grade">沪教版 · 一年级上册</span>
+      <div class="top-right">
+        <a class="review-top" href="u8-page/index.html?unit=u8">整理卷复习</a>
+        <span class="grade">沪教版 · 一年级上册</span>
+      </div>
     </div>
   </header>
   <main class="wrap">
@@ -30,6 +82,11 @@
       <div class="hero-copy">
         <h1 id="page-title">我的英语<span>闪卡</span></h1>
         <p class="intro">看图认单词，点一下听发音。</p>
+        <a class="review-entry" href="u8-page/index.html?unit=u8">
+          <span class="review-entry-icon" aria-hidden="true">Aa</span>
+          <span class="review-entry-text">整理卷复习<small>单词 · 词组 · 句子，看图认读</small></span>
+          <span class="review-entry-arrow" aria-hidden="true">›</span>
+        </a>
       </div>
       <div class="hero-art" aria-hidden="true">
         <span class="orbit"></span><span class="hero-spark spark-a">✦</span><span class="hero-spark spark-b">✧</span>
@@ -43,6 +100,11 @@
       <aside class="rail">
         <h2 id="lessons-title">课程目录</h2>
         <nav id="lesson-list" aria-labelledby="lessons-title"></nav>
+        <a class="review-rail" href="u8-page/index.html?unit=u8">
+          <span class="review-rail-icon" aria-hidden="true">Aa</span>
+          <span>整理卷复习<small>单词 · 词组 · 句子</small></span>
+          <span class="review-rail-arrow" aria-hidden="true">›</span>
+        </a>
         <details class="mobile-lessons" id="lesson-picker">
           <summary id="lesson-picker-summary" aria-labelledby="lesson-picker-label lesson-current">
             <span id="lesson-picker-label" class="setting-label">选择课程</span>

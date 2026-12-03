@@ -1,0 +1,485 @@
+{
+  "version": 1,
+  "voices": {
+    "uk": "en-GB-SoniaNeural",
+    "us": "en-US-JennyNeural"
+  },
+  "units": [
+    "u8"
+  ],
+  "entries": {
+    "bird": {
+      "en": "bird",
+      "uk": {
+        "file": "bird.mp3",
+        "bytes": 7296
+      },
+      "us": {
+        "file": "bird.mp3",
+        "bytes": 6336
+      }
+    },
+    "hill": {
+      "en": "hill",
+      "uk": {
+        "file": "hill.mp3",
+        "bytes": 6720
+      },
+      "us": {
+        "file": "hill.mp3",
+        "bytes": 6336
+      }
+    },
+    "two": {
+      "en": "two",
+      "uk": {
+        "file": "two.mp3",
+        "bytes": 7296
+      },
+      "us": {
+        "file": "two.mp3",
+        "bytes": 6144
+      }
+    },
+    "little": {
+      "en": "little",
+      "uk": {
+        "file": "little.mp3",
+        "bytes": 6624
+      },
+      "us": {
+        "file": "little.mp3",
+        "bytes": 8928
+      }
+    },
+    "sit": {
+      "en": "sit",
+      "uk": {
+        "file": "sit.mp3",
+        "bytes": 6192
+      },
+      "us": {
+        "file": "sit.mp3",
+        "bytes": 9216
+      }
+    },
+    "on": {
+      "en": "on",
+      "uk": {
+        "file": "on.mp3",
+        "bytes": 5328
+      },
+      "us": {
+        "file": "on.mp3",
+        "bytes": 8352
+      }
+    },
+    "one": {
+      "en": "one",
+      "uk": {
+        "file": "one.mp3",
+        "bytes": 8256
+      },
+      "us": {
+        "file": "one.mp3",
+        "bytes": 6720
+      }
+    },
+    "named": {
+      "en": "named",
+      "uk": {
+        "file": "named.mp3",
+        "bytes": 6480
+      },
+      "us": {
+        "file": "named.mp3",
+        "bytes": 8496
+      }
+    },
+    "fly": {
+      "en": "fly",
+      "uk": {
+        "file": "fly.mp3",
+        "bytes": 6048
+      },
+      "us": {
+        "file": "fly.mp3",
+        "bytes": 9360
+      }
+    },
+    "away": {
+      "en": "away",
+      "uk": {
+        "file": "away.mp3",
+        "bytes": 6336
+      },
+      "us": {
+        "file": "away.mp3",
+        "bytes": 8784
+      }
+    },
+    "come": {
+      "en": "come",
+      "uk": {
+        "file": "come.mp3",
+        "bytes": 5472
+      },
+      "us": {
+        "file": "come.mp3",
+        "bytes": 8496
+      }
+    },
+    "back": {
+      "en": "back",
+      "uk": {
+        "file": "back.mp3",
+        "bytes": 5616
+      },
+      "us": {
+        "file": "back.mp3",
+        "bytes": 8928
+      }
+    },
+    "blackbird": {
+      "en": "blackbird",
+      "uk": {
+        "file": "blackbird.mp3",
+        "bytes": 8064
+      },
+      "us": {
+        "file": "blackbird.mp3",
+        "bytes": 9792
+      }
+    },
+    "flap": {
+      "en": "flap",
+      "uk": {
+        "file": "flap.mp3",
+        "bytes": 6336
+      },
+      "us": {
+        "file": "flap.mp3",
+        "bytes": 9216
+      }
+    },
+    "wing": {
+      "en": "wing",
+      "uk": {
+        "file": "wing.mp3",
+        "bytes": 5616
+      },
+      "us": {
+        "file": "wing.mp3",
+        "bytes": 8640
+      }
+    },
+    "you": {
+      "en": "you",
+      "uk": {
+        "file": "you.mp3",
+        "bytes": 5472
+      },
+      "us": {
+        "file": "you.mp3",
+        "bytes": 8640
+      }
+    },
+    "can": {
+      "en": "can",
+      "uk": {
+        "file": "can.mp3",
+        "bytes": 5616
+      },
+      "us": {
+        "file": "can.mp3",
+        "bytes": 8496
+      }
+    },
+    "do": {
+      "en": "do",
+      "uk": {
+        "file": "do.mp3",
+        "bytes": 5760
+      },
+      "us": {
+        "file": "do.mp3",
+        "bytes": 8784
+      }
+    },
+    "too": {
+      "en": "too",
+      "uk": {
+        "file": "too.mp3",
+        "bytes": 5616
+      },
+      "us": {
+        "file": "too.mp3",
+        "bytes": 8640
+      }
+    },
+    "high": {
+      "en": "high",
+      "uk": {
+        "file": "high.mp3",
+        "bytes": 5760
+      },
+      "us": {
+        "file": "high.mp3",
+        "bytes": 8496
+      }
+    },
+    "your": {
+      "en": "your",
+      "uk": {
+        "file": "your.mp3",
+        "bytes": 5472
+      },
+      "us": {
+        "file": "your.mp3",
+        "bytes": 8640
+      }
+    },
+    "my": {
+      "en": "my",
+      "uk": {
+        "file": "my.mp3",
+        "bytes": 7104
+      },
+      "us": {
+        "file": "my.mp3",
+        "bytes": 5952
+      }
+    },
+    "let": {
+      "en": "let",
+      "uk": {
+        "file": "let.mp3",
+        "bytes": 6048
+      },
+      "us": {
+        "file": "let.mp3",
+        "bytes": 9072
+      }
+    },
+    "me": {
+      "en": "me",
+      "uk": {
+        "file": "me.mp3",
+        "bytes": 6336
+      },
+      "us": {
+        "file": "me.mp3",
+        "bytes": 5952
+      }
+    },
+    "try": {
+      "en": "try",
+      "uk": {
+        "file": "try.mp3",
+        "bytes": 6048
+      },
+      "us": {
+        "file": "try.mp3",
+        "bytes": 8784
+      }
+    },
+    "job": {
+      "en": "job",
+      "uk": {
+        "file": "job.mp3",
+        "bytes": 5616
+      },
+      "us": {
+        "file": "job.mp3",
+        "bytes": 8352
+      }
+    },
+    "jack": {
+      "en": "Jack",
+      "uk": {
+        "file": "jack.mp3",
+        "bytes": 5616
+      },
+      "us": {
+        "file": "jack.mp3",
+        "bytes": 9072
+      }
+    },
+    "jill": {
+      "en": "Jill",
+      "uk": {
+        "file": "jill.mp3",
+        "bytes": 5904
+      },
+      "us": {
+        "file": "jill.mp3",
+        "bytes": 8640
+      }
+    },
+    "have-a-go": {
+      "en": "have a go",
+      "uk": {
+        "file": "have-a-go.mp3",
+        "bytes": 7344
+      },
+      "us": {
+        "file": "have-a-go.mp3",
+        "bytes": 10224
+      }
+    },
+    "fly-away": {
+      "en": "fly away",
+      "uk": {
+        "file": "fly-away.mp3",
+        "bytes": 10560
+      },
+      "us": {
+        "file": "fly-away.mp3",
+        "bytes": 8832
+      }
+    },
+    "come-back": {
+      "en": "come back",
+      "uk": {
+        "file": "come-back.mp3",
+        "bytes": 9216
+      },
+      "us": {
+        "file": "come-back.mp3",
+        "bytes": 7296
+      }
+    },
+    "flap-wings": {
+      "en": "flap wings",
+      "uk": {
+        "file": "flap-wings.mp3",
+        "bytes": 11136
+      },
+      "us": {
+        "file": "flap-wings.mp3",
+        "bytes": 11712
+      }
+    },
+    "two-little-blackbirds": {
+      "en": "two little blackbirds",
+      "uk": {
+        "file": "two-little-blackbirds.mp3",
+        "bytes": 11808
+      },
+      "us": {
+        "file": "two-little-blackbirds.mp3",
+        "bytes": 13248
+      }
+    },
+    "sit-on-a-hill": {
+      "en": "sit on a hill",
+      "uk": {
+        "file": "sit-on-a-hill.mp3",
+        "bytes": 9072
+      },
+      "us": {
+        "file": "sit-on-a-hill.mp3",
+        "bytes": 11376
+      }
+    },
+    "too-high": {
+      "en": "too high",
+      "uk": {
+        "file": "too-high.mp3",
+        "bytes": 7200
+      },
+      "us": {
+        "file": "too-high.mp3",
+        "bytes": 9936
+      }
+    },
+    "act-out-the-story": {
+      "en": "act out the story",
+      "uk": {
+        "file": "act-out-the-story.mp3",
+        "bytes": 10224
+      },
+      "us": {
+        "file": "act-out-the-story.mp3",
+        "bytes": 12240
+      }
+    },
+    "you-can-do-it": {
+      "en": "You can do it!",
+      "uk": {
+        "file": "you-can-do-it.mp3",
+        "bytes": 8352
+      },
+      "us": {
+        "file": "you-can-do-it.mp3",
+        "bytes": 11088
+      }
+    },
+    "its-time-to-fly": {
+      "en": "It’s time to fly.",
+      "uk": {
+        "file": "its-time-to-fly.mp3",
+        "bytes": 9936
+      },
+      "us": {
+        "file": "its-time-to-fly.mp3",
+        "bytes": 12528
+      }
+    },
+    "its-too-high": {
+      "en": "It’s too high.",
+      "uk": {
+        "file": "its-too-high.mp3",
+        "bytes": 8640
+      },
+      "us": {
+        "file": "its-too-high.mp3",
+        "bytes": 11232
+      }
+    },
+    "flap-your-wings-ready": {
+      "en": "Flap your wings. Ready?",
+      "uk": {
+        "file": "flap-your-wings-ready.mp3",
+        "bytes": 15120
+      },
+      "us": {
+        "file": "flap-your-wings-ready.mp3",
+        "bytes": 20592
+      }
+    },
+    "flap-my-wings-hooray": {
+      "en": "Flap my wings. Hooray!",
+      "uk": {
+        "file": "flap-my-wings-hooray.mp3",
+        "bytes": 14688
+      },
+      "us": {
+        "file": "flap-my-wings-hooray.mp3",
+        "bytes": 21168
+      }
+    },
+    "let-me-try": {
+      "en": "Let me try.",
+      "uk": {
+        "file": "let-me-try.mp3",
+        "bytes": 8640
+      },
+      "us": {
+        "file": "let-me-try.mp3",
+        "bytes": 10800
+      }
+    },
+    "good-job": {
+      "en": "Good job!",
+      "uk": {
+        "file": "good-job.mp3",
+        "bytes": 6768
+      },
+      "us": {
+        "file": "good-job.mp3",
+        "bytes": 9504
+      }
+    }
+  }
+}
