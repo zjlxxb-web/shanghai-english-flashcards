@@ -116,6 +116,17 @@
     font-size: 15px;
   }
 
+  .home-link {
+    flex: 0 0 auto; align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--card); color: var(--accent-dark);
+    font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(96,74,45,0.08); transition: 0.18s ease;
+  }
+  .home-link:hover { border-color: var(--accent); background: #fff6e8; transform: translateY(-1px); }
+  .home-link span { font-size: 19px; line-height: 1; }
+
   /* ---------- Nav ---------- */
   nav {
     position: sticky;
@@ -439,6 +450,9 @@
     .eyebrow { font-size: 11px; letter-spacing: 0.12em; }
     h1 { font-size: 27px; margin: 6px 0 4px; }
     .subtitle { font-size: 12px; }
+    .home-link { padding: 7px 11px; font-size: 12px; }
+    .home-link span { font-size: 17px; }
+    .unit-switcher select { font-size: 12px; padding: 6px 26px 6px 10px; }
     nav { padding: 8px 0; gap: 8px; margin-bottom: 14px; }
     nav a, nav button { font-size: 12px; padding: 6px 10px; }
     .nav-links {
@@ -478,8 +492,15 @@
     section { break-before: page; }
   }
 
-  .unit-switcher { display: inline-flex; flex-wrap: wrap; gap: 6px; }
-  .unit-switcher a.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .unit-switcher { display: inline-flex; align-items: center; }
+  .unit-switcher select {
+    font-family: var(--sans); font-size: 13px; font-weight: 800; color: var(--accent-dark);
+    border: 1px solid var(--accent); background: var(--card);
+    padding: 7px 28px 7px 12px; border-radius: 999px; cursor: pointer;
+    appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b5573d' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 11px center;
+  }
   .nav-tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
   .accent-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--card); }
   .accent-toggle button {
@@ -531,20 +552,21 @@
   }
   .single-copy {
     position: relative; display: flex; flex-direction: column; justify-content: center;
-    gap: 8px; padding: 20px 84px 20px 22px; text-align: center;
+    gap: 8px; padding: 18px 20px 18px; text-align: right;
   }
-  .single-text { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 0; }
+  .single-text { display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 14px; min-width: 0; }
+  .single-text .tiles { flex: 0 0 auto; justify-content: flex-end; }
+  .single-meta { min-width: 0; }
   .single-copy .en { font-family: var(--en); font-size: clamp(28px, 5vw, 40px); font-weight: 800; margin: 0; line-height: 1.16; overflow-wrap: anywhere; }
   .single-copy .ipa { font-family: var(--en); font-size: 14px; color: var(--ink-soft); margin: 0; }
-  .single-copy .zh { font-family: var(--serif); font-size: 18px; color: var(--ink-soft); margin: 0; }
+  .single-copy .zh { font-family: var(--serif); font-size: 18px; color: var(--ink-soft); margin: 2px 0 0; }
   .single-copy .zh.hidden { visibility: hidden; }
-  .single-copy .tiles { justify-content: center; }
   .single-copy .tile b { font-size: 18px; }
   .single-copy .tile small { font-size: 10px; }
   .single-speak {
-    position: absolute; top: 50%; right: 14px; transform: translateY(-50%);
+    position: absolute; bottom: 12px; left: 12px;
     display: flex; align-items: center; justify-content: center; gap: 5px;
-    width: 66px; height: 52px; border-radius: 14px;
+    width: 66px; height: 48px; border-radius: 12px;
     background: #f6dc9a; border: 1px solid #e5c273; color: #6b4d18;
     font-family: var(--sans); font-size: 12px; font-weight: 800; cursor: pointer;
     transition: background 0.15s ease;
@@ -552,9 +574,12 @@
   .single-speak svg { width: 19px; height: 19px; fill: currentColor; }
   .single-speak:hover { background: #efcb83; }
   .single-hide {
-    position: absolute; right: 14px; bottom: 12px; background: transparent; border: 0;
-    font-family: var(--sans); font-size: 11px; color: var(--ink-soft); cursor: pointer; padding: 2px;
+    position: absolute; right: 12px; bottom: 12px;
+    background: rgba(255,250,240,0.92); border: 1px solid var(--line); border-radius: 999px;
+    font-family: var(--sans); font-size: 11px; font-weight: 700; color: var(--ink-soft);
+    cursor: pointer; padding: 7px 11px;
   }
+  .single-hide:hover { color: var(--accent-dark); border-color: var(--accent); }
   .single-hide:hover { color: var(--accent-dark); }
   .deck-bar { display: grid; grid-template-columns: 46px 1fr 46px; gap: 10px; align-items: center; margin: 2px auto 0; }
   .deck-nav {
@@ -590,19 +615,21 @@
     .single-pic { aspect-ratio: auto; height: auto; min-height: 0; }
     .single-pic img { object-fit: contain; }
     .single-badge { width: 34px; height: 34px; top: 10px; left: 10px; font-size: 14px; }
-    .single-copy { padding: 12px 74px 12px; min-height: 112px; gap: 6px; text-align: center; }
-    .single-copy .en { font-size: clamp(28px, 9vw, 42px); }
+    .single-copy { padding: 12px 14px 10px; min-height: 96px; gap: 4px; text-align: right; }
+    .single-text { justify-content: flex-end; gap: 10px; }
+    .single-text .tiles { justify-content: flex-end; gap: 5px; }
+    .single-copy .en { font-size: clamp(26px, 8vw, 38px); }
     .single-copy .ipa { font-size: 13px; }
-    .single-copy .zh { font-size: 17px; margin-top: 2px; }
-    .single-copy .tiles { justify-content: center; margin-bottom: 2px; }
-    .single-copy .tile { min-width: 42px; padding: 6px 6px 4px; }
-    .single-copy .tile b { font-size: 18px; }
+    .single-copy .zh { font-size: 16px; margin-top: 1px; }
+    .single-copy .tile { min-width: 38px; padding: 5px 5px 3px; }
+    .single-copy .tile b { font-size: 17px; }
+    .single-copy .tile small { font-size: 9px; }
     .single-speak {
-      width: 56px; height: 50px; top: 50%; right: 10px;
-      flex-direction: column; gap: 1px; transform: translateY(-50%);
+      width: 58px; height: 46px; bottom: 10px; left: 10px;
+      flex-direction: column; gap: 1px;
     }
-    .single-speak svg { width: 18px; height: 18px; }
-    .single-hide { right: 10px; bottom: 6px; }
+    .single-speak svg { width: 17px; height: 17px; }
+    .single-hide { right: 10px; bottom: 10px; padding: 6px 9px; font-size: 10px; }
     .deck-bar { display: grid; grid-template-columns: 46px 1fr 46px; gap: 10px; margin: 8px 0 0; }
     .deck-center { gap: 2px; }
     body.single-mode footer { display: none; }
@@ -618,13 +645,13 @@
       <h1><span class="unit" id="unitLabel">Unit 8</span> 整理卷</h1>
       <p class="subtitle" id="unitSubtitle">看图认读 · 听音跟读 · 快乐复习</p>
     </div>
+    <a class="home-link" href="../index.html">闪卡首页 <span aria-hidden="true">›</span></a>
   </div>
 </header>
 
 <div class="wrap">
   <nav>
     <div class="nav-links">
-      <a href="../index.html">← 闪卡首页</a>
       <span id="unitSwitcher" class="unit-switcher"></span>
       <span id="groupNav" class="nav-links"></span>
     </div>
@@ -681,9 +708,17 @@
   document.title = unit.title + " · 看图认读";
   document.getElementById("pageFooter").textContent = unit.title + " · 图文版 · 点击“朗读”可听发音";
 
-  document.getElementById("unitSwitcher").innerHTML = DATA.units.map(function (u) {
-    return '<a href="?unit=' + u.id + '"' + (u.id === unit.id ? ' class="active"' : '') + '>' + u.label + '</a>';
-  }).join("");
+  var unitSwitcher = document.getElementById("unitSwitcher");
+  unitSwitcher.innerHTML = '<select id="unitSelect" aria-label="选择单元">' +
+    DATA.units.map(function (u) {
+      return '<option value="' + u.id + '"' + (u.id === unit.id ? ' selected' : '') + '>' + esc(u.label) + '</option>';
+    }).join("") +
+    '</select>';
+  unitSwitcher.querySelector("select").addEventListener("change", function (e) {
+    var url = new URL(window.location.href);
+    url.searchParams.set("unit", e.target.value);
+    window.location.href = url.toString();
+  });
 
   var cnNo = ["一", "二", "三", "四", "五"];
   document.getElementById("groupNav").innerHTML = unit.groups.map(function (g, i) {
@@ -782,19 +817,21 @@
     return '<div class="slide" data-index="' + index + '" data-group="' + entry.group.key + '">' +
       '<article class="single-card" data-card>' +
         '<div class="single-pic">' + imgTag(item, index < 3) +
-          '<span class="single-badge">' + (item.no || index + 1) + '</span></div>' +
-        '<div class="single-copy">' +
-          '<div class="single-text">' +
-            (isWord ? '<div class="tiles">' + tilesHTML(item) + '</div>' : '') +
-            '<p class="en">' + text + '</p>' +
-            (item.ipa ? '<p class="ipa">' + esc(item.ipa) + '</p>' : '') +
-            '<p class="zh">' + esc(item.zh) + '</p>' +
-          '</div>' +
+          '<span class="single-badge">' + (item.no || index + 1) + '</span>' +
           '<button type="button" class="single-speak speak" data-text="' + text + '" data-key="' + key + '" aria-label="朗读">' +
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>' +
             '<span>朗读</span>' +
           '</button>' +
-          '<button type="button" class="single-hide hidezh">隐藏释义</button>' +
+          '<button type="button" class="single-hide hidezh">隐藏释义</button></div>' +
+        '<div class="single-copy">' +
+          '<div class="single-text">' +
+            (isWord ? '<div class="tiles">' + tilesHTML(item) + '</div>' : '') +
+            '<div class="single-meta">' +
+              '<p class="en">' + text + '</p>' +
+              (item.ipa ? '<p class="ipa">' + esc(item.ipa) + '</p>' : '') +
+              '<p class="zh">' + esc(item.zh) + '</p>' +
+            '</div>' +
+          '</div>' +
         '</div>' +
       '</article></div>';
   }
