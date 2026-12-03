@@ -274,9 +274,9 @@
   .tiles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
   .tile {
-    min-width: 46px;
+    min-width: 48px;
     padding: 8px 6px 6px;
-    border-radius: 12px;
+    border-radius: 5px;
     text-align: center;
     border: 1px solid;
     line-height: 1.15;
@@ -285,7 +285,7 @@
   .tile b {
     display: block;
     font-family: var(--en);
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 800;
   }
 
@@ -561,8 +561,8 @@
   .single-copy .ipa { font-family: var(--en); font-size: 14px; color: var(--ink-soft); margin: 0; }
   .single-copy .zh { font-family: var(--serif); font-size: 18px; color: var(--ink-soft); margin: 2px 0 0; }
   .single-copy .zh.hidden { visibility: hidden; }
-  .single-copy .tile b { font-size: 18px; }
-  .single-copy .tile small { font-size: 10px; }
+  .single-copy .tile b { font-size: 24px; }
+  .single-copy .tile small { font-size: 11px; }
   .single-speak {
     position: absolute; bottom: 12px; left: 12px;
     display: flex; align-items: center; justify-content: center; gap: 5px;
@@ -575,9 +575,11 @@
   .single-speak:hover { background: #efcb83; }
   .single-hide {
     position: absolute; right: 12px; bottom: 12px;
-    background: rgba(255,250,240,0.92); border: 1px solid var(--line); border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 48px; padding: 0 12px;
+    background: rgba(255,250,240,0.92); border: 1px solid var(--line); border-radius: 12px;
     font-family: var(--sans); font-size: 11px; font-weight: 700; color: var(--ink-soft);
-    cursor: pointer; padding: 7px 11px;
+    cursor: pointer;
   }
   .single-hide:hover { color: var(--accent-dark); border-color: var(--accent); }
   .single-hide:hover { color: var(--accent-dark); }
@@ -622,17 +624,17 @@
     .single-copy .ipa { font-size: 13px; }
     .single-copy .zh { font-size: 16px; margin-top: 1px; }
     .single-copy .tile {
-      min-width: 42px; padding: 6px 6px 5px;
+      min-width: 46px; padding: 6px 6px 5px; border-radius: 5px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
-    .single-copy .tile b { font-size: 19px; }
-    .single-copy .tile small { font-size: 10px; margin-top: 3px; }
+    .single-copy .tile b { font-size: 24px; }
+    .single-copy .tile small { font-size: 11px; margin-top: 3px; }
     .single-speak {
       width: 58px; height: 46px; bottom: 10px; left: 10px;
       flex-direction: column; gap: 1px;
     }
     .single-speak svg { width: 17px; height: 17px; }
-    .single-hide { right: 10px; bottom: 10px; padding: 6px 9px; font-size: 10px; }
+    .single-hide { right: 10px; bottom: 10px; height: 46px; padding: 0 10px; font-size: 10px; border-radius: 12px; }
     .deck-bar { display: grid; grid-template-columns: 46px 1fr 46px; gap: 10px; margin: 8px 0 0; }
     .deck-center { gap: 2px; }
     body.single-mode footer { display: none; }
