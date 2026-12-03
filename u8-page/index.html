@@ -1226,7 +1226,7 @@
     window.addEventListener(evt, function () {
       warmInteracting = true;
       clearTimeout(warmResumeTimer);
-      warmResumeTimer = setTimeout(function () { warmInteracting = false; warmSectionsIdle(); }, 1500);
+      warmResumeTimer = setTimeout(function () { warmInteracting = false; warmSectionsIdle(); }, 4000);
     }, { passive: true });
   });
   var warmResumeTimer = null;
