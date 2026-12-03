@@ -554,9 +554,9 @@
     position: relative; display: flex; flex-direction: column; justify-content: center;
     gap: 8px; padding: 18px 20px 18px; text-align: right;
   }
-  .single-text { display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 14px; min-width: 0; }
-  .single-text .tiles { flex: 0 0 auto; justify-content: flex-end; }
-  .single-meta { min-width: 0; }
+  .single-text { display: flex; flex-direction: row; align-items: stretch; justify-content: space-between; gap: 14px; width: 100%; min-width: 0; }
+  .single-text .tiles { flex: 0 0 auto; display: flex; align-items: center; justify-content: flex-start; }
+  .single-meta { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
   .single-copy .en { font-family: var(--en); font-size: clamp(28px, 5vw, 40px); font-weight: 800; margin: 0; line-height: 1.16; overflow-wrap: anywhere; }
   .single-copy .ipa { font-family: var(--en); font-size: 14px; color: var(--ink-soft); margin: 0; }
   .single-copy .zh { font-family: var(--serif); font-size: 18px; color: var(--ink-soft); margin: 2px 0 0; }
@@ -616,14 +616,17 @@
     .single-pic img { object-fit: contain; }
     .single-badge { width: 34px; height: 34px; top: 10px; left: 10px; font-size: 14px; }
     .single-copy { padding: 12px 14px 10px; min-height: 96px; gap: 4px; text-align: right; }
-    .single-text { justify-content: flex-end; gap: 10px; }
-    .single-text .tiles { justify-content: flex-end; gap: 5px; }
+    .single-text { justify-content: space-between; gap: 10px; align-items: stretch; }
+    .single-text .tiles { justify-content: flex-start; align-items: stretch; gap: 6px; }
     .single-copy .en { font-size: clamp(26px, 8vw, 38px); }
     .single-copy .ipa { font-size: 13px; }
     .single-copy .zh { font-size: 16px; margin-top: 1px; }
-    .single-copy .tile { min-width: 38px; padding: 5px 5px 3px; }
-    .single-copy .tile b { font-size: 17px; }
-    .single-copy .tile small { font-size: 9px; }
+    .single-copy .tile {
+      min-width: 42px; padding: 6px 6px 5px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .single-copy .tile b { font-size: 19px; }
+    .single-copy .tile small { font-size: 10px; margin-top: 3px; }
     .single-speak {
       width: 58px; height: 46px; bottom: 10px; left: 10px;
       flex-direction: column; gap: 1px;
@@ -859,10 +862,12 @@
     updateCounter();
   }
 
-  function goTo(i) {
+  function goTo(i, instant) {
     i = Math.max(0, Math.min(flat.length - 1, i));
     var el = deck.children[i];
-    if (el) el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    if (el) {
+      el.scrollIntoView({ behavior: instant ? "auto" : "smooth", inline: "center", block: "nearest" });
+    }
     currentIndex = i;
     updateCounter();
   }
@@ -963,7 +968,7 @@
     var link = e.target.closest("a[data-group]");
     if (link && view === "single") {
       e.preventDefault();
-      goTo(groupStart[link.dataset.group] || 0);
+      goTo(groupStart[link.dataset.group] || 0, true);
     }
   });
 
