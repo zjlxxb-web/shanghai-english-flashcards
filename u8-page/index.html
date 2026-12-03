@@ -1198,15 +1198,18 @@
 
   /* 后台空闲预热：逐个单元预先构建 sections DOM 缓存（detach 状态，不挂载/不布局），
      让首次切到任意单元也直接命中缓存，不再卡在 innerHTML 全量构建。
-     - 页面加载时跑一次；之后每次切单元自动补跑（switchUnit 内调用），补齐尚未缓存的单元。
+     - 首屏稳定后（load + 延时）才启动，避免抢占首次渲染主线程导致首屏慢。
+     - 之后每次切单元自动补跑（switchUnit 内调用），补齐尚未缓存的单元。
      - 只处理「非当前单元且未缓存」者，用 warmRunning 防重入，重复调用几乎零成本。
      - 每次 idle 只建一个单元，避免一次性长任务影响交互。 */
   var warmRunning = false;
+  var warmInteracting = false; /* 用户正在交互时不预热，避免抢主线程 */
+  var warmIdle = window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 50; } }); }, 240); };
   function warmSectionsIdle() {
     if (warmRunning) return;
     warmRunning = true;
-    var kick = window.requestIdleCallback || function (f) { return setTimeout(f, 240); };
-    function step() {
+    function step(deadline) {
+      if (warmInteracting) { warmRunning = false; return; } /* 交互打断，交给后续切换补跑 */
       var next = null;
       for (var i = 0; i < DATA.units.length; i++) {
         var u = DATA.units[i];
@@ -1214,11 +1217,24 @@
       }
       if (!next) { warmRunning = false; return; }
       sectionsCache[next.id] = buildSectionsNodes(next);
-      kick(step, { timeout: 1200 });
+      warmIdle(step, { timeout: 400 });
     }
-    kick(step, { timeout: 1500 });
+    warmIdle(step, { timeout: 400 });
   }
-  warmSectionsIdle();
+  /* 用户一旦滚动/触摸/点击，暂停后台预热（首屏交互优先）；空闲后再恢复 */
+  ["scroll", "touchstart", "pointerdown", "keydown"].forEach(function (evt) {
+    window.addEventListener(evt, function () {
+      warmInteracting = true;
+      clearTimeout(warmResumeTimer);
+      warmResumeTimer = setTimeout(function () { warmInteracting = false; warmSectionsIdle(); }, 1500);
+    }, { passive: true });
+  });
+  var warmResumeTimer = null;
+  /* 首屏关键渲染完成后，用 requestIdleCallback 让浏览器挑真正空闲时机启动 */
+  (function scheduleWarm() {
+    var start = function () { warmIdle(warmSectionsIdle, { timeout: 600 }); };
+    setTimeout(start, 1500);
+  })();
 })();
 </script>
 </body>
