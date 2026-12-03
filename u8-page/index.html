@@ -752,11 +752,13 @@
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   }
-  function imgTag(item, eager) {
+  function imgTag(item, eager, thumb) {
     var base = DATA.imageBase;
+    /* 多卡网格用 320px 缩略图（卡片仅 ~286px，解码面积省 84%）；单卡滑动用 720px 大图 */
+    var webp = (thumb ? "thumb/" : "webp/") + item.id + ".webp";
     return '<picture>' +
-      '<source type="image/webp" srcset="' + base + 'webp/' + item.id + '.webp" />' +
-      '<img src="' + base + item.id + '.png" alt="' + esc(item.en) + '" loading="' +
+      '<source type="image/webp" srcset="' + base + webp + '" />' +
+      '<img src="' + base + (thumb ? webp : item.id + ".png") + '" alt="' + esc(item.en) + '" loading="' +
         (eager ? 'eager' : 'lazy') + '" decoding="async" />' +
       '</picture>';
   }
@@ -778,7 +780,7 @@
   }
   function wordCardHTML(item, index) {
     return '<article class="word-card" data-card>' +
-      '<div class="word-pic">' + imgTag(item) + '<div class="badge">' + (item.no || index + 1) + '</div></div>' +
+      '<div class="word-pic">' + imgTag(item, false, true) + '<div class="badge">' + (item.no || index + 1) + '</div></div>' +
       '<div class="word-panel">' +
         '<div class="word-panel-top">' +
           '<div class="tiles">' + tilesHTML(item) + '</div>' +
@@ -793,7 +795,7 @@
   }
   function cardHTML(item, index) {
     return '<article class="card" data-card>' +
-      '<div class="pic">' + imgTag(item) + '<div class="badge">' + (index + 1) + '</div></div>' +
+      '<div class="pic">' + imgTag(item, false, true) + '<div class="badge">' + (index + 1) + '</div></div>' +
       '<div class="body">' +
         '<p class="en">' + esc(item.en) + '</p>' +
         '<p class="zh">' + esc(item.zh) + '</p>' +
