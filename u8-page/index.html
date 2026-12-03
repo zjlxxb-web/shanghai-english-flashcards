@@ -144,6 +144,7 @@
   }
 
   .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .group-nav { display: flex; flex-wrap: wrap; gap: 8px; }
 
   nav a, nav button {
     font-family: var(--sans);
@@ -457,10 +458,12 @@
     nav a, nav button { font-size: 12px; padding: 6px 10px; }
     .nav-links {
       flex-wrap: nowrap; overflow-x: auto; width: 100%;
+      justify-content: space-between;
       padding-bottom: 2px; scrollbar-width: none;
     }
     .nav-links::-webkit-scrollbar { display: none; }
     .nav-links > * { flex: 0 0 auto; }
+    .group-nav { flex-wrap: nowrap; gap: 6px; }
     .nav-tools { width: 100%; margin-left: 0; justify-content: space-between; }
     section { margin-top: 26px; }
     .section-head { gap: 10px; margin-bottom: 12px; padding-bottom: 9px; }
@@ -665,7 +668,7 @@
   <nav>
     <div class="nav-links">
       <span id="unitSwitcher" class="unit-switcher"></span>
-      <span id="groupNav" class="nav-links"></span>
+      <span id="groupNav" class="group-nav"></span>
     </div>
     <div class="nav-tools">
       <span class="view-toggle" role="group" aria-label="卡片视图">
