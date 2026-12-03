@@ -445,12 +445,13 @@
     .section-head h2 { font-size: 20px; }
     .section-head p { font-size: 11px; }
     .section-no { width: 36px; height: 36px; font-size: 16px; border-radius: 10px; }
-    .words .grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+    /* 手机端统一 2 列：避免 1 列把页面拉到 1.8 万像素，滚动/布局/图片解码都跟着变重 */
+    .words .grid, .phrases .grid, .sentences .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
     /* 窄卡（含两列布局）：色块与文字各占一行，避免长单词/色块溢出被裁 */
     .word-panel-top { flex-direction: column; align-items: stretch; gap: 8px; }
     .word-meta .en { overflow-wrap: break-word; }
-    .phrases .grid { grid-template-columns: 1fr; gap: 10px; }
-    .sentences .grid { grid-template-columns: 1fr; gap: 10px; }
     .sentences .card { grid-template-columns: 1fr; }
     .sentences .pic { aspect-ratio: 1 / 1; height: auto; min-height: 0; }
     .sentences .body { padding: 12px 14px; }
