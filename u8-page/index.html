@@ -802,8 +802,12 @@
   }
 
   var sectionsDirty = false; /* 单张模式下切单元不重建隐藏的多张网格，标记待切回多张时再渲染 */
-  function renderSections() {
-    sections.innerHTML = unit.groups.map(function (g) {
+  /* 单元级 DOM 缓存：切走时把整棵节点树 detach 保存，切回时直接挂载复用，
+     避免重复 innerHTML 构建/解析（u6/u7 各 53 卡，全量重建是切单元卡顿主因） */
+  var sectionsCache = {};   /* unitId -> 节点数组 */
+  var sectionsMounted = null; /* 当前挂载在 #sections 的 unitId */
+  function buildSectionsNodes(u) {
+    var html = u.groups.map(function (g) {
       var cards = g.key === "words"
         ? g.items.map(wordCardHTML).join("")
         : g.items.map(cardHTML).join("");
@@ -815,6 +819,25 @@
         '<div class="grid">' + cards + '</div>' +
         '</section>';
     }).join("");
+    var tmp = document.createElement("div");
+    tmp.innerHTML = html;
+    var arr = [];
+    while (tmp.firstChild) arr.push(tmp.removeChild(tmp.firstChild));
+    return arr;
+  }
+  function renderSections() {
+    if (sectionsMounted && sectionsMounted !== unit.id) {
+      var stash = [];
+      while (sections.firstChild) stash.push(sections.removeChild(sections.firstChild));
+      sectionsCache[sectionsMounted] = stash;
+    }
+    if (sectionsMounted === unit.id && sections.firstChild) return; /* 已是当前单元，免重挂 */
+    if (!sectionsCache[unit.id]) sectionsCache[unit.id] = buildSectionsNodes(unit);
+    var nodes = sectionsCache[unit.id];
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < nodes.length; i++) frag.appendChild(nodes[i]);
+    sections.appendChild(frag);
+    sectionsMounted = unit.id;
   }
 
   /* ---------- single-card deck ---------- */
@@ -912,42 +935,68 @@
     getImg(i - 2); getImg(i + 2);
   }
 
-  var deckIO = null;
+  /* deck 节点缓存：与 sections 同理，切单元时 detach/复用，避免全量重建 */
+  var deckCache = {};      /* unitId -> 节点数组 */
+  var deckMounted = null;  /* 当前挂载在 #deck 的 unitId */
+  var deckWarmed = {};     /* unitId -> 是否已预热过分区起始卡 */
+  var deckIO = null;       /* 单一常驻 observer，节点复用后只需 observe 一次 */
+  if ("IntersectionObserver" in window) {
+    deckIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && e.intersectionRatio >= 0.55) {
+          currentIndex = Number(e.target.dataset.index);
+          updateCounter();
+          requestAnimationFrame(function () { syncWrap(e.target); });
+          preloadAround(currentIndex);
+        }
+      });
+    }, { root: deck, threshold: [0.55] });
+  }
   function renderDeck() {
-    if (deckIO) { deckIO.disconnect(); deckIO = null; }
-    deck.innerHTML = flat.map(singleCardHTML).join("");
+    if (deckMounted && deckMounted !== unit.id) {
+      var stash = [];
+      while (deck.firstChild) stash.push(deck.removeChild(deck.firstChild));
+      deckCache[deckMounted] = stash;
+    }
+    var rebuilt = !deckCache[unit.id];
+    if (rebuilt) {
+      var html = flat.map(singleCardHTML).join("");
+      var tmp = document.createElement("div");
+      tmp.innerHTML = html;
+      var arr = [];
+      while (tmp.firstChild) arr.push(tmp.removeChild(tmp.firstChild));
+      deckCache[unit.id] = arr;
+    }
+    var nodes = deckCache[unit.id];
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < nodes.length; i++) frag.appendChild(nodes[i]);
+    deck.appendChild(frag);
+    deckMounted = unit.id;
     deckReady = true;
     currentIndex = 0;
+    if (deckIO) [].forEach.call(nodes, function (el) {
+      if (!el.__ioBound) { deckIO.observe(el); el.__ioBound = true; }
+    });
     preloadAround(0);
-    if ("IntersectionObserver" in window) {
-      deckIO = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting && e.intersectionRatio >= 0.55) {
-            currentIndex = Number(e.target.dataset.index);
-            updateCounter();
-            syncWrap(e.target);
-            preloadAround(currentIndex);
-          }
-        });
-      }, { root: deck, threshold: [0.55] });
-      [].forEach.call(deck.children, function (el) { deckIO.observe(el); });
-    }
     updateCounter();
-    syncWrap(deck.children[0]);
-    /* 后台分批预热各分区起始卡，避免点击「二、词组认读」跳转时图片现解码造成卡顿 */
-    var starts = Object.keys(groupStart).map(function (k) { return groupStart[k]; })
-      .filter(function (i) { return i > 2; });
-    if (starts.length) {
-      var si = 0;
-      function warmNext() {
-        if (si >= starts.length) return;
-        warmImg(starts[si]); warmImg(starts[si] + 1);
-        si++;
-        var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 120); };
-        idle(warmNext, { timeout: 600 });
+    requestAnimationFrame(function () { syncWrap(deck.children[0]); });
+    /* 后台分批预热各分区起始卡，避免点击「二、词组认读」跳转时图片现解码造成卡顿（每单元仅一次） */
+    if (!deckWarmed[unit.id]) {
+      deckWarmed[unit.id] = true;
+      var starts = Object.keys(groupStart).map(function (k) { return groupStart[k]; })
+        .filter(function (i) { return i > 2; });
+      if (starts.length) {
+        var si = 0;
+        function warmNext() {
+          if (si >= starts.length) return;
+          warmImg(starts[si]); warmImg(starts[si] + 1);
+          si++;
+          var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 120); };
+          idle(warmNext, { timeout: 600 });
+        }
+        var kick = window.requestIdleCallback || function (f) { return setTimeout(f, 300); };
+        kick(warmNext, { timeout: 1000 });
       }
-      var kick = window.requestIdleCallback || function (f) { return setTimeout(f, 300); };
-      kick(warmNext, { timeout: 1000 });
     }
   }
 
@@ -959,7 +1008,7 @@
     }
     currentIndex = i;
     updateCounter();
-    syncWrap(el);
+    if (el) requestAnimationFrame(function () { syncWrap(el); });
     preloadAround(i);
   }
 
@@ -1003,7 +1052,7 @@
       b.classList.toggle("on", b.dataset.view === v);
     });
     if (v === "single") {
-      if (!deckReady) renderDeck();
+      if (!deckReady || deckMounted !== unit.id) renderDeck();
       fitDeck();
       requestAnimationFrame(function () { goTo(currentIndex); });
     }
@@ -1134,7 +1183,7 @@
       renderDeck();
       deck.scrollLeft = 0;
       fitDeck();
-      syncWrap(deck.children[0]);
+      requestAnimationFrame(function () { syncWrap(deck.children[0]); });
     } else {
       renderSections();
     }
