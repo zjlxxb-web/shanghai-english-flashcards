@@ -1193,6 +1193,26 @@
     url.searchParams.set("unit", next.id);
     window.history.replaceState(null, "", url);
   }
+
+  /* 后台空闲预热：逐个单元预先构建 sections DOM 缓存（detach 状态，不挂载/不布局），
+     让首次切到任意单元也直接命中缓存，不再卡在 innerHTML 全量构建。
+     每次 idle 只建一个单元，避免一次性长任务影响首屏交互。 */
+  (function warmSectionsIdle() {
+    var ids = DATA.units.map(function (u) { return u.id; })
+      .filter(function (id) { return id !== unitId; });
+    var i = 0;
+    var kick = window.requestIdleCallback || function (f) { return setTimeout(f, 240); };
+    function step() {
+      if (i >= ids.length) return;
+      var id = ids[i++];
+      if (!sectionsCache[id]) {
+        var u = DATA.units.filter(function (x) { return x.id === id; })[0];
+        if (u) sectionsCache[id] = buildSectionsNodes(u);
+      }
+      kick(step, { timeout: 1200 });
+    }
+    kick(step, { timeout: 1500 });
+  })();
 })();
 </script>
 </body>
