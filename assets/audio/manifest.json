@@ -1,485 +1,3000 @@
 {
-  "version": 1,
-  "voices": {
-    "uk": "en-GB-SoniaNeural",
-    "us": "en-US-JennyNeural"
+ "version": 2,
+ "voices": {
+  "uk": "en-GB-SoniaNeural",
+  "us": "en-US-JennyNeural"
+ },
+ "units": [
+  "u1",
+  "u2",
+  "u3",
+  "u4",
+  "u5",
+  "u6",
+  "u7",
+  "u8"
+ ],
+ "entries": {
+  "a": {
+   "en": "a",
+   "uk": {
+    "file": "a.mp3",
+    "bytes": 5328
+   },
+   "us": {
+    "file": "a.mp3",
+    "bytes": 8496
+   }
   },
-  "units": [
-    "u8"
-  ],
-  "entries": {
-    "bird": {
-      "en": "bird",
-      "uk": {
-        "file": "bird.mp3",
-        "bytes": 7296
-      },
-      "us": {
-        "file": "bird.mp3",
-        "bytes": 6336
-      }
-    },
-    "hill": {
-      "en": "hill",
-      "uk": {
-        "file": "hill.mp3",
-        "bytes": 6720
-      },
-      "us": {
-        "file": "hill.mp3",
-        "bytes": 6336
-      }
-    },
-    "two": {
-      "en": "two",
-      "uk": {
-        "file": "two.mp3",
-        "bytes": 7296
-      },
-      "us": {
-        "file": "two.mp3",
-        "bytes": 6144
-      }
-    },
-    "little": {
-      "en": "little",
-      "uk": {
-        "file": "little.mp3",
-        "bytes": 6624
-      },
-      "us": {
-        "file": "little.mp3",
-        "bytes": 8928
-      }
-    },
-    "sit": {
-      "en": "sit",
-      "uk": {
-        "file": "sit.mp3",
-        "bytes": 6192
-      },
-      "us": {
-        "file": "sit.mp3",
-        "bytes": 9216
-      }
-    },
-    "on": {
-      "en": "on",
-      "uk": {
-        "file": "on.mp3",
-        "bytes": 5328
-      },
-      "us": {
-        "file": "on.mp3",
-        "bytes": 8352
-      }
-    },
-    "one": {
-      "en": "one",
-      "uk": {
-        "file": "one.mp3",
-        "bytes": 8256
-      },
-      "us": {
-        "file": "one.mp3",
-        "bytes": 6720
-      }
-    },
-    "named": {
-      "en": "named",
-      "uk": {
-        "file": "named.mp3",
-        "bytes": 6480
-      },
-      "us": {
-        "file": "named.mp3",
-        "bytes": 8496
-      }
-    },
-    "fly": {
-      "en": "fly",
-      "uk": {
-        "file": "fly.mp3",
-        "bytes": 6048
-      },
-      "us": {
-        "file": "fly.mp3",
-        "bytes": 9360
-      }
-    },
-    "away": {
-      "en": "away",
-      "uk": {
-        "file": "away.mp3",
-        "bytes": 6336
-      },
-      "us": {
-        "file": "away.mp3",
-        "bytes": 8784
-      }
-    },
-    "come": {
-      "en": "come",
-      "uk": {
-        "file": "come.mp3",
-        "bytes": 5472
-      },
-      "us": {
-        "file": "come.mp3",
-        "bytes": 8496
-      }
-    },
-    "back": {
-      "en": "back",
-      "uk": {
-        "file": "back.mp3",
-        "bytes": 5616
-      },
-      "us": {
-        "file": "back.mp3",
-        "bytes": 8928
-      }
-    },
-    "blackbird": {
-      "en": "blackbird",
-      "uk": {
-        "file": "blackbird.mp3",
-        "bytes": 8064
-      },
-      "us": {
-        "file": "blackbird.mp3",
-        "bytes": 9792
-      }
-    },
-    "flap": {
-      "en": "flap",
-      "uk": {
-        "file": "flap.mp3",
-        "bytes": 6336
-      },
-      "us": {
-        "file": "flap.mp3",
-        "bytes": 9216
-      }
-    },
-    "wing": {
-      "en": "wing",
-      "uk": {
-        "file": "wing.mp3",
-        "bytes": 5616
-      },
-      "us": {
-        "file": "wing.mp3",
-        "bytes": 8640
-      }
-    },
-    "you": {
-      "en": "you",
-      "uk": {
-        "file": "you.mp3",
-        "bytes": 5472
-      },
-      "us": {
-        "file": "you.mp3",
-        "bytes": 8640
-      }
-    },
-    "can": {
-      "en": "can",
-      "uk": {
-        "file": "can.mp3",
-        "bytes": 5616
-      },
-      "us": {
-        "file": "can.mp3",
-        "bytes": 8496
-      }
-    },
-    "do": {
-      "en": "do",
-      "uk": {
-        "file": "do.mp3",
-        "bytes": 5760
-      },
-      "us": {
-        "file": "do.mp3",
-        "bytes": 8784
-      }
-    },
-    "too": {
-      "en": "too",
-      "uk": {
-        "file": "too.mp3",
-        "bytes": 5616
-      },
-      "us": {
-        "file": "too.mp3",
-        "bytes": 8640
-      }
-    },
-    "high": {
-      "en": "high",
-      "uk": {
-        "file": "high.mp3",
-        "bytes": 5760
-      },
-      "us": {
-        "file": "high.mp3",
-        "bytes": 8496
-      }
-    },
-    "your": {
-      "en": "your",
-      "uk": {
-        "file": "your.mp3",
-        "bytes": 5472
-      },
-      "us": {
-        "file": "your.mp3",
-        "bytes": 8640
-      }
-    },
-    "my": {
-      "en": "my",
-      "uk": {
-        "file": "my.mp3",
-        "bytes": 7104
-      },
-      "us": {
-        "file": "my.mp3",
-        "bytes": 5952
-      }
-    },
-    "let": {
-      "en": "let",
-      "uk": {
-        "file": "let.mp3",
-        "bytes": 6048
-      },
-      "us": {
-        "file": "let.mp3",
-        "bytes": 9072
-      }
-    },
-    "me": {
-      "en": "me",
-      "uk": {
-        "file": "me.mp3",
-        "bytes": 6336
-      },
-      "us": {
-        "file": "me.mp3",
-        "bytes": 5952
-      }
-    },
-    "try": {
-      "en": "try",
-      "uk": {
-        "file": "try.mp3",
-        "bytes": 6048
-      },
-      "us": {
-        "file": "try.mp3",
-        "bytes": 8784
-      }
-    },
-    "job": {
-      "en": "job",
-      "uk": {
-        "file": "job.mp3",
-        "bytes": 5616
-      },
-      "us": {
-        "file": "job.mp3",
-        "bytes": 8352
-      }
-    },
-    "jack": {
-      "en": "Jack",
-      "uk": {
-        "file": "jack.mp3",
-        "bytes": 5616
-      },
-      "us": {
-        "file": "jack.mp3",
-        "bytes": 9072
-      }
-    },
-    "jill": {
-      "en": "Jill",
-      "uk": {
-        "file": "jill.mp3",
-        "bytes": 5904
-      },
-      "us": {
-        "file": "jill.mp3",
-        "bytes": 8640
-      }
-    },
-    "have-a-go": {
-      "en": "have a go",
-      "uk": {
-        "file": "have-a-go.mp3",
-        "bytes": 7344
-      },
-      "us": {
-        "file": "have-a-go.mp3",
-        "bytes": 10224
-      }
-    },
-    "fly-away": {
-      "en": "fly away",
-      "uk": {
-        "file": "fly-away.mp3",
-        "bytes": 10560
-      },
-      "us": {
-        "file": "fly-away.mp3",
-        "bytes": 8832
-      }
-    },
-    "come-back": {
-      "en": "come back",
-      "uk": {
-        "file": "come-back.mp3",
-        "bytes": 9216
-      },
-      "us": {
-        "file": "come-back.mp3",
-        "bytes": 7296
-      }
-    },
-    "flap-wings": {
-      "en": "flap wings",
-      "uk": {
-        "file": "flap-wings.mp3",
-        "bytes": 11136
-      },
-      "us": {
-        "file": "flap-wings.mp3",
-        "bytes": 11712
-      }
-    },
-    "two-little-blackbirds": {
-      "en": "two little blackbirds",
-      "uk": {
-        "file": "two-little-blackbirds.mp3",
-        "bytes": 11808
-      },
-      "us": {
-        "file": "two-little-blackbirds.mp3",
-        "bytes": 13248
-      }
-    },
-    "sit-on-a-hill": {
-      "en": "sit on a hill",
-      "uk": {
-        "file": "sit-on-a-hill.mp3",
-        "bytes": 9072
-      },
-      "us": {
-        "file": "sit-on-a-hill.mp3",
-        "bytes": 11376
-      }
-    },
-    "too-high": {
-      "en": "too high",
-      "uk": {
-        "file": "too-high.mp3",
-        "bytes": 7200
-      },
-      "us": {
-        "file": "too-high.mp3",
-        "bytes": 9936
-      }
-    },
-    "act-out-the-story": {
-      "en": "act out the story",
-      "uk": {
-        "file": "act-out-the-story.mp3",
-        "bytes": 10224
-      },
-      "us": {
-        "file": "act-out-the-story.mp3",
-        "bytes": 12240
-      }
-    },
-    "you-can-do-it": {
-      "en": "You can do it!",
-      "uk": {
-        "file": "you-can-do-it.mp3",
-        "bytes": 8352
-      },
-      "us": {
-        "file": "you-can-do-it.mp3",
-        "bytes": 11088
-      }
-    },
-    "its-time-to-fly": {
-      "en": "It’s time to fly.",
-      "uk": {
-        "file": "its-time-to-fly.mp3",
-        "bytes": 9936
-      },
-      "us": {
-        "file": "its-time-to-fly.mp3",
-        "bytes": 12528
-      }
-    },
-    "its-too-high": {
-      "en": "It’s too high.",
-      "uk": {
-        "file": "its-too-high.mp3",
-        "bytes": 8640
-      },
-      "us": {
-        "file": "its-too-high.mp3",
-        "bytes": 11232
-      }
-    },
-    "flap-your-wings-ready": {
-      "en": "Flap your wings. Ready?",
-      "uk": {
-        "file": "flap-your-wings-ready.mp3",
-        "bytes": 15120
-      },
-      "us": {
-        "file": "flap-your-wings-ready.mp3",
-        "bytes": 20592
-      }
-    },
-    "flap-my-wings-hooray": {
-      "en": "Flap my wings. Hooray!",
-      "uk": {
-        "file": "flap-my-wings-hooray.mp3",
-        "bytes": 14688
-      },
-      "us": {
-        "file": "flap-my-wings-hooray.mp3",
-        "bytes": 21168
-      }
-    },
-    "let-me-try": {
-      "en": "Let me try.",
-      "uk": {
-        "file": "let-me-try.mp3",
-        "bytes": 8640
-      },
-      "us": {
-        "file": "let-me-try.mp3",
-        "bytes": 10800
-      }
-    },
-    "good-job": {
-      "en": "Good job!",
-      "uk": {
-        "file": "good-job.mp3",
-        "bytes": 6768
-      },
-      "us": {
-        "file": "good-job.mp3",
-        "bytes": 9504
-      }
-    }
+  "a-cozy-house": {
+   "en": "a cozy house",
+   "uk": {
+    "file": "a-cozy-house.mp3",
+    "bytes": 10080
+   },
+   "us": {
+    "file": "a-cozy-house.mp3",
+    "bytes": 11664
+   }
+  },
+  "a-cute-face": {
+   "en": "a cute face",
+   "uk": {
+    "file": "a-cute-face.mp3",
+    "bytes": 9504
+   },
+   "us": {
+    "file": "a-cute-face.mp3",
+    "bytes": 11376
+   }
+  },
+  "a-happy-face": {
+   "en": "a happy face",
+   "uk": {
+    "file": "a-happy-face.mp3",
+    "bytes": 9648
+   },
+   "us": {
+    "file": "a-happy-face.mp3",
+    "bytes": 11808
+   }
+  },
+  "a-lovely-face": {
+   "en": "a lovely face",
+   "uk": {
+    "file": "a-lovely-face.mp3",
+    "bytes": 9216
+   },
+   "us": {
+    "file": "a-lovely-face.mp3",
+    "bytes": 12096
+   }
+  },
+  "a-red-nose": {
+   "en": "a red nose",
+   "uk": {
+    "file": "a-red-nose.mp3",
+    "bytes": 8640
+   },
+   "us": {
+    "file": "a-red-nose.mp3",
+    "bytes": 10800
+   }
+  },
+  "act-out-the-story": {
+   "en": "act out the story",
+   "uk": {
+    "file": "act-out-the-story.mp3",
+    "bytes": 10224
+   },
+   "us": {
+    "file": "act-out-the-story.mp3",
+    "bytes": 12240
+   }
+  },
+  "afternoon": {
+   "en": "afternoon",
+   "uk": {
+    "file": "afternoon.mp3",
+    "bytes": 10944
+   },
+   "us": {
+    "file": "afternoon.mp3",
+    "bytes": 8832
+   }
+  },
+  "am": {
+   "en": "am",
+   "uk": {
+    "file": "am.mp3",
+    "bytes": 5184
+   },
+   "us": {
+    "file": "am.mp3",
+    "bytes": 8352
+   }
+  },
+  "animal": {
+   "en": "animal",
+   "uk": {
+    "file": "animal.mp3",
+    "bytes": 8640
+   },
+   "us": {
+    "file": "animal.mp3",
+    "bytes": 7104
+   }
+  },
+  "are": {
+   "en": "are",
+   "uk": {
+    "file": "are.mp3",
+    "bytes": 5184
+   },
+   "us": {
+    "file": "are.mp3",
+    "bytes": 8352
+   }
+  },
+  "arm": {
+   "en": "arm",
+   "uk": {
+    "file": "arm.mp3",
+    "bytes": 5616
+   },
+   "us": {
+    "file": "arm.mp3",
+    "bytes": 8352
+   }
+  },
+  "away": {
+   "en": "away",
+   "uk": {
+    "file": "away.mp3",
+    "bytes": 6336
+   },
+   "us": {
+    "file": "away.mp3",
+    "bytes": 8784
+   }
+  },
+  "back": {
+   "en": "back",
+   "uk": {
+    "file": "back.mp3",
+    "bytes": 5616
+   },
+   "us": {
+    "file": "back.mp3",
+    "bytes": 8928
+   }
+  },
+  "ball": {
+   "en": "ball",
+   "uk": {
+    "file": "ball.mp3",
+    "bytes": 5904
+   },
+   "us": {
+    "file": "ball.mp3",
+    "bytes": 8640
+   }
+  },
+  "bee": {
+   "en": "bee",
+   "uk": {
+    "file": "bee.mp3",
+    "bytes": 6336
+   },
+   "us": {
+    "file": "bee.mp3",
+    "bytes": 5760
+   }
+  },
+  "bees-give-us-honey": {
+   "en": "bees give us honey",
+   "uk": {
+    "file": "bees-give-us-honey.mp3",
+    "bytes": 9792
+   },
+   "us": {
+    "file": "bees-give-us-honey.mp3",
+    "bytes": 11952
+   }
+  },
+  "big": {
+   "en": "big",
+   "uk": {
+    "file": "big.mp3",
+    "bytes": 5472
+   },
+   "us": {
+    "file": "big.mp3",
+    "bytes": 8352
+   }
+  },
+  "bird": {
+   "en": "bird",
+   "uk": {
+    "file": "bird.mp3",
+    "bytes": 7296
+   },
+   "us": {
+    "file": "bird.mp3",
+    "bytes": 6336
+   }
+  },
+  "blackbird": {
+   "en": "blackbird",
+   "uk": {
+    "file": "blackbird.mp3",
+    "bytes": 8064
+   },
+   "us": {
+    "file": "blackbird.mp3",
+    "bytes": 9792
+   }
+  },
+  "blackboard": {
+   "en": "blackboard",
+   "uk": {
+    "file": "blackboard.mp3",
+    "bytes": 10176
+   },
+   "us": {
+    "file": "blackboard.mp3",
+    "bytes": 8640
+   }
+  },
+  "book": {
+   "en": "book",
+   "uk": {
+    "file": "book.mp3",
+    "bytes": 6144
+   },
+   "us": {
+    "file": "book.mp3",
+    "bytes": 6144
+   }
+  },
+  "brother": {
+   "en": "brother",
+   "uk": {
+    "file": "brother.mp3",
+    "bytes": 6720
+   },
+   "us": {
+    "file": "brother.mp3",
+    "bytes": 7104
+   }
+  },
+  "cake": {
+   "en": "cake",
+   "uk": {
+    "file": "cake.mp3",
+    "bytes": 6192
+   },
+   "us": {
+    "file": "cake.mp3",
+    "bytes": 8928
+   }
+  },
+  "can": {
+   "en": "can",
+   "uk": {
+    "file": "can.mp3",
+    "bytes": 5616
+   },
+   "us": {
+    "file": "can.mp3",
+    "bytes": 8496
+   }
+  },
+  "can-you-find-the-faces": {
+   "en": "can you find the faces",
+   "uk": {
+    "file": "can-you-find-the-faces.mp3",
+    "bytes": 12240
+   },
+   "us": {
+    "file": "can-you-find-the-faces.mp3",
+    "bytes": 14112
+   }
+  },
+  "cat": {
+   "en": "cat",
+   "uk": {
+    "file": "cat.mp3",
+    "bytes": 7296
+   },
+   "us": {
+    "file": "cat.mp3",
+    "bytes": 5760
+   }
+  },
+  "chair": {
+   "en": "chair",
+   "uk": {
+    "file": "chair.mp3",
+    "bytes": 8064
+   },
+   "us": {
+    "file": "chair.mp3",
+    "bytes": 6912
+   }
+  },
+  "china": {
+   "en": "china",
+   "uk": {
+    "file": "china.mp3",
+    "bytes": 6480
+   },
+   "us": {
+    "file": "china.mp3",
+    "bytes": 9072
+   }
+  },
+  "classroom": {
+   "en": "classroom",
+   "uk": {
+    "file": "classroom.mp3",
+    "bytes": 11136
+   },
+   "us": {
+    "file": "classroom.mp3",
+    "bytes": 8640
+   }
+  },
+  "clean": {
+   "en": "clean",
+   "uk": {
+    "file": "clean.mp3",
+    "bytes": 8640
+   },
+   "us": {
+    "file": "clean.mp3",
+    "bytes": 6912
+   }
+  },
+  "clean-my-chair": {
+   "en": "clean my chair",
+   "uk": {
+    "file": "clean-my-chair.mp3",
+    "bytes": 8208
+   },
+   "us": {
+    "file": "clean-my-chair.mp3",
+    "bytes": 11376
+   }
+  },
+  "clean-my-desk": {
+   "en": "clean my desk",
+   "uk": {
+    "file": "clean-my-desk.mp3",
+    "bytes": 9216
+   },
+   "us": {
+    "file": "clean-my-desk.mp3",
+    "bytes": 11520
+   }
+  },
+  "clean-our-classroom": {
+   "en": "clean our classroom",
+   "uk": {
+    "file": "clean-our-classroom.mp3",
+    "bytes": 10944
+   },
+   "us": {
+    "file": "clean-our-classroom.mp3",
+    "bytes": 12240
+   }
+  },
+  "clean-the-blackboard": {
+   "en": "clean the blackboard",
+   "uk": {
+    "file": "clean-the-blackboard.mp3",
+    "bytes": 10080
+   },
+   "us": {
+    "file": "clean-the-blackboard.mp3",
+    "bytes": 11952
+   }
+  },
+  "clean-the-floor": {
+   "en": "clean the floor",
+   "uk": {
+    "file": "clean-the-floor.mp3",
+    "bytes": 8064
+   },
+   "us": {
+    "file": "clean-the-floor.mp3",
+    "bytes": 11232
+   }
+  },
+  "clean-your-chair": {
+   "en": "clean your chair",
+   "uk": {
+    "file": "clean-your-chair.mp3",
+    "bytes": 8784
+   },
+   "us": {
+    "file": "clean-your-chair.mp3",
+    "bytes": 11376
+   }
+  },
+  "clean-your-desk": {
+   "en": "clean your desk",
+   "uk": {
+    "file": "clean-your-desk.mp3",
+    "bytes": 9216
+   },
+   "us": {
+    "file": "clean-your-desk.mp3",
+    "bytes": 11664
+   }
+  },
+  "come": {
+   "en": "come",
+   "uk": {
+    "file": "come.mp3",
+    "bytes": 5472
+   },
+   "us": {
+    "file": "come.mp3",
+    "bytes": 8496
+   }
+  },
+  "come-back": {
+   "en": "come back",
+   "uk": {
+    "file": "come-back.mp3",
+    "bytes": 9216
+   },
+   "us": {
+    "file": "come-back.mp3",
+    "bytes": 7296
+   }
+  },
+  "cozy": {
+   "en": "cozy",
+   "uk": {
+    "file": "cozy.mp3",
+    "bytes": 6768
+   },
+   "us": {
+    "file": "cozy.mp3",
+    "bytes": 9360
+   }
+  },
+  "cute": {
+   "en": "cute",
+   "uk": {
+    "file": "cute.mp3",
+    "bytes": 6336
+   },
+   "us": {
+    "file": "cute.mp3",
+    "bytes": 8928
+   }
+  },
+  "dad": {
+   "en": "dad",
+   "uk": {
+    "file": "dad.mp3",
+    "bytes": 7680
+   },
+   "us": {
+    "file": "dad.mp3",
+    "bytes": 5952
+   }
+  },
+  "dear": {
+   "en": "dear",
+   "uk": {
+    "file": "dear.mp3",
+    "bytes": 5616
+   },
+   "us": {
+    "file": "dear.mp3",
+    "bytes": 8640
+   }
+  },
+  "dear-sister": {
+   "en": "dear sister",
+   "uk": {
+    "file": "dear-sister.mp3",
+    "bytes": 8064
+   },
+   "us": {
+    "file": "dear-sister.mp3",
+    "bytes": 10800
+   }
+  },
+  "dear-sister-i-love-you": {
+   "en": "dear sister i love you",
+   "uk": {
+    "file": "dear-sister-i-love-you.mp3",
+    "bytes": 11376
+   },
+   "us": {
+    "file": "dear-sister-i-love-you.mp3",
+    "bytes": 13104
+   }
+  },
+  "desk": {
+   "en": "desk",
+   "uk": {
+    "file": "desk.mp3",
+    "bytes": 7680
+   },
+   "us": {
+    "file": "desk.mp3",
+    "bytes": 6528
+   }
+  },
+  "do": {
+   "en": "do",
+   "uk": {
+    "file": "do.mp3",
+    "bytes": 5760
+   },
+   "us": {
+    "file": "do.mp3",
+    "bytes": 8784
+   }
+  },
+  "dog": {
+   "en": "dog",
+   "uk": {
+    "file": "dog.mp3",
+    "bytes": 6144
+   },
+   "us": {
+    "file": "dog.mp3",
+    "bytes": 6528
+   }
+  },
+  "dogs-give-us-love": {
+   "en": "dogs give us love",
+   "uk": {
+    "file": "dogs-give-us-love.mp3",
+    "bytes": 10800
+   },
+   "us": {
+    "file": "dogs-give-us-love.mp3",
+    "bytes": 12528
+   }
+  },
+  "dont-worry": {
+   "en": "dont worry",
+   "uk": {
+    "file": "dont-worry.mp3",
+    "bytes": 7488
+   },
+   "us": {
+    "file": "dont-worry.mp3",
+    "bytes": 10080
+   }
+  },
+  "door": {
+   "en": "door",
+   "uk": {
+    "file": "door.mp3",
+    "bytes": 6144
+   },
+   "us": {
+    "file": "door.mp3",
+    "bytes": 6144
+   }
+  },
+  "draw": {
+   "en": "draw",
+   "uk": {
+    "file": "draw.mp3",
+    "bytes": 6048
+   },
+   "us": {
+    "file": "draw.mp3",
+    "bytes": 8352
+   }
+  },
+  "draw-a-big-mouth": {
+   "en": "draw a big mouth",
+   "uk": {
+    "file": "draw-a-big-mouth.mp3",
+    "bytes": 9792
+   },
+   "us": {
+    "file": "draw-a-big-mouth.mp3",
+    "bytes": 11520
+   }
+  },
+  "draw-a-face": {
+   "en": "draw a face",
+   "uk": {
+    "file": "draw-a-face.mp3",
+    "bytes": 8928
+   },
+   "us": {
+    "file": "draw-a-face.mp3",
+    "bytes": 10944
+   }
+  },
+  "draw-a-lovely-face": {
+   "en": "draw a lovely face",
+   "uk": {
+    "file": "draw-a-lovely-face.mp3",
+    "bytes": 10512
+   },
+   "us": {
+    "file": "draw-a-lovely-face.mp3",
+    "bytes": 12672
+   }
+  },
+  "draw-a-nose": {
+   "en": "draw a nose",
+   "uk": {
+    "file": "draw-a-nose.mp3",
+    "bytes": 8352
+   },
+   "us": {
+    "file": "draw-a-nose.mp3",
+    "bytes": 10512
+   }
+  },
+  "draw-an-ear": {
+   "en": "draw an ear",
+   "uk": {
+    "file": "draw-an-ear.mp3",
+    "bytes": 7776
+   },
+   "us": {
+    "file": "draw-an-ear.mp3",
+    "bytes": 9936
+   }
+  },
+  "draw-an-eye": {
+   "en": "draw an eye",
+   "uk": {
+    "file": "draw-an-eye.mp3",
+    "bytes": 7776
+   },
+   "us": {
+    "file": "draw-an-eye.mp3",
+    "bytes": 10080
+   }
+  },
+  "ear": {
+   "en": "ear",
+   "uk": {
+    "file": "ear.mp3",
+    "bytes": 7104
+   },
+   "us": {
+    "file": "ear.mp3",
+    "bytes": 5952
+   }
+  },
+  "egg": {
+   "en": "egg",
+   "uk": {
+    "file": "egg.mp3",
+    "bytes": 5328
+   },
+   "us": {
+    "file": "egg.mp3",
+    "bytes": 8352
+   }
+  },
+  "eraser": {
+   "en": "eraser",
+   "uk": {
+    "file": "eraser.mp3",
+    "bytes": 9984
+   },
+   "us": {
+    "file": "eraser.mp3",
+    "bytes": 8832
+   }
+  },
+  "evening": {
+   "en": "evening",
+   "uk": {
+    "file": "evening.mp3",
+    "bytes": 8640
+   },
+   "us": {
+    "file": "evening.mp3",
+    "bytes": 6912
+   }
+  },
+  "eye": {
+   "en": "eye",
+   "uk": {
+    "file": "eye.mp3",
+    "bytes": 7296
+   },
+   "us": {
+    "file": "eye.mp3",
+    "bytes": 5760
+   }
+  },
+  "face": {
+   "en": "face",
+   "uk": {
+    "file": "face.mp3",
+    "bytes": 8064
+   },
+   "us": {
+    "file": "face.mp3",
+    "bytes": 7680
+   }
+  },
+  "family": {
+   "en": "family",
+   "uk": {
+    "file": "family.mp3",
+    "bytes": 9216
+   },
+   "us": {
+    "file": "family.mp3",
+    "bytes": 7680
+   }
+  },
+  "find": {
+   "en": "find",
+   "uk": {
+    "file": "find.mp3",
+    "bytes": 6768
+   },
+   "us": {
+    "file": "find.mp3",
+    "bytes": 9072
+   }
+  },
+  "find-the-faces": {
+   "en": "find the faces",
+   "uk": {
+    "file": "find-the-faces.mp3",
+    "bytes": 10080
+   },
+   "us": {
+    "file": "find-the-faces.mp3",
+    "bytes": 12384
+   }
+  },
+  "fine": {
+   "en": "fine",
+   "uk": {
+    "file": "fine.mp3",
+    "bytes": 6192
+   },
+   "us": {
+    "file": "fine.mp3",
+    "bytes": 9072
+   }
+  },
+  "five": {
+   "en": "five",
+   "uk": {
+    "file": "five.mp3",
+    "bytes": 8256
+   },
+   "us": {
+    "file": "five.mp3",
+    "bytes": 6720
+   }
+  },
+  "flap": {
+   "en": "flap",
+   "uk": {
+    "file": "flap.mp3",
+    "bytes": 6336
+   },
+   "us": {
+    "file": "flap.mp3",
+    "bytes": 9216
+   }
+  },
+  "flap-my-wings-hooray": {
+   "en": "flap my wings hooray",
+   "uk": {
+    "file": "flap-my-wings-hooray.mp3",
+    "bytes": 14688
+   },
+   "us": {
+    "file": "flap-my-wings-hooray.mp3",
+    "bytes": 21168
+   }
+  },
+  "flap-wings": {
+   "en": "flap wings",
+   "uk": {
+    "file": "flap-wings.mp3",
+    "bytes": 11136
+   },
+   "us": {
+    "file": "flap-wings.mp3",
+    "bytes": 11712
+   }
+  },
+  "flap-your-wings-ready": {
+   "en": "flap your wings ready",
+   "uk": {
+    "file": "flap-your-wings-ready.mp3",
+    "bytes": 15120
+   },
+   "us": {
+    "file": "flap-your-wings-ready.mp3",
+    "bytes": 20592
+   }
+  },
+  "floor": {
+   "en": "floor",
+   "uk": {
+    "file": "floor.mp3",
+    "bytes": 7296
+   },
+   "us": {
+    "file": "floor.mp3",
+    "bytes": 7296
+   }
+  },
+  "fly": {
+   "en": "fly",
+   "uk": {
+    "file": "fly.mp3",
+    "bytes": 6048
+   },
+   "us": {
+    "file": "fly.mp3",
+    "bytes": 9360
+   }
+  },
+  "fly-away": {
+   "en": "fly away",
+   "uk": {
+    "file": "fly-away.mp3",
+    "bytes": 10560
+   },
+   "us": {
+    "file": "fly-away.mp3",
+    "bytes": 8832
+   }
+  },
+  "for": {
+   "en": "for",
+   "uk": {
+    "file": "for.mp3",
+    "bytes": 6048
+   },
+   "us": {
+    "file": "for.mp3",
+    "bytes": 9216
+   }
+  },
+  "four": {
+   "en": "four",
+   "uk": {
+    "file": "four.mp3",
+    "bytes": 7680
+   },
+   "us": {
+    "file": "four.mp3",
+    "bytes": 6528
+   }
+  },
+  "friend": {
+   "en": "friend",
+   "uk": {
+    "file": "friend.mp3",
+    "bytes": 9024
+   },
+   "us": {
+    "file": "friend.mp3",
+    "bytes": 6528
+   }
+  },
+  "funny": {
+   "en": "funny",
+   "uk": {
+    "file": "funny.mp3",
+    "bytes": 6048
+   },
+   "us": {
+    "file": "funny.mp3",
+    "bytes": 9072
+   }
+  },
+  "give": {
+   "en": "give",
+   "uk": {
+    "file": "give.mp3",
+    "bytes": 6048
+   },
+   "us": {
+    "file": "give.mp3",
+    "bytes": 8352
+   }
+  },
+  "give-us-eggs": {
+   "en": "give us eggs",
+   "uk": {
+    "file": "give-us-eggs.mp3",
+    "bytes": 9072
+   },
+   "us": {
+    "file": "give-us-eggs.mp3",
+    "bytes": 11232
+   }
+  },
+  "give-us-honey": {
+   "en": "give us honey",
+   "uk": {
+    "file": "give-us-honey.mp3",
+    "bytes": 7920
+   },
+   "us": {
+    "file": "give-us-honey.mp3",
+    "bytes": 10656
+   }
+  },
+  "give-us-love": {
+   "en": "give us love",
+   "uk": {
+    "file": "give-us-love.mp3",
+    "bytes": 8352
+   },
+   "us": {
+    "file": "give-us-love.mp3",
+    "bytes": 10656
+   }
+  },
+  "give-us-rides": {
+   "en": "give us rides",
+   "uk": {
+    "file": "give-us-rides.mp3",
+    "bytes": 9072
+   },
+   "us": {
+    "file": "give-us-rides.mp3",
+    "bytes": 11520
+   }
+  },
+  "good": {
+   "en": "good",
+   "uk": {
+    "file": "good.mp3",
+    "bytes": 5904
+   },
+   "us": {
+    "file": "good.mp3",
+    "bytes": 8496
+   }
+  },
+  "good-afternoon": {
+   "en": "good afternoon",
+   "uk": {
+    "file": "good-afternoon.mp3",
+    "bytes": 11520
+   },
+   "us": {
+    "file": "good-afternoon.mp3",
+    "bytes": 9984
+   }
+  },
+  "good-afternoon-class": {
+   "en": "good afternoon class",
+   "uk": {
+    "file": "good-afternoon-class.mp3",
+    "bytes": 10944
+   },
+   "us": {
+    "file": "good-afternoon-class.mp3",
+    "bytes": 12960
+   }
+  },
+  "good-afternoon-miss-li": {
+   "en": "good afternoon miss li",
+   "uk": {
+    "file": "good-afternoon-miss-li.mp3",
+    "bytes": 11088
+   },
+   "us": {
+    "file": "good-afternoon-miss-li.mp3",
+    "bytes": 12816
+   }
+  },
+  "good-evening": {
+   "en": "good evening",
+   "uk": {
+    "file": "good-evening.mp3",
+    "bytes": 8640
+   },
+   "us": {
+    "file": "good-evening.mp3",
+    "bytes": 8064
+   }
+  },
+  "good-evening-dad": {
+   "en": "good evening dad",
+   "uk": {
+    "file": "good-evening-dad.mp3",
+    "bytes": 9648
+   },
+   "us": {
+    "file": "good-evening-dad.mp3",
+    "bytes": 11232
+   }
+  },
+  "good-evening-shenshen": {
+   "en": "good evening shenshen",
+   "uk": {
+    "file": "good-evening-shenshen.mp3",
+    "bytes": 10656
+   },
+   "us": {
+    "file": "good-evening-shenshen.mp3",
+    "bytes": 12240
+   }
+  },
+  "good-job": {
+   "en": "good job",
+   "uk": {
+    "file": "good-job.mp3",
+    "bytes": 6768
+   },
+   "us": {
+    "file": "good-job.mp3",
+    "bytes": 9504
+   }
+  },
+  "good-morning": {
+   "en": "good morning",
+   "uk": {
+    "file": "good-morning.mp3",
+    "bytes": 8640
+   },
+   "us": {
+    "file": "good-morning.mp3",
+    "bytes": 8448
+   }
+  },
+  "goodbye": {
+   "en": "goodbye",
+   "uk": {
+    "file": "goodbye.mp3",
+    "bytes": 6912
+   },
+   "us": {
+    "file": "goodbye.mp3",
+    "bytes": 9216
+   }
+  },
+  "grandma": {
+   "en": "grandma",
+   "uk": {
+    "file": "grandma.mp3",
+    "bytes": 8640
+   },
+   "us": {
+    "file": "grandma.mp3",
+    "bytes": 7680
+   }
+  },
+  "grandpa": {
+   "en": "grandpa",
+   "uk": {
+    "file": "grandpa.mp3",
+    "bytes": 9216
+   },
+   "us": {
+    "file": "grandpa.mp3",
+    "bytes": 7680
+   }
+  },
+  "haha-a-big-mouth": {
+   "en": "haha a big mouth",
+   "uk": {
+    "file": "haha-a-big-mouth.mp3",
+    "bytes": 10224
+   },
+   "us": {
+    "file": "haha-a-big-mouth.mp3",
+    "bytes": 11808
+   }
+  },
+  "hand": {
+   "en": "hand",
+   "uk": {
+    "file": "hand.mp3",
+    "bytes": 6480
+   },
+   "us": {
+    "file": "hand.mp3",
+    "bytes": 8640
+   }
+  },
+  "happy": {
+   "en": "happy",
+   "uk": {
+    "file": "happy.mp3",
+    "bytes": 7680
+   },
+   "us": {
+    "file": "happy.mp3",
+    "bytes": 6912
+   }
+  },
+  "have": {
+   "en": "have",
+   "uk": {
+    "file": "have.mp3",
+    "bytes": 6048
+   },
+   "us": {
+    "file": "have.mp3",
+    "bytes": 8496
+   }
+  },
+  "have-a-go": {
+   "en": "have a go",
+   "uk": {
+    "file": "have-a-go.mp3",
+    "bytes": 7344
+   },
+   "us": {
+    "file": "have-a-go.mp3",
+    "bytes": 10224
+   }
+  },
+  "head": {
+   "en": "head",
+   "uk": {
+    "file": "head.mp3",
+    "bytes": 5616
+   },
+   "us": {
+    "file": "head.mp3",
+    "bytes": 8496
+   }
+  },
+  "heart": {
+   "en": "heart",
+   "uk": {
+    "file": "heart.mp3",
+    "bytes": 6336
+   },
+   "us": {
+    "file": "heart.mp3",
+    "bytes": 8928
+   }
+  },
+  "hello": {
+   "en": "hello",
+   "uk": {
+    "file": "hello.mp3",
+    "bytes": 7104
+   },
+   "us": {
+    "file": "hello.mp3",
+    "bytes": 6912
+   }
+  },
+  "hello-minmin": {
+   "en": "hello minmin",
+   "uk": {
+    "file": "hello-minmin.mp3",
+    "bytes": 8352
+   },
+   "us": {
+    "file": "hello-minmin.mp3",
+    "bytes": 10800
+   }
+  },
+  "hello-my-name-is-lu-shenshen-im-shenshen-nice-to-meet-you": {
+   "en": "hello my name is lu shenshen im shenshen nice to meet you",
+   "uk": {
+    "file": "hello-my-name-is-lu-shenshen-im-shenshen-nice-to-meet-you.mp3",
+    "bytes": 21888
+   },
+   "us": {
+    "file": "hello-my-name-is-lu-shenshen-im-shenshen-nice-to-meet-you.mp3",
+    "bytes": 20880
+   }
+  },
+  "hello-my-name-is-xiaopu": {
+   "en": "hello my name is xiaopu",
+   "uk": {
+    "file": "hello-my-name-is-xiaopu.mp3",
+    "bytes": 12816
+   },
+   "us": {
+    "file": "hello-my-name-is-xiaopu.mp3",
+    "bytes": 13392
+   }
+  },
+  "hello-xiaojiang": {
+   "en": "hello xiaojiang",
+   "uk": {
+    "file": "hello-xiaojiang.mp3",
+    "bytes": 10080
+   },
+   "us": {
+    "file": "hello-xiaojiang.mp3",
+    "bytes": 11952
+   }
+  },
+  "help": {
+   "en": "help",
+   "uk": {
+    "file": "help.mp3",
+    "bytes": 6192
+   },
+   "us": {
+    "file": "help.mp3",
+    "bytes": 8640
+   }
+  },
+  "help-you": {
+   "en": "help you",
+   "uk": {
+    "file": "help-you.mp3",
+    "bytes": 6912
+   },
+   "us": {
+    "file": "help-you.mp3",
+    "bytes": 9648
+   }
+  },
+  "helpful": {
+   "en": "helpful",
+   "uk": {
+    "file": "helpful.mp3",
+    "bytes": 9024
+   },
+   "us": {
+    "file": "helpful.mp3",
+    "bytes": 7488
+   }
+  },
+  "helpful-animals": {
+   "en": "helpful animals",
+   "uk": {
+    "file": "helpful-animals.mp3",
+    "bytes": 10224
+   },
+   "us": {
+    "file": "helpful-animals.mp3",
+    "bytes": 12384
+   }
+  },
+  "hen": {
+   "en": "hen",
+   "uk": {
+    "file": "hen.mp3",
+    "bytes": 7104
+   },
+   "us": {
+    "file": "hen.mp3",
+    "bytes": 6720
+   }
+  },
+  "hens-give-us-eggs": {
+   "en": "hens give us eggs",
+   "uk": {
+    "file": "hens-give-us-eggs.mp3",
+    "bytes": 10512
+   },
+   "us": {
+    "file": "hens-give-us-eggs.mp3",
+    "bytes": 12960
+   }
+  },
+  "hi": {
+   "en": "hi",
+   "uk": {
+    "file": "hi.mp3",
+    "bytes": 8064
+   },
+   "us": {
+    "file": "hi.mp3",
+    "bytes": 5568
+   }
+  },
+  "hi-lily": {
+   "en": "hi lily",
+   "uk": {
+    "file": "hi-lily.mp3",
+    "bytes": 7056
+   },
+   "us": {
+    "file": "hi-lily.mp3",
+    "bytes": 10080
+   }
+  },
+  "hi-my-name-is-shenshen": {
+   "en": "hi my name is shenshen",
+   "uk": {
+    "file": "hi-my-name-is-shenshen.mp3",
+    "bytes": 11520
+   },
+   "us": {
+    "file": "hi-my-name-is-shenshen.mp3",
+    "bytes": 13392
+   }
+  },
+  "high": {
+   "en": "high",
+   "uk": {
+    "file": "high.mp3",
+    "bytes": 5760
+   },
+   "us": {
+    "file": "high.mp3",
+    "bytes": 8496
+   }
+  },
+  "hill": {
+   "en": "hill",
+   "uk": {
+    "file": "hill.mp3",
+    "bytes": 6720
+   },
+   "us": {
+    "file": "hill.mp3",
+    "bytes": 6336
+   }
+  },
+  "home": {
+   "en": "home",
+   "uk": {
+    "file": "home.mp3",
+    "bytes": 5904
+   },
+   "us": {
+    "file": "home.mp3",
+    "bytes": 8640
+   }
+  },
+  "honey": {
+   "en": "honey",
+   "uk": {
+    "file": "honey.mp3",
+    "bytes": 5760
+   },
+   "us": {
+    "file": "honey.mp3",
+    "bytes": 8784
+   }
+  },
+  "horse": {
+   "en": "horse",
+   "uk": {
+    "file": "horse.mp3",
+    "bytes": 8640
+   },
+   "us": {
+    "file": "horse.mp3",
+    "bytes": 8064
+   }
+  },
+  "horses-give-us-rides": {
+   "en": "horses give us rides",
+   "uk": {
+    "file": "horses-give-us-rides.mp3",
+    "bytes": 11952
+   },
+   "us": {
+    "file": "horses-give-us-rides.mp3",
+    "bytes": 13824
+   }
+  },
+  "how-are-you": {
+   "en": "how are you",
+   "uk": {
+    "file": "how-are-you.mp3",
+    "bytes": 7056
+   },
+   "us": {
+    "file": "how-are-you.mp3",
+    "bytes": 10080
+   }
+  },
+  "i": {
+   "en": "i",
+   "uk": {
+    "file": "i.mp3",
+    "bytes": 5328
+   },
+   "us": {
+    "file": "i.mp3",
+    "bytes": 8784
+   }
+  },
+  "i-am-in-your-arms": {
+   "en": "i am in your arms",
+   "uk": {
+    "file": "i-am-in-your-arms.mp3",
+    "bytes": 9648
+   },
+   "us": {
+    "file": "i-am-in-your-arms.mp3",
+    "bytes": 12096
+   }
+  },
+  "i-am-in-your-eyes": {
+   "en": "i am in your eyes",
+   "uk": {
+    "file": "i-am-in-your-eyes.mp3",
+    "bytes": 9648
+   },
+   "us": {
+    "file": "i-am-in-your-eyes.mp3",
+    "bytes": 12528
+   }
+  },
+  "i-have-a-ball-for-mira": {
+   "en": "i have a ball for mira",
+   "uk": {
+    "file": "i-have-a-ball-for-mira.mp3",
+    "bytes": 12384
+   },
+   "us": {
+    "file": "i-have-a-ball-for-mira.mp3",
+    "bytes": 12960
+   }
+  },
+  "i-have-a-house-for-mira": {
+   "en": "i have a house for mira",
+   "uk": {
+    "file": "i-have-a-house-for-mira.mp3",
+    "bytes": 11952
+   },
+   "us": {
+    "file": "i-have-a-house-for-mira.mp3",
+    "bytes": 13104
+   }
+  },
+  "i-love-my-dad": {
+   "en": "i love my dad",
+   "uk": {
+    "file": "i-love-my-dad.mp3",
+    "bytes": 9216
+   },
+   "us": {
+    "file": "i-love-my-dad.mp3",
+    "bytes": 11088
+   }
+  },
+  "i-love-my-family": {
+   "en": "i love my family",
+   "uk": {
+    "file": "i-love-my-family.mp3",
+    "bytes": 10080
+   },
+   "us": {
+    "file": "i-love-my-family.mp3",
+    "bytes": 12240
+   }
+  },
+  "i-love-my-mum": {
+   "en": "i love my mum",
+   "uk": {
+    "file": "i-love-my-mum.mp3",
+    "bytes": 8784
+   },
+   "us": {
+    "file": "i-love-my-mum.mp3",
+    "bytes": 11232
+   }
+  },
+  "i-see-a-funny-face": {
+   "en": "i see a funny face",
+   "uk": {
+    "file": "i-see-a-funny-face.mp3",
+    "bytes": 11520
+   },
+   "us": {
+    "file": "i-see-a-funny-face.mp3",
+    "bytes": 13392
+   }
+  },
+  "im": {
+   "en": "im",
+   "uk": {
+    "file": "im.mp3",
+    "bytes": 5184
+   },
+   "us": {
+    "file": "im.mp3",
+    "bytes": 7776
+   }
+  },
+  "im-fine-thank-you": {
+   "en": "im fine thank you",
+   "uk": {
+    "file": "im-fine-thank-you.mp3",
+    "bytes": 9648
+   },
+   "us": {
+    "file": "im-fine-thank-you.mp3",
+    "bytes": 11664
+   }
+  },
+  "in": {
+   "en": "in",
+   "uk": {
+    "file": "in.mp3",
+    "bytes": 5328
+   },
+   "us": {
+    "file": "in.mp3",
+    "bytes": 8064
+   }
+  },
+  "in-my-heart": {
+   "en": "in my heart",
+   "uk": {
+    "file": "in-my-heart.mp3",
+    "bytes": 8208
+   },
+   "us": {
+    "file": "in-my-heart.mp3",
+    "bytes": 10368
+   }
+  },
+  "in-your-arms": {
+   "en": "in your arms",
+   "uk": {
+    "file": "in-your-arms.mp3",
+    "bytes": 8352
+   },
+   "us": {
+    "file": "in-your-arms.mp3",
+    "bytes": 10656
+   }
+  },
+  "in-your-eyes": {
+   "en": "in your eyes",
+   "uk": {
+    "file": "in-your-eyes.mp3",
+    "bytes": 8352
+   },
+   "us": {
+    "file": "in-your-eyes.mp3",
+    "bytes": 10944
+   }
+  },
+  "in-your-hand": {
+   "en": "in your hand",
+   "uk": {
+    "file": "in-your-hand.mp3",
+    "bytes": 8640
+   },
+   "us": {
+    "file": "in-your-hand.mp3",
+    "bytes": 10368
+   }
+  },
+  "is": {
+   "en": "is",
+   "uk": {
+    "file": "is.mp3",
+    "bytes": 5472
+   },
+   "us": {
+    "file": "is.mp3",
+    "bytes": 8352
+   }
+  },
+  "its": {
+   "en": "its",
+   "uk": {
+    "file": "its.mp3",
+    "bytes": 5904
+   },
+   "us": {
+    "file": "its.mp3",
+    "bytes": 8352
+   }
+  },
+  "its-clean": {
+   "en": "its clean",
+   "uk": {
+    "file": "its-clean.mp3",
+    "bytes": 7344
+   },
+   "us": {
+    "file": "its-clean.mp3",
+    "bytes": 10224
+   }
+  },
+  "its-cozy": {
+   "en": "its cozy",
+   "uk": {
+    "file": "its-cozy.mp3",
+    "bytes": 8208
+   },
+   "us": {
+    "file": "its-cozy.mp3",
+    "bytes": 10656
+   }
+  },
+  "its-round": {
+   "en": "its round",
+   "uk": {
+    "file": "its-round.mp3",
+    "bytes": 7776
+   },
+   "us": {
+    "file": "its-round.mp3",
+    "bytes": 9792
+   }
+  },
+  "its-soft": {
+   "en": "its soft",
+   "uk": {
+    "file": "its-soft.mp3",
+    "bytes": 7776
+   },
+   "us": {
+    "file": "its-soft.mp3",
+    "bytes": 9936
+   }
+  },
+  "its-time-to-fly": {
+   "en": "its time to fly",
+   "uk": {
+    "file": "its-time-to-fly.mp3",
+    "bytes": 9936
+   },
+   "us": {
+    "file": "its-time-to-fly.mp3",
+    "bytes": 12528
+   }
+  },
+  "its-too-high": {
+   "en": "its too high",
+   "uk": {
+    "file": "its-too-high.mp3",
+    "bytes": 8640
+   },
+   "us": {
+    "file": "its-too-high.mp3",
+    "bytes": 11232
+   }
+  },
+  "its-warm": {
+   "en": "its warm",
+   "uk": {
+    "file": "its-warm.mp3",
+    "bytes": 7200
+   },
+   "us": {
+    "file": "its-warm.mp3",
+    "bytes": 9936
+   }
+  },
+  "jack": {
+   "en": "jack",
+   "uk": {
+    "file": "jack.mp3",
+    "bytes": 5616
+   },
+   "us": {
+    "file": "jack.mp3",
+    "bytes": 9072
+   }
+  },
+  "jill": {
+   "en": "jill",
+   "uk": {
+    "file": "jill.mp3",
+    "bytes": 5904
+   },
+   "us": {
+    "file": "jill.mp3",
+    "bytes": 8640
+   }
+  },
+  "job": {
+   "en": "job",
+   "uk": {
+    "file": "job.mp3",
+    "bytes": 5616
+   },
+   "us": {
+    "file": "job.mp3",
+    "bytes": 8352
+   }
+  },
+  "let": {
+   "en": "let",
+   "uk": {
+    "file": "let.mp3",
+    "bytes": 6048
+   },
+   "us": {
+    "file": "let.mp3",
+    "bytes": 9072
+   }
+  },
+  "let-me-clean-the-blackboard": {
+   "en": "let me clean the blackboard",
+   "uk": {
+    "file": "let-me-clean-the-blackboard.mp3",
+    "bytes": 12672
+   },
+   "us": {
+    "file": "let-me-clean-the-blackboard.mp3",
+    "bytes": 13824
+   }
+  },
+  "let-me-help-you": {
+   "en": "let me help you",
+   "uk": {
+    "file": "let-me-help-you.mp3",
+    "bytes": 9360
+   },
+   "us": {
+    "file": "let-me-help-you.mp3",
+    "bytes": 11376
+   }
+  },
+  "let-me-put-the-books-back": {
+   "en": "let me put the books back",
+   "uk": {
+    "file": "let-me-put-the-books-back.mp3",
+    "bytes": 12528
+   },
+   "us": {
+    "file": "let-me-put-the-books-back.mp3",
+    "bytes": 13680
+   }
+  },
+  "let-me-try": {
+   "en": "let me try",
+   "uk": {
+    "file": "let-me-try.mp3",
+    "bytes": 8640
+   },
+   "us": {
+    "file": "let-me-try.mp3",
+    "bytes": 10800
+   }
+  },
+  "lets-design-a-pet-home": {
+   "en": "lets design a pet home",
+   "uk": {
+    "file": "lets-design-a-pet-home.mp3",
+    "bytes": 12528
+   },
+   "us": {
+    "file": "lets-design-a-pet-home.mp3",
+    "bytes": 13536
+   }
+  },
+  "little": {
+   "en": "little",
+   "uk": {
+    "file": "little.mp3",
+    "bytes": 6624
+   },
+   "us": {
+    "file": "little.mp3",
+    "bytes": 8928
+   }
+  },
+  "look": {
+   "en": "look",
+   "uk": {
+    "file": "look.mp3",
+    "bytes": 5904
+   },
+   "us": {
+    "file": "look.mp3",
+    "bytes": 8784
+   }
+  },
+  "look-a-red-nose": {
+   "en": "look a red nose",
+   "uk": {
+    "file": "look-a-red-nose.mp3",
+    "bytes": 9648
+   },
+   "us": {
+    "file": "look-a-red-nose.mp3",
+    "bytes": 11664
+   }
+  },
+  "look-helpful-animals": {
+   "en": "look helpful animals",
+   "uk": {
+    "file": "look-helpful-animals.mp3",
+    "bytes": 11232
+   },
+   "us": {
+    "file": "look-helpful-animals.mp3",
+    "bytes": 13248
+   }
+  },
+  "look-my-schoolbag-my-books-my-pencils-my-ruler-my-eraser": {
+   "en": "look my schoolbag my books my pencils my ruler my eraser",
+   "uk": {
+    "file": "look-my-schoolbag-my-books-my-pencils-my-ruler-my-eraser.mp3",
+    "bytes": 25056
+   },
+   "us": {
+    "file": "look-my-schoolbag-my-books-my-pencils-my-ruler-my-eraser.mp3",
+    "bytes": 23616
+   }
+  },
+  "look-this-is-my-family": {
+   "en": "look this is my family",
+   "uk": {
+    "file": "look-this-is-my-family.mp3",
+    "bytes": 11808
+   },
+   "us": {
+    "file": "look-this-is-my-family.mp3",
+    "bytes": 13680
+   }
+  },
+  "look-two-small-eyes": {
+   "en": "look two small eyes",
+   "uk": {
+    "file": "look-two-small-eyes.mp3",
+    "bytes": 10800
+   },
+   "us": {
+    "file": "look-two-small-eyes.mp3",
+    "bytes": 13248
+   }
+  },
+  "love": {
+   "en": "love",
+   "uk": {
+    "file": "love.mp3",
+    "bytes": 7680
+   },
+   "us": {
+    "file": "love.mp3",
+    "bytes": 6144
+   }
+  },
+  "lovely": {
+   "en": "lovely",
+   "uk": {
+    "file": "lovely.mp3",
+    "bytes": 6624
+   },
+   "us": {
+    "file": "lovely.mp3",
+    "bytes": 9648
+   }
+  },
+  "make": {
+   "en": "make",
+   "uk": {
+    "file": "make.mp3",
+    "bytes": 5904
+   },
+   "us": {
+    "file": "make.mp3",
+    "bytes": 8784
+   }
+  },
+  "make-a-lovely-face": {
+   "en": "make a lovely face",
+   "uk": {
+    "file": "make-a-lovely-face.mp3",
+    "bytes": 10512
+   },
+   "us": {
+    "file": "make-a-lovely-face.mp3",
+    "bytes": 12960
+   }
+  },
+  "me": {
+   "en": "me",
+   "uk": {
+    "file": "me.mp3",
+    "bytes": 6336
+   },
+   "us": {
+    "file": "me.mp3",
+    "bytes": 5952
+   }
+  },
+  "meet": {
+   "en": "meet",
+   "uk": {
+    "file": "meet.mp3",
+    "bytes": 6048
+   },
+   "us": {
+    "file": "meet.mp3",
+    "bytes": 8784
+   }
+  },
+  "mira-is-our-cat-now": {
+   "en": "mira is our cat now",
+   "uk": {
+    "file": "mira-is-our-cat-now.mp3",
+    "bytes": 11952
+   },
+   "us": {
+    "file": "mira-is-our-cat-now.mp3",
+    "bytes": 12816
+   }
+  },
+  "miss": {
+   "en": "miss",
+   "uk": {
+    "file": "miss.mp3",
+    "bytes": 5904
+   },
+   "us": {
+    "file": "miss.mp3",
+    "bytes": 8784
+   }
+  },
+  "morning": {
+   "en": "morning",
+   "uk": {
+    "file": "morning.mp3",
+    "bytes": 8064
+   },
+   "us": {
+    "file": "morning.mp3",
+    "bytes": 7104
+   }
+  },
+  "mouth": {
+   "en": "mouth",
+   "uk": {
+    "file": "mouth.mp3",
+    "bytes": 7104
+   },
+   "us": {
+    "file": "mouth.mp3",
+    "bytes": 6528
+   }
+  },
+  "ms-yu-miss-li-shenshen-minmin-xinxin": {
+   "en": "ms yu miss li shenshen minmin xinxin",
+   "uk": {
+    "file": "ms-yu-miss-li-shenshen-minmin-xinxin.mp3",
+    "bytes": 18576
+   },
+   "us": {
+    "file": "ms-yu-miss-li-shenshen-minmin-xinxin.mp3",
+    "bytes": 18144
+   }
+  },
+  "mum": {
+   "en": "mum",
+   "uk": {
+    "file": "mum.mp3",
+    "bytes": 7104
+   },
+   "us": {
+    "file": "mum.mp3",
+    "bytes": 6528
+   }
+  },
+  "mum-mum-i-love-you": {
+   "en": "mum mum i love you",
+   "uk": {
+    "file": "mum-mum-i-love-you.mp3",
+    "bytes": 10080
+   },
+   "us": {
+    "file": "mum-mum-i-love-you.mp3",
+    "bytes": 11952
+   }
+  },
+  "my": {
+   "en": "my",
+   "uk": {
+    "file": "my.mp3",
+    "bytes": 7104
+   },
+   "us": {
+    "file": "my.mp3",
+    "bytes": 5952
+   }
+  },
+  "my-cake-is-on-your-plate": {
+   "en": "my cake is on your plate",
+   "uk": {
+    "file": "my-cake-is-on-your-plate.mp3",
+    "bytes": 12528
+   },
+   "us": {
+    "file": "my-cake-is-on-your-plate.mp3",
+    "bytes": 14112
+   }
+  },
+  "my-classroom": {
+   "en": "my classroom",
+   "uk": {
+    "file": "my-classroom.mp3",
+    "bytes": 8928
+   },
+   "us": {
+    "file": "my-classroom.mp3",
+    "bytes": 11376
+   }
+  },
+  "my-family-is-happy": {
+   "en": "my family is happy",
+   "uk": {
+    "file": "my-family-is-happy.mp3",
+    "bytes": 11376
+   },
+   "us": {
+    "file": "my-family-is-happy.mp3",
+    "bytes": 12816
+   }
+  },
+  "my-family-is-warm-and-happy": {
+   "en": "my family is warm and happy",
+   "uk": {
+    "file": "my-family-is-warm-and-happy.mp3",
+    "bytes": 14400
+   },
+   "us": {
+    "file": "my-family-is-warm-and-happy.mp3",
+    "bytes": 14688
+   }
+  },
+  "my-head-is-on-your-shoulder": {
+   "en": "my head is on your shoulder",
+   "uk": {
+    "file": "my-head-is-on-your-shoulder.mp3",
+    "bytes": 12384
+   },
+   "us": {
+    "file": "my-head-is-on-your-shoulder.mp3",
+    "bytes": 13680
+   }
+  },
+  "my-mum-and-me": {
+   "en": "my mum and me",
+   "uk": {
+    "file": "my-mum-and-me.mp3",
+    "bytes": 8784
+   },
+   "us": {
+    "file": "my-mum-and-me.mp3",
+    "bytes": 10800
+   }
+  },
+  "my-name-is-lily-white-im-lily": {
+   "en": "my name is lily white im lily",
+   "uk": {
+    "file": "my-name-is-lily-white-im-lily.mp3",
+    "bytes": 15840
+   },
+   "us": {
+    "file": "my-name-is-lily-white-im-lily.mp3",
+    "bytes": 15552
+   }
+  },
+  "my-name-is-lu-shenshen-im-shenshen": {
+   "en": "my name is lu shenshen im shenshen",
+   "uk": {
+    "file": "my-name-is-lu-shenshen-im-shenshen.mp3",
+    "bytes": 15408
+   },
+   "us": {
+    "file": "my-name-is-lu-shenshen-im-shenshen.mp3",
+    "bytes": 15984
+   }
+  },
+  "name": {
+   "en": "name",
+   "uk": {
+    "file": "name.mp3",
+    "bytes": 7680
+   },
+   "us": {
+    "file": "name.mp3",
+    "bytes": 6528
+   }
+  },
+  "named": {
+   "en": "named",
+   "uk": {
+    "file": "named.mp3",
+    "bytes": 6480
+   },
+   "us": {
+    "file": "named.mp3",
+    "bytes": 8496
+   }
+  },
+  "new": {
+   "en": "new",
+   "uk": {
+    "file": "new.mp3",
+    "bytes": 6048
+   },
+   "us": {
+    "file": "new.mp3",
+    "bytes": 8784
+   }
+  },
+  "nice": {
+   "en": "nice",
+   "uk": {
+    "file": "nice.mp3",
+    "bytes": 6336
+   },
+   "us": {
+    "file": "nice.mp3",
+    "bytes": 9648
+   }
+  },
+  "nice-to-meet-you": {
+   "en": "nice to meet you",
+   "uk": {
+    "file": "nice-to-meet-you.mp3",
+    "bytes": 9360
+   },
+   "us": {
+    "file": "nice-to-meet-you.mp3",
+    "bytes": 11376
+   }
+  },
+  "nice-to-meet-you-too": {
+   "en": "nice to meet you too",
+   "uk": {
+    "file": "nice-to-meet-you-too.mp3",
+    "bytes": 10800
+   },
+   "us": {
+    "file": "nice-to-meet-you-too.mp3",
+    "bytes": 12528
+   }
+  },
+  "nihao": {
+   "en": "nihao",
+   "uk": {
+    "file": "nihao.mp3",
+    "bytes": 6768
+   },
+   "us": {
+    "file": "nihao.mp3",
+    "bytes": 8928
+   }
+  },
+  "nihao-shenshen": {
+   "en": "nihao shenshen",
+   "uk": {
+    "file": "nihao-shenshen.mp3",
+    "bytes": 9216
+   },
+   "us": {
+    "file": "nihao-shenshen.mp3",
+    "bytes": 11232
+   }
+  },
+  "nose": {
+   "en": "nose",
+   "uk": {
+    "file": "nose.mp3",
+    "bytes": 8064
+   },
+   "us": {
+    "file": "nose.mp3",
+    "bytes": 7872
+   }
+  },
+  "on": {
+   "en": "on",
+   "uk": {
+    "file": "on.mp3",
+    "bytes": 5328
+   },
+   "us": {
+    "file": "on.mp3",
+    "bytes": 8352
+   }
+  },
+  "on-duty": {
+   "en": "on duty",
+   "uk": {
+    "file": "on-duty.mp3",
+    "bytes": 10176
+   },
+   "us": {
+    "file": "on-duty.mp3",
+    "bytes": 8640
+   }
+  },
+  "on-your-plate": {
+   "en": "on your plate",
+   "uk": {
+    "file": "on-your-plate.mp3",
+    "bytes": 8784
+   },
+   "us": {
+    "file": "on-your-plate.mp3",
+    "bytes": 11088
+   }
+  },
+  "on-your-shoulder": {
+   "en": "on your shoulder",
+   "uk": {
+    "file": "on-your-shoulder.mp3",
+    "bytes": 8928
+   },
+   "us": {
+    "file": "on-your-shoulder.mp3",
+    "bytes": 11232
+   }
+  },
+  "one": {
+   "en": "one",
+   "uk": {
+    "file": "one.mp3",
+    "bytes": 8256
+   },
+   "us": {
+    "file": "one.mp3",
+    "bytes": 6720
+   }
+  },
+  "our": {
+   "en": "our",
+   "uk": {
+    "file": "our.mp3",
+    "bytes": 6336
+   },
+   "us": {
+    "file": "our.mp3",
+    "bytes": 8352
+   }
+  },
+  "our-cat": {
+   "en": "our cat",
+   "uk": {
+    "file": "our-cat.mp3",
+    "bytes": 7776
+   },
+   "us": {
+    "file": "our-cat.mp3",
+    "bytes": 9936
+   }
+  },
+  "pack": {
+   "en": "pack",
+   "uk": {
+    "file": "pack.mp3",
+    "bytes": 7296
+   },
+   "us": {
+    "file": "pack.mp3",
+    "bytes": 5952
+   }
+  },
+  "pack-my-books": {
+   "en": "pack my books",
+   "uk": {
+    "file": "pack-my-books.mp3",
+    "bytes": 9360
+   },
+   "us": {
+    "file": "pack-my-books.mp3",
+    "bytes": 11520
+   }
+  },
+  "pack-my-pencil-case": {
+   "en": "pack my pencil case",
+   "uk": {
+    "file": "pack-my-pencil-case.mp3",
+    "bytes": 11664
+   },
+   "us": {
+    "file": "pack-my-pencil-case.mp3",
+    "bytes": 13968
+   }
+  },
+  "pack-my-pencils": {
+   "en": "pack my pencils",
+   "uk": {
+    "file": "pack-my-pencils.mp3",
+    "bytes": 10368
+   },
+   "us": {
+    "file": "pack-my-pencils.mp3",
+    "bytes": 12672
+   }
+  },
+  "pack-my-schoolbag": {
+   "en": "pack my schoolbag",
+   "uk": {
+    "file": "pack-my-schoolbag.mp3",
+    "bytes": 10512
+   },
+   "us": {
+    "file": "pack-my-schoolbag.mp3",
+    "bytes": 12528
+   }
+  },
+  "pack-the-ruler": {
+   "en": "pack the ruler",
+   "uk": {
+    "file": "pack-the-ruler.mp3",
+    "bytes": 8640
+   },
+   "us": {
+    "file": "pack-the-ruler.mp3",
+    "bytes": 11088
+   }
+  },
+  "pencil": {
+   "en": "pencil",
+   "uk": {
+    "file": "pencil.mp3",
+    "bytes": 9024
+   },
+   "us": {
+    "file": "pencil.mp3",
+    "bytes": 7104
+   }
+  },
+  "pencil-case": {
+   "en": "pencil case",
+   "uk": {
+    "file": "pencil-case.mp3",
+    "bytes": 12864
+   },
+   "us": {
+    "file": "pencil-case.mp3",
+    "bytes": 10944
+   }
+  },
+  "pet": {
+   "en": "pet",
+   "uk": {
+    "file": "pet.mp3",
+    "bytes": 6192
+   },
+   "us": {
+    "file": "pet.mp3",
+    "bytes": 8928
+   }
+  },
+  "photo": {
+   "en": "photo",
+   "uk": {
+    "file": "photo.mp3",
+    "bytes": 6912
+   },
+   "us": {
+    "file": "photo.mp3",
+    "bytes": 9504
+   }
+  },
+  "pigs-give-us-meat": {
+   "en": "pigs give us meat",
+   "uk": {
+    "file": "pigs-give-us-meat.mp3",
+    "bytes": 10512
+   },
+   "us": {
+    "file": "pigs-give-us-meat.mp3",
+    "bytes": 12096
+   }
+  },
+  "plate": {
+   "en": "plate",
+   "uk": {
+    "file": "plate.mp3",
+    "bytes": 6480
+   },
+   "us": {
+    "file": "plate.mp3",
+    "bytes": 9072
+   }
+  },
+  "put": {
+   "en": "put",
+   "uk": {
+    "file": "put.mp3",
+    "bytes": 5904
+   },
+   "us": {
+    "file": "put.mp3",
+    "bytes": 8784
+   }
+  },
+  "put-back": {
+   "en": "put back",
+   "uk": {
+    "file": "put-back.mp3",
+    "bytes": 7344
+   },
+   "us": {
+    "file": "put-back.mp3",
+    "bytes": 10080
+   }
+  },
+  "ride": {
+   "en": "ride",
+   "uk": {
+    "file": "ride.mp3",
+    "bytes": 6048
+   },
+   "us": {
+    "file": "ride.mp3",
+    "bytes": 9072
+   }
+  },
+  "round": {
+   "en": "round",
+   "uk": {
+    "file": "round.mp3",
+    "bytes": 6480
+   },
+   "us": {
+    "file": "round.mp3",
+    "bytes": 8640
+   }
+  },
+  "ruler": {
+   "en": "ruler",
+   "uk": {
+    "file": "ruler.mp3",
+    "bytes": 7680
+   },
+   "us": {
+    "file": "ruler.mp3",
+    "bytes": 7680
+   }
+  },
+  "schoolbag": {
+   "en": "schoolbag",
+   "uk": {
+    "file": "schoolbag.mp3",
+    "bytes": 10176
+   },
+   "us": {
+    "file": "schoolbag.mp3",
+    "bytes": 9600
+   }
+  },
+  "see": {
+   "en": "see",
+   "uk": {
+    "file": "see.mp3",
+    "bytes": 6048
+   },
+   "us": {
+    "file": "see.mp3",
+    "bytes": 8784
+   }
+  },
+  "she": {
+   "en": "she",
+   "uk": {
+    "file": "she.mp3",
+    "bytes": 5616
+   },
+   "us": {
+    "file": "she.mp3",
+    "bytes": 8784
+   }
+  },
+  "shes-small-and-cute": {
+   "en": "shes small and cute",
+   "uk": {
+    "file": "shes-small-and-cute.mp3",
+    "bytes": 10944
+   },
+   "us": {
+    "file": "shes-small-and-cute.mp3",
+    "bytes": 13104
+   }
+  },
+  "shoulder": {
+   "en": "shoulder",
+   "uk": {
+    "file": "shoulder.mp3",
+    "bytes": 7056
+   },
+   "us": {
+    "file": "shoulder.mp3",
+    "bytes": 9648
+   }
+  },
+  "show": {
+   "en": "show",
+   "uk": {
+    "file": "show.mp3",
+    "bytes": 5904
+   },
+   "us": {
+    "file": "show.mp3",
+    "bytes": 9072
+   }
+  },
+  "show-my-family-photo": {
+   "en": "show my family photo",
+   "uk": {
+    "file": "show-my-family-photo.mp3",
+    "bytes": 12240
+   },
+   "us": {
+    "file": "show-my-family-photo.mp3",
+    "bytes": 13248
+   }
+  },
+  "sister": {
+   "en": "sister",
+   "uk": {
+    "file": "sister.mp3",
+    "bytes": 9024
+   },
+   "us": {
+    "file": "sister.mp3",
+    "bytes": 8448
+   }
+  },
+  "sit": {
+   "en": "sit",
+   "uk": {
+    "file": "sit.mp3",
+    "bytes": 6192
+   },
+   "us": {
+    "file": "sit.mp3",
+    "bytes": 9216
+   }
+  },
+  "sit-on-a-hill": {
+   "en": "sit on a hill",
+   "uk": {
+    "file": "sit-on-a-hill.mp3",
+    "bytes": 9072
+   },
+   "us": {
+    "file": "sit-on-a-hill.mp3",
+    "bytes": 11376
+   }
+  },
+  "six": {
+   "en": "six",
+   "uk": {
+    "file": "six.mp3",
+    "bytes": 8256
+   },
+   "us": {
+    "file": "six.mp3",
+    "bytes": 8448
+   }
+  },
+  "small": {
+   "en": "small",
+   "uk": {
+    "file": "small.mp3",
+    "bytes": 6624
+   },
+   "us": {
+    "file": "small.mp3",
+    "bytes": 9504
+   }
+  },
+  "soft": {
+   "en": "soft",
+   "uk": {
+    "file": "soft.mp3",
+    "bytes": 6624
+   },
+   "us": {
+    "file": "soft.mp3",
+    "bytes": 9216
+   }
+  },
+  "soft-and-round": {
+   "en": "soft and round",
+   "uk": {
+    "file": "soft-and-round.mp3",
+    "bytes": 9936
+   },
+   "us": {
+    "file": "soft-and-round.mp3",
+    "bytes": 11088
+   }
+  },
+  "take-a-photo": {
+   "en": "take a photo",
+   "uk": {
+    "file": "take-a-photo.mp3",
+    "bytes": 12864
+   },
+   "us": {
+    "file": "take-a-photo.mp3",
+    "bytes": 9792
+   }
+  },
+  "thank": {
+   "en": "thank",
+   "uk": {
+    "file": "thank.mp3",
+    "bytes": 6192
+   },
+   "us": {
+    "file": "thank.mp3",
+    "bytes": 8928
+   }
+  },
+  "thank-you": {
+   "en": "thank you",
+   "uk": {
+    "file": "thank-you.mp3",
+    "bytes": 6912
+   },
+   "us": {
+    "file": "thank-you.mp3",
+    "bytes": 9648
+   }
+  },
+  "thats-good": {
+   "en": "thats good",
+   "uk": {
+    "file": "thats-good.mp3",
+    "bytes": 7344
+   },
+   "us": {
+    "file": "thats-good.mp3",
+    "bytes": 10224
+   }
+  },
+  "this": {
+   "en": "this",
+   "uk": {
+    "file": "this.mp3",
+    "bytes": 5904
+   },
+   "us": {
+    "file": "this.mp3",
+    "bytes": 8784
+   }
+  },
+  "this-is-my-family": {
+   "en": "this is my family",
+   "uk": {
+    "file": "this-is-my-family.mp3",
+    "bytes": 10080
+   },
+   "us": {
+    "file": "this-is-my-family.mp3",
+    "bytes": 12528
+   }
+  },
+  "this-is-my-mum": {
+   "en": "this is my mum",
+   "uk": {
+    "file": "this-is-my-mum.mp3",
+    "bytes": 9216
+   },
+   "us": {
+    "file": "this-is-my-mum.mp3",
+    "bytes": 11376
+   }
+  },
+  "three": {
+   "en": "three",
+   "uk": {
+    "file": "three.mp3",
+    "bytes": 7296
+   },
+   "us": {
+    "file": "three.mp3",
+    "bytes": 6528
+   }
+  },
+  "tie-shoelaces": {
+   "en": "tie shoelaces",
+   "uk": {
+    "file": "tie-shoelaces.mp3",
+    "bytes": 14016
+   },
+   "us": {
+    "file": "tie-shoelaces.mp3",
+    "bytes": 13056
+   }
+  },
+  "today": {
+   "en": "today",
+   "uk": {
+    "file": "today.mp3",
+    "bytes": 6480
+   },
+   "us": {
+    "file": "today.mp3",
+    "bytes": 9072
+   }
+  },
+  "too": {
+   "en": "too",
+   "uk": {
+    "file": "too.mp3",
+    "bytes": 5616
+   },
+   "us": {
+    "file": "too.mp3",
+    "bytes": 8640
+   }
+  },
+  "too-high": {
+   "en": "too high",
+   "uk": {
+    "file": "too-high.mp3",
+    "bytes": 7200
+   },
+   "us": {
+    "file": "too-high.mp3",
+    "bytes": 9936
+   }
+  },
+  "try": {
+   "en": "try",
+   "uk": {
+    "file": "try.mp3",
+    "bytes": 6048
+   },
+   "us": {
+    "file": "try.mp3",
+    "bytes": 8784
+   }
+  },
+  "two": {
+   "en": "two",
+   "uk": {
+    "file": "two.mp3",
+    "bytes": 7296
+   },
+   "us": {
+    "file": "two.mp3",
+    "bytes": 6144
+   }
+  },
+  "two-big-eyes-ears": {
+   "en": "two big eyes ears",
+   "uk": {
+    "file": "two-big-eyes-ears.mp3",
+    "bytes": 10368
+   },
+   "us": {
+    "file": "two-big-eyes-ears.mp3",
+    "bytes": 12240
+   }
+  },
+  "two-little-blackbirds": {
+   "en": "two little blackbirds",
+   "uk": {
+    "file": "two-little-blackbirds.mp3",
+    "bytes": 11808
+   },
+   "us": {
+    "file": "two-little-blackbirds.mp3",
+    "bytes": 13248
+   }
+  },
+  "two-small-ears-eyes": {
+   "en": "two small ears eyes",
+   "uk": {
+    "file": "two-small-ears-eyes.mp3",
+    "bytes": 10800
+   },
+   "us": {
+    "file": "two-small-ears-eyes.mp3",
+    "bytes": 13104
+   }
+  },
+  "use": {
+   "en": "use",
+   "uk": {
+    "file": "use.mp3",
+    "bytes": 6192
+   },
+   "us": {
+    "file": "use.mp3",
+    "bytes": 9216
+   }
+  },
+  "use-my-eraser": {
+   "en": "use my eraser",
+   "uk": {
+    "file": "use-my-eraser.mp3",
+    "bytes": 10080
+   },
+   "us": {
+    "file": "use-my-eraser.mp3",
+    "bytes": 12240
+   }
+  },
+  "warm": {
+   "en": "warm",
+   "uk": {
+    "file": "warm.mp3",
+    "bytes": 8640
+   },
+   "us": {
+    "file": "warm.mp3",
+    "bytes": 6912
+   }
+  },
+  "warm-and-happy": {
+   "en": "warm and happy",
+   "uk": {
+    "file": "warm-and-happy.mp3",
+    "bytes": 8928
+   },
+   "us": {
+    "file": "warm-and-happy.mp3",
+    "bytes": 11232
+   }
+  },
+  "wash": {
+   "en": "wash",
+   "uk": {
+    "file": "wash.mp3",
+    "bytes": 8064
+   },
+   "us": {
+    "file": "wash.mp3",
+    "bytes": 7680
+   }
+  },
+  "we": {
+   "en": "we",
+   "uk": {
+    "file": "we.mp3",
+    "bytes": 5472
+   },
+   "us": {
+    "file": "we.mp3",
+    "bytes": 8208
+   }
+  },
+  "welcome": {
+   "en": "welcome",
+   "uk": {
+    "file": "welcome.mp3",
+    "bytes": 8064
+   },
+   "us": {
+    "file": "welcome.mp3",
+    "bytes": 7488
+   }
+  },
+  "welcome-to-china": {
+   "en": "welcome to china",
+   "uk": {
+    "file": "welcome-to-china.mp3",
+    "bytes": 10224
+   },
+   "us": {
+    "file": "welcome-to-china.mp3",
+    "bytes": 11952
+   }
+  },
+  "what": {
+   "en": "what",
+   "uk": {
+    "file": "what.mp3",
+    "bytes": 5904
+   },
+   "us": {
+    "file": "what.mp3",
+    "bytes": 8784
+   }
+  },
+  "what-can-i-do-for-you": {
+   "en": "what can i do for you",
+   "uk": {
+    "file": "what-can-i-do-for-you.mp3",
+    "bytes": 11808
+   },
+   "us": {
+    "file": "what-can-i-do-for-you.mp3",
+    "bytes": 12672
+   }
+  },
+  "what-do-i-take-to-school": {
+   "en": "what do i take to school",
+   "uk": {
+    "file": "what-do-i-take-to-school.mp3",
+    "bytes": 12528
+   },
+   "us": {
+    "file": "what-do-i-take-to-school.mp3",
+    "bytes": 13680
+   }
+  },
+  "who": {
+   "en": "who",
+   "uk": {
+    "file": "who.mp3",
+    "bytes": 5472
+   },
+   "us": {
+    "file": "who.mp3",
+    "bytes": 8496
+   }
+  },
+  "whos-on-duty": {
+   "en": "whos on duty",
+   "uk": {
+    "file": "whos-on-duty.mp3",
+    "bytes": 8928
+   },
+   "us": {
+    "file": "whos-on-duty.mp3",
+    "bytes": 10944
+   }
+  },
+  "wing": {
+   "en": "wing",
+   "uk": {
+    "file": "wing.mp3",
+    "bytes": 5616
+   },
+   "us": {
+    "file": "wing.mp3",
+    "bytes": 8640
+   }
+  },
+  "you": {
+   "en": "you",
+   "uk": {
+    "file": "you.mp3",
+    "bytes": 5472
+   },
+   "us": {
+    "file": "you.mp3",
+    "bytes": 8640
+   }
+  },
+  "you-are-in-my-heart": {
+   "en": "you are in my heart",
+   "uk": {
+    "file": "you-are-in-my-heart.mp3",
+    "bytes": 10080
+   },
+   "us": {
+    "file": "you-are-in-my-heart.mp3",
+    "bytes": 11952
+   }
+  },
+  "you-can-do-it": {
+   "en": "you can do it",
+   "uk": {
+    "file": "you-can-do-it.mp3",
+    "bytes": 8352
+   },
+   "us": {
+    "file": "you-can-do-it.mp3",
+    "bytes": 11088
+   }
+  },
+  "your": {
+   "en": "your",
+   "uk": {
+    "file": "your.mp3",
+    "bytes": 5472
+   },
+   "us": {
+    "file": "your.mp3",
+    "bytes": 8640
+   }
   }
+ }
 }
