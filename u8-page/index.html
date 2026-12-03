@@ -700,15 +700,18 @@
   var params = new URLSearchParams(window.location.search);
   /* 默认单元跟随闪卡首页当前单元：首页在 shanghai-flashcards-v2 里存 lesson 索引
      （0=Starter, 1=Unit1, …, 8=Unit8），换算成 uN；URL 显式 ?unit= 仍优先 */
-  function rememberedUnitId() {
+  function flashcardState() {
     try {
       var raw = localStorage.getItem("shanghai-flashcards-v2");
-      var st = raw ? JSON.parse(raw) : null;
-      if (st && Number.isInteger(st.lesson)) {
-        var id = "u" + st.lesson;
-        if (DATA.units.some(function (u) { return u.id === id; })) return id;
-      }
-    } catch (e) {}
+      return raw ? (JSON.parse(raw) || {}) : {};
+    } catch (e) { return {}; }
+  }
+  var fcState = flashcardState();
+  function rememberedUnitId() {
+    if (fcState && Number.isInteger(fcState.lesson)) {
+      var id = "u" + fcState.lesson;
+      if (DATA.units.some(function (u) { return u.id === id; })) return id;
+    }
     return "u8";
   }
   var unitId = params.get("unit") || rememberedUnitId();
@@ -957,10 +960,18 @@
   function storedView() {
     try { return localStorage.getItem("review-view"); } catch (e) { return null; }
   }
+  /* 默认视图跟随闪卡：首页 view=focus → 单张，view=grid → 多张
+     优先级：URL 显式 ?view= > 闪卡记忆 > 本地 review-view > 单张 */
+  function rememberedView() {
+    if (fcState && (fcState.view === "focus" || fcState.view === "grid")) {
+      return fcState.view === "focus" ? "single" : "grid";
+    }
+    return null;
+  }
   var requested = params.get("view");
   var view = requested === "single" || requested === "grid"
     ? requested
-    : (storedView() || "single");
+    : (rememberedView() || storedView() || "single");
 
   function fitDeck() {
     if (view !== "single") return;
@@ -1004,7 +1015,14 @@
   audio.addEventListener("ended", clearPlaying);
   audio.addEventListener("pause", clearPlaying);
   audio.preload = "none";
-  var accent = "us";
+  /* 默认口音跟随闪卡：首页 accent=uk/us；URL 显式 ?accent= 仍优先 */
+  var requestedAccent = params.get("accent");
+  var accent = requestedAccent === "uk" || requestedAccent === "us"
+    ? requestedAccent
+    : (fcState && (fcState.accent === "uk" || fcState.accent === "us") ? fcState.accent : "us");
+  document.querySelectorAll(".accent-toggle button").forEach(function (b) {
+    b.classList.toggle("on", b.dataset.accent === accent);
+  });
   var playingBtn = null;
   function clearPlaying() {
     if (playingBtn) {
