@@ -796,6 +796,7 @@
       '</div></article>';
   }
 
+  var sectionsDirty = false; /* 单张模式下切单元不重建隐藏的多张网格，标记待切回多张时再渲染 */
   function renderSections() {
     sections.innerHTML = unit.groups.map(function (g) {
       var cards = g.key === "words"
@@ -989,6 +990,7 @@
 
   function setView(v, updateUrl) {
     view = v;
+    if (v === "grid" && sectionsDirty) { renderSections(); sectionsDirty = false; }
     sections.hidden = (v === "single");
     deckView.hidden = (v !== "single");
     document.body.classList.toggle("single-mode", v === "single");
@@ -1120,13 +1122,16 @@
     applyUnitMeta();
     var sel = document.getElementById("unitSelect");
     if (sel) sel.value = next.id;
-    renderSections();
     rebuildFlat();
     if (view === "single") {
+      /* 单张模式只重建 deck；隐藏的多张网格延迟到切回多张视图时再渲染 */
+      sectionsDirty = true;
       renderDeck();
       deck.scrollLeft = 0;
       fitDeck();
       syncWrap(deck.children[0]);
+    } else {
+      renderSections();
     }
     toggleAll.textContent = "全部隐藏中文";
     var url = new URL(window.location.href);
