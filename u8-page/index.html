@@ -460,17 +460,6 @@
     .sentences .pic { aspect-ratio: 1 / 1; height: auto; min-height: 0; }
     .sentences .body { padding: 12px 14px; }
     .word-actions button, .actions button { min-height: 40px; }
-
-    .slide { flex-basis: 92vw; }
-    .single-card { grid-template-columns: 1fr; align-items: start; }
-    .single-pic { aspect-ratio: auto; height: 36vh; min-height: 200px; }
-    .single-pic img { object-fit: contain; }
-    .single-info { padding: 14px 16px; gap: 8px; }
-    .single-info .en { font-size: 26px; }
-    .single-info .ipa { font-size: 13px; }
-    .single-info .zh { font-size: 16px; }
-    .single-actions button { min-height: 44px; }
-    .deck-bar { margin-top: 4px; }
   }
 
   @media (max-width: 420px) {
@@ -510,61 +499,113 @@
   }
   nav .view-toggle button.on { background: var(--accent); color: #fff; }
 
-  /* ---------- single card mode ---------- */
+  /* ---------- single card mode（参考首页单词卡布局） ---------- */
   #sections[hidden], #deckView[hidden] { display: none; }
-  .deck-bar { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 2px 0 4px; }
-  .deck-nav {
-    width: 46px; height: 46px; border-radius: 50%; font-size: 28px; line-height: 1;
-    display: grid; place-items: center; padding: 0; color: var(--accent-dark) !important;
+  .deck-stage {
+    position: relative; max-width: 620px; margin: 0 auto;
+    padding: 14px; border: 1px solid var(--line); border-radius: 23px;
+    background: radial-gradient(ellipse at 50% 34%, #fffdf7, #f2e8d3);
+    box-shadow: var(--shadow);
   }
-  .deck-nav:disabled { opacity: 0.35; cursor: default; transform: none !important; }
-  #deckCounter { font-family: var(--en); font-size: 15px; font-weight: 800; color: var(--ink-soft); min-width: 78px; text-align: center; }
   .deck {
     display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
     scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    padding: 6px 0 14px; overscroll-behavior-x: contain;
+    padding: 2px 0 8px; overscroll-behavior-x: contain;
   }
   .deck::-webkit-scrollbar { display: none; }
-  .slide { flex: 0 0 min(92vw, 800px); scroll-snap-align: center; scroll-snap-stop: always; }
+  .slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
   .single-card {
     display: grid; grid-template-columns: 1fr 1fr; align-items: stretch;
-    background: var(--card); border: 1px solid var(--line); border-radius: 22px;
-    overflow: hidden; box-shadow: var(--shadow); min-height: 380px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 19px;
+    overflow: hidden; box-shadow: 0 5px 18px rgba(96, 74, 45, 0.12);
+    height: min(60vh, 480px); min-height: 340px;
   }
   .single-pic { position: relative; background: #f2e6cf; overflow: hidden; }
-  .single-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .single-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .single-badge {
-    position: absolute; top: 14px; left: 14px; z-index: 1;
-    width: 40px; height: 40px; border-radius: 50%; background: #fffaf0;
+    position: absolute; top: 12px; left: 12px; z-index: 1;
+    width: 38px; height: 38px; border-radius: 50%; background: #fffaf0;
     border: 1px solid var(--line); color: var(--accent);
-    font-family: var(--en); font-weight: 800; font-size: 16px;
+    font-family: var(--en); font-weight: 800; font-size: 15px;
     display: grid; place-items: center; box-shadow: 0 2px 8px rgba(96,74,45,0.14);
   }
-  .single-info { display: flex; flex-direction: column; justify-content: center; gap: 11px; padding: 22px 24px; }
-  .single-info .en { font-size: 30px; margin: 0; line-height: 1.2; }
-  .single-info .ipa { font-family: var(--en); font-size: 15px; color: var(--ink-soft); margin: 0; }
-  .single-info .zh { font-family: var(--serif); font-size: 18px; color: var(--ink-soft); margin: 0; }
-  .single-actions { display: flex; gap: 10px; margin-top: 6px; }
-  .single-actions button {
-    flex: 1; font-family: var(--sans); font-size: 14px; color: var(--ink-soft);
-    background: #fffdf8; border: 1px solid var(--line); border-radius: 999px;
-    padding: 10px 8px; cursor: pointer; transition: 0.15s ease;
+  .single-copy {
+    position: relative; display: flex; flex-direction: column; justify-content: center;
+    gap: 8px; padding: 20px 84px 20px 22px; text-align: center;
   }
-  .single-actions button:hover { color: var(--accent-dark); border-color: var(--accent); background: #fff6e8; }
-  .deck-hint { text-align: center; color: var(--ink-soft); font-size: 12px; padding: 2px 0 0; }
+  .single-text { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 0; }
+  .single-copy .en { font-family: var(--en); font-size: clamp(28px, 5vw, 40px); font-weight: 800; margin: 0; line-height: 1.16; overflow-wrap: anywhere; }
+  .single-copy .ipa { font-family: var(--en); font-size: 14px; color: var(--ink-soft); margin: 0; }
+  .single-copy .zh { font-family: var(--serif); font-size: 18px; color: var(--ink-soft); margin: 0; }
+  .single-copy .zh.hidden { visibility: hidden; }
+  .single-copy .tiles { justify-content: center; }
+  .single-copy .tile b { font-size: 18px; }
+  .single-copy .tile small { font-size: 10px; }
+  .single-speak {
+    position: absolute; top: 50%; right: 14px; transform: translateY(-50%);
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    width: 66px; height: 52px; border-radius: 14px;
+    background: #f6dc9a; border: 1px solid #e5c273; color: #6b4d18;
+    font-family: var(--sans); font-size: 12px; font-weight: 800; cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .single-speak svg { width: 19px; height: 19px; fill: currentColor; }
+  .single-speak:hover { background: #efcb83; }
+  .single-hide {
+    position: absolute; right: 14px; bottom: 12px; background: transparent; border: 0;
+    font-family: var(--sans); font-size: 11px; color: var(--ink-soft); cursor: pointer; padding: 2px;
+  }
+  .single-hide:hover { color: var(--accent-dark); }
+  .deck-bar { display: grid; grid-template-columns: 46px 1fr 46px; gap: 10px; align-items: center; margin: 2px auto 0; }
+  .deck-nav {
+    width: 46px; height: 45px; border-radius: 13px; font-size: 28px; line-height: 1;
+    display: grid; place-items: center; padding: 0; color: var(--accent-dark) !important;
+    background: var(--card); border: 1px solid var(--line); cursor: pointer;
+  }
+  .deck-nav:disabled { opacity: 0.35; cursor: default; transform: none !important; }
+  .deck-center { display: grid; gap: 2px; text-align: center; }
+  #deckCounter { font-family: var(--en); font-size: 15px; font-weight: 800; color: var(--ink); }
+  .deck-hint { color: var(--ink-soft); font-size: 11px; }
+  footer { font-size: 11px; padding-left: 8px; padding-right: 8px; }
 
-  /* 单卡手机样式：必须放在通用单卡样式之后，避免被覆盖 */
+  /* ============ 手机单卡：参考首页单词卡（图在上、字在下），必须置于主样式之后 ============ */
   @media (max-width: 760px) {
-    .slide { flex: 0 0 92vw; }
-    .single-card { grid-template-columns: 1fr; align-items: start; }
-    .single-pic { aspect-ratio: auto; height: 36vh; min-height: 200px; }
+    body.single-mode .wrap { padding: 0 12px 18px; }
+    body.single-mode header { padding: 11px 14px 10px; margin: 0 -12px 10px; }
+    body.single-mode header::before, body.single-mode header::after { display: none; }
+    body.single-mode .eyebrow { display: none; }
+    body.single-mode h1 { font-size: 22px; margin: 0 0 2px; }
+    body.single-mode .subtitle { font-size: 11px; }
+    body.single-mode nav { padding: 6px 0; gap: 6px; margin-bottom: 10px; }
+    body.single-mode nav a, body.single-mode nav button { font-size: 11px; padding: 6px 9px; }
+
+    .deck-stage { padding: 10px; border-radius: 18px; }
+    .deck { gap: 10px; padding: 2px 0 6px; }
+    .slide { flex: 0 0 100%; }
+    .single-card {
+      height: var(--card-h, 56vh); min-height: 0;
+      grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto;
+      align-items: stretch; border-radius: 16px;
+    }
+    .single-pic { aspect-ratio: auto; height: auto; min-height: 0; }
     .single-pic img { object-fit: contain; }
-    .single-info { padding: 14px 16px; gap: 8px; }
-    .single-info .en { font-size: 26px; }
-    .single-info .ipa { font-size: 13px; }
-    .single-info .zh { font-size: 16px; }
-    .single-actions button { min-height: 44px; }
-    footer { font-size: 11px; padding-left: 8px; padding-right: 8px; }
+    .single-badge { width: 34px; height: 34px; top: 10px; left: 10px; font-size: 14px; }
+    .single-copy { padding: 12px 74px 12px; min-height: 112px; gap: 6px; text-align: center; }
+    .single-copy .en { font-size: clamp(28px, 9vw, 42px); }
+    .single-copy .ipa { font-size: 13px; }
+    .single-copy .zh { font-size: 17px; margin-top: 2px; }
+    .single-copy .tiles { justify-content: center; margin-bottom: 2px; }
+    .single-copy .tile { min-width: 42px; padding: 6px 6px 4px; }
+    .single-copy .tile b { font-size: 18px; }
+    .single-speak {
+      width: 56px; height: 50px; top: 50%; right: 10px;
+      flex-direction: column; gap: 1px; transform: translateY(-50%);
+    }
+    .single-speak svg { width: 18px; height: 18px; }
+    .single-hide { right: 10px; bottom: 6px; }
+    .deck-bar { display: grid; grid-template-columns: 46px 1fr 46px; gap: 10px; margin: 8px 0 0; }
+    .deck-center { gap: 2px; }
+    body.single-mode footer { display: none; }
   }
 </style>
 </head>
@@ -603,13 +644,17 @@
   <div id="sections"></div>
 
   <div id="deckView" hidden>
-    <div class="deck-bar">
-      <button type="button" class="deck-nav" id="deckPrev" aria-label="上一张">‹</button>
-      <span id="deckCounter">1 / 1</span>
-      <button type="button" class="deck-nav" id="deckNext" aria-label="下一张">›</button>
+    <div class="deck-stage">
+      <div class="deck" id="deck"></div>
+      <div class="deck-bar">
+        <button type="button" class="deck-nav" id="deckPrev" aria-label="上一张">‹</button>
+        <div class="deck-center">
+          <span id="deckCounter">1 / 1</span>
+          <span class="deck-hint">左右滑动换卡</span>
+        </div>
+        <button type="button" class="deck-nav" id="deckNext" aria-label="下一张">›</button>
+      </div>
     </div>
-    <div class="deck" id="deck"></div>
-    <p class="deck-hint">左右滑动切换 · 点击「朗读」听发音</p>
   </div>
 
   <footer id="pageFooter"></footer>
@@ -732,18 +777,24 @@
   function singleCardHTML(entry, index) {
     var item = entry.item;
     var isWord = entry.group.key === "words";
+    var text = esc(item.en);
+    var key = esc(item.audioKey);
     return '<div class="slide" data-index="' + index + '" data-group="' + entry.group.key + '">' +
       '<article class="single-card" data-card>' +
         '<div class="single-pic">' + imgTag(item, index < 3) +
-          '<div class="single-badge">' + (item.no || index + 1) + '</div></div>' +
-        '<div class="single-info">' +
-          (isWord ? '<div class="tiles">' + tilesHTML(item) + '</div>' : '') +
-          '<div class="single-meta">' +
-            '<p class="en">' + esc(item.en) + '</p>' +
+          '<span class="single-badge">' + (item.no || index + 1) + '</span></div>' +
+        '<div class="single-copy">' +
+          '<div class="single-text">' +
+            (isWord ? '<div class="tiles">' + tilesHTML(item) + '</div>' : '') +
+            '<p class="en">' + text + '</p>' +
             (item.ipa ? '<p class="ipa">' + esc(item.ipa) + '</p>' : '') +
             '<p class="zh">' + esc(item.zh) + '</p>' +
           '</div>' +
-          actions(item, "single-actions") +
+          '<button type="button" class="single-speak speak" data-text="' + text + '" data-key="' + key + '" aria-label="朗读">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>' +
+            '<span>朗读</span>' +
+          '</button>' +
+          '<button type="button" class="single-hide hidezh">隐藏释义</button>' +
         '</div>' +
       '</article></div>';
   }
@@ -787,15 +838,31 @@
     ? requested
     : (storedView() || (window.matchMedia("(max-width: 760px)").matches ? "single" : "grid"));
 
+  function fitDeck() {
+    if (view !== "single") return;
+    var small = window.matchMedia("(max-width: 760px)").matches;
+    if (!small) {
+      document.documentElement.style.removeProperty("--card-h");
+      return;
+    }
+    var headerH = document.querySelector("header").getBoundingClientRect().height;
+    var navH = document.querySelector("nav").getBoundingClientRect().height;
+    var chrome = headerH + navH + 118; /* deck-stage 内边距 + deck-bar + 上下留白 */
+    var h = Math.max(280, Math.min(560, window.innerHeight - chrome));
+    document.documentElement.style.setProperty("--card-h", Math.round(h) + "px");
+  }
+
   function setView(v, updateUrl) {
     view = v;
     sections.hidden = (v === "single");
     deckView.hidden = (v !== "single");
+    document.body.classList.toggle("single-mode", v === "single");
     document.querySelectorAll(".view-toggle button").forEach(function (b) {
       b.classList.toggle("on", b.dataset.view === v);
     });
     if (v === "single") {
       if (!deckReady) renderDeck();
+      fitDeck();
       requestAnimationFrame(function () { goTo(currentIndex); });
     }
     try { localStorage.setItem("review-view", v); } catch (e) {}
@@ -806,6 +873,7 @@
     }
   }
   setView(view, false);
+  window.addEventListener("resize", fitDeck);
 
   /* ---------- audio & interactions ---------- */
   var audio = new Audio();
