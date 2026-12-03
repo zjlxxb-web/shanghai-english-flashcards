@@ -563,6 +563,10 @@
   .single-copy .zh.hidden { visibility: hidden; }
   .single-copy .tile b { font-size: 24px; }
   .single-copy .tile small { font-size: 11px; }
+  /* 词组/句子无固定拼读色块，文字整体左对齐 */
+  .single-copy.no-tiles { text-align: left; }
+  .single-copy.no-tiles .single-text { justify-content: flex-start; }
+  .single-copy.no-tiles .single-meta { flex: 0 1 auto; }
   .single-speak {
     position: absolute; bottom: 12px; left: 12px;
     display: flex; align-items: center; justify-content: center; gap: 5px;
@@ -619,6 +623,9 @@
     .single-badge { width: 34px; height: 34px; top: 10px; left: 10px; font-size: 14px; }
     .single-copy { padding: 12px 14px 10px; min-height: 96px; gap: 4px; text-align: right; }
     .single-text { justify-content: space-between; gap: 10px; align-items: stretch; }
+    .single-copy.no-tiles { text-align: left; }
+    .single-copy.no-tiles .single-text { justify-content: flex-start; }
+    .single-copy.no-tiles .single-meta { flex: 0 1 auto; }
     .single-text .tiles { justify-content: flex-start; align-items: stretch; gap: 6px; }
     .single-copy .en { font-size: clamp(26px, 8vw, 38px); }
     .single-copy .ipa { font-size: 13px; }
@@ -828,7 +835,7 @@
             '<span>朗读</span>' +
           '</button>' +
           '<button type="button" class="single-hide hidezh">隐藏释义</button></div>' +
-        '<div class="single-copy">' +
+        '<div class="single-copy' + (isWord ? '' : ' no-tiles') + '">' +
           '<div class="single-text">' +
             (isWord ? '<div class="tiles">' + tilesHTML(item) + '</div>' : '') +
             '<div class="single-meta">' +
@@ -847,15 +854,40 @@
     nextBtn.disabled = currentIndex === flat.length - 1;
   }
 
+  /* 图片预加载：先加载相邻几张，再后台分批把全部图片放进缓存，
+     避免翻到新卡时才懒加载网络请求 + 解码造成卡顿 */
+  var preloaded = {};
+  function preloadImg(i) {
+    if (i < 0 || i >= flat.length) return;
+    var id = flat[i].item.id;
+    if (preloaded[id]) return;
+    preloaded[id] = true;
+    var pic = new Image();
+    pic.src = DATA.imageBase + "webp/" + id + ".webp";
+  }
+  function preloadAround(i) {
+    [0, -1, 1, -2, 2, -3, 3].forEach(function (k) { preloadImg(i + k); });
+  }
+  function preloadAll() {
+    var i = 0;
+    (function batch() {
+      for (var n = 0; n < 6 && i < flat.length; n++, i++) preloadImg(i);
+      if (i < flat.length) setTimeout(batch, 120);
+    })();
+  }
+
   function renderDeck() {
     deck.innerHTML = flat.map(singleCardHTML).join("");
     deckReady = true;
+    preloadAround(0);
+    setTimeout(preloadAll, 1000);
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (e.isIntersecting && e.intersectionRatio >= 0.55) {
             currentIndex = Number(e.target.dataset.index);
             updateCounter();
+            preloadAround(currentIndex);
           }
         });
       }, { root: deck, threshold: [0.55] });
@@ -872,6 +904,7 @@
     }
     currentIndex = i;
     updateCounter();
+    preloadAround(i);
   }
 
   function storedView() {
@@ -974,12 +1007,12 @@
     }
   });
 
-  prevBtn.addEventListener("click", function () { goTo(currentIndex - 1); });
-  nextBtn.addEventListener("click", function () { goTo(currentIndex + 1); });
+  prevBtn.addEventListener("click", function () { goTo(currentIndex - 1, true); });
+  nextBtn.addEventListener("click", function () { goTo(currentIndex + 1, true); });
   document.addEventListener("keydown", function (e) {
     if (view !== "single" || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
-    if (e.key === "ArrowLeft") { e.preventDefault(); goTo(currentIndex - 1); }
-    if (e.key === "ArrowRight") { e.preventDefault(); goTo(currentIndex + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); goTo(currentIndex - 1, true); }
+    if (e.key === "ArrowRight") { e.preventDefault(); goTo(currentIndex + 1, true); }
   });
 
   var toggleAll = document.getElementById("toggleAll");
