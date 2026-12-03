@@ -1192,27 +1192,33 @@
     var url = new URL(window.location.href);
     url.searchParams.set("unit", next.id);
     window.history.replaceState(null, "", url);
+    /* 每次切单元自动补跑预热：补齐尚未缓存的单元，保证后续首次切换也不卡 */
+    warmSectionsIdle();
   }
 
   /* 后台空闲预热：逐个单元预先构建 sections DOM 缓存（detach 状态，不挂载/不布局），
      让首次切到任意单元也直接命中缓存，不再卡在 innerHTML 全量构建。
-     每次 idle 只建一个单元，避免一次性长任务影响首屏交互。 */
-  (function warmSectionsIdle() {
-    var ids = DATA.units.map(function (u) { return u.id; })
-      .filter(function (id) { return id !== unitId; });
-    var i = 0;
+     - 页面加载时跑一次；之后每次切单元自动补跑（switchUnit 内调用），补齐尚未缓存的单元。
+     - 只处理「非当前单元且未缓存」者，用 warmRunning 防重入，重复调用几乎零成本。
+     - 每次 idle 只建一个单元，避免一次性长任务影响交互。 */
+  var warmRunning = false;
+  function warmSectionsIdle() {
+    if (warmRunning) return;
+    warmRunning = true;
     var kick = window.requestIdleCallback || function (f) { return setTimeout(f, 240); };
     function step() {
-      if (i >= ids.length) return;
-      var id = ids[i++];
-      if (!sectionsCache[id]) {
-        var u = DATA.units.filter(function (x) { return x.id === id; })[0];
-        if (u) sectionsCache[id] = buildSectionsNodes(u);
+      var next = null;
+      for (var i = 0; i < DATA.units.length; i++) {
+        var u = DATA.units[i];
+        if (u.id !== unitId && !sectionsCache[u.id]) { next = u; break; }
       }
+      if (!next) { warmRunning = false; return; }
+      sectionsCache[next.id] = buildSectionsNodes(next);
       kick(step, { timeout: 1200 });
     }
     kick(step, { timeout: 1500 });
-  })();
+  }
+  warmSectionsIdle();
 })();
 </script>
 </body>
