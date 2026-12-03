@@ -546,6 +546,10 @@
   .single-copy.no-tiles { text-align: left; }
   .single-copy.no-tiles .single-text { justify-content: flex-start; }
   .single-copy.no-tiles .single-meta { flex: 0 1 auto; }
+  /* 单词换行到第二行时（色块多、单词掉下去）整卡改为左对齐 */
+  .single-copy.wrapped { text-align: left; }
+  .single-copy.wrapped .single-text { justify-content: flex-start; }
+  .single-copy.wrapped .single-meta { flex: 0 1 auto; }
   .single-speak {
     position: absolute; bottom: 12px; left: 12px;
     display: flex; align-items: center; justify-content: center; gap: 5px;
@@ -604,6 +608,9 @@
     .single-copy.no-tiles { text-align: left; }
     .single-copy.no-tiles .single-text { justify-content: flex-start; }
     .single-copy.no-tiles .single-meta { flex: 0 1 auto; }
+    .single-copy.wrapped { text-align: left; }
+    .single-copy.wrapped .single-text { justify-content: flex-start; }
+    .single-copy.wrapped .single-meta { flex: 0 1 auto; }
     .single-text .tiles { justify-content: flex-start; align-items: stretch; gap: 6px; }
     .single-copy .en { font-size: clamp(26px, 8vw, 38px); }
     .single-copy .ipa { font-size: 13px; }
@@ -691,13 +698,33 @@
   }
 
   var params = new URLSearchParams(window.location.search);
-  var unitId = params.get("unit") || DATA.units[0].id;
+  /* 默认单元跟随闪卡首页当前单元：首页在 shanghai-flashcards-v2 里存 lesson 索引
+     （0=Starter, 1=Unit1, …, 8=Unit8），换算成 uN；URL 显式 ?unit= 仍优先 */
+  function rememberedUnitId() {
+    try {
+      var raw = localStorage.getItem("shanghai-flashcards-v2");
+      var st = raw ? JSON.parse(raw) : null;
+      if (st && Number.isInteger(st.lesson)) {
+        var id = "u" + st.lesson;
+        if (DATA.units.some(function (u) { return u.id === id; })) return id;
+      }
+    } catch (e) {}
+    return "u8";
+  }
+  var unitId = params.get("unit") || rememberedUnitId();
   var unit = DATA.units.filter(function (u) { return u.id === unitId; })[0] || DATA.units[0];
 
-  document.getElementById("unitLabel").textContent = unit.label;
-  document.getElementById("unitSubtitle").textContent = unit.subtitle;
-  document.title = unit.title + " · 看图认读";
-  document.getElementById("pageFooter").textContent = unit.title + " · 图文版 · 点击“朗读”可听发音";
+  var cnNo = ["一", "二", "三", "四", "五"];
+  function applyUnitMeta() {
+    document.getElementById("unitLabel").textContent = unit.label;
+    document.getElementById("unitSubtitle").textContent = unit.subtitle;
+    document.title = unit.title + " · 看图认读";
+    document.getElementById("pageFooter").textContent = unit.title + " · 图文版 · 点击“朗读”可听发音";
+    document.getElementById("groupNav").innerHTML = unit.groups.map(function (g, i) {
+      return '<a href="#' + g.key + '" data-group="' + g.key + '">' + (cnNo[i] || (i + 1)) + '、' + g.title + '</a>';
+    }).join("");
+  }
+  applyUnitMeta();
 
   var unitSwitcher = document.getElementById("unitSwitcher");
   unitSwitcher.innerHTML = '<select id="unitSelect" aria-label="选择单元">' +
@@ -706,15 +733,8 @@
     }).join("") +
     '</select>';
   unitSwitcher.querySelector("select").addEventListener("change", function (e) {
-    var url = new URL(window.location.href);
-    url.searchParams.set("unit", e.target.value);
-    window.location.href = url.toString();
+    switchUnit(e.target.value);
   });
-
-  var cnNo = ["一", "二", "三", "四", "五"];
-  document.getElementById("groupNav").innerHTML = unit.groups.map(function (g, i) {
-    return '<a href="#' + g.key + '" data-group="' + g.key + '">' + (cnNo[i] || (i + 1)) + '、' + g.title + '</a>';
-  }).join("");
 
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -773,26 +793,34 @@
       '</div></article>';
   }
 
-  sections.innerHTML = unit.groups.map(function (g) {
-    var cards = g.key === "words"
-      ? g.items.map(wordCardHTML).join("")
-      : g.items.map(cardHTML).join("");
-    return '<section id="' + g.key + '" class="' + g.key + '">' +
-      '<div class="section-head">' +
-        '<div class="section-no">' + g.no + '</div>' +
-        '<div><h2>' + g.title + '</h2><p>' + g.req + '</p></div>' +
-      '</div>' +
-      '<div class="grid">' + cards + '</div>' +
-      '</section>';
-  }).join("");
+  function renderSections() {
+    sections.innerHTML = unit.groups.map(function (g) {
+      var cards = g.key === "words"
+        ? g.items.map(wordCardHTML).join("")
+        : g.items.map(cardHTML).join("");
+      return '<section id="' + g.key + '" class="' + g.key + '">' +
+        '<div class="section-head">' +
+          '<div class="section-no">' + g.no + '</div>' +
+          '<div><h2>' + g.title + '</h2><p>' + g.req + '</p></div>' +
+        '</div>' +
+        '<div class="grid">' + cards + '</div>' +
+        '</section>';
+    }).join("");
+  }
 
   /* ---------- single-card deck ---------- */
   var flat = [];
   var groupStart = {};
-  unit.groups.forEach(function (g) {
-    groupStart[g.key] = flat.length;
-    g.items.forEach(function (item) { flat.push({ item: item, group: g }); });
-  });
+  function rebuildFlat() {
+    flat = [];
+    groupStart = {};
+    unit.groups.forEach(function (g) {
+      groupStart[g.key] = flat.length;
+      g.items.forEach(function (item) { flat.push({ item: item, group: g }); });
+    });
+  }
+  renderSections();
+  rebuildFlat();
 
   var deckView = document.getElementById("deckView");
   var deck = document.getElementById("deck");
@@ -835,6 +863,17 @@
     nextBtn.disabled = currentIndex === flat.length - 1;
   }
 
+  /* 单词卡若色块与完整单词不在同一行（换行到第二行），整卡改为左对齐 */
+  function syncWrap(slide) {
+    if (!slide) return;
+    var box = slide.querySelector(".single-copy");
+    var tiles = slide.querySelector(".tiles");
+    var meta = slide.querySelector(".single-meta");
+    if (!box || !tiles || !meta) return;
+    var wrapped = meta.getBoundingClientRect().top > tiles.getBoundingClientRect().top + 4;
+    box.classList.toggle("wrapped", wrapped);
+  }
+
   /* 参考首页闪卡的图片调度：持有 Image 对象引用 + decode 后台预解码，
      只保留当前±2 的解码位图，翻到时直接合成不再等待解码；远离的释放引用交回浏览器回收 */
   var imgPool = {};
@@ -864,23 +903,43 @@
     getImg(i - 2); getImg(i + 2);
   }
 
+  var deckIO = null;
   function renderDeck() {
+    if (deckIO) { deckIO.disconnect(); deckIO = null; }
     deck.innerHTML = flat.map(singleCardHTML).join("");
     deckReady = true;
+    currentIndex = 0;
     preloadAround(0);
     if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
+      deckIO = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (e.isIntersecting && e.intersectionRatio >= 0.55) {
             currentIndex = Number(e.target.dataset.index);
             updateCounter();
+            syncWrap(e.target);
             preloadAround(currentIndex);
           }
         });
       }, { root: deck, threshold: [0.55] });
-      [].forEach.call(deck.children, function (el) { io.observe(el); });
+      [].forEach.call(deck.children, function (el) { deckIO.observe(el); });
     }
     updateCounter();
+    syncWrap(deck.children[0]);
+    /* 后台分批预热各分区起始卡，避免点击「二、词组认读」跳转时图片现解码造成卡顿 */
+    var starts = Object.keys(groupStart).map(function (k) { return groupStart[k]; })
+      .filter(function (i) { return i > 2; });
+    if (starts.length) {
+      var si = 0;
+      function warmNext() {
+        if (si >= starts.length) return;
+        warmImg(starts[si]); warmImg(starts[si] + 1);
+        si++;
+        var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 120); };
+        idle(warmNext, { timeout: 600 });
+      }
+      var kick = window.requestIdleCallback || function (f) { return setTimeout(f, 300); };
+      kick(warmNext, { timeout: 1000 });
+    }
   }
 
   function goTo(i, instant) {
@@ -891,6 +950,7 @@
     }
     currentIndex = i;
     updateCounter();
+    syncWrap(el);
     preloadAround(i);
   }
 
@@ -1030,6 +1090,31 @@
     });
     toggleAll.textContent = shouldHide ? "全部显示中文" : "全部隐藏中文";
   });
+
+  /* 单元本地切换：不整页刷新，只重渲染数据驱动的区块，避免重复下载 HTML/JS/CSS */
+  function switchUnit(newId) {
+    var next = DATA.units.filter(function (u) { return u.id === newId; })[0];
+    if (!next || next.id === unit.id) return;
+    clearPlaying();
+    audio.pause();
+    unit = next;
+    unitId = next.id;
+    applyUnitMeta();
+    var sel = document.getElementById("unitSelect");
+    if (sel) sel.value = next.id;
+    renderSections();
+    rebuildFlat();
+    if (view === "single") {
+      renderDeck();
+      deck.scrollLeft = 0;
+      fitDeck();
+      syncWrap(deck.children[0]);
+    }
+    toggleAll.textContent = "全部隐藏中文";
+    var url = new URL(window.location.href);
+    url.searchParams.set("unit", next.id);
+    window.history.replaceState(null, "", url);
+  }
 })();
 </script>
 </body>
