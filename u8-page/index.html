@@ -45,98 +45,52 @@
     padding: 0 22px 70px;
   }
 
-  /* ---------- Header ---------- */
+  /* ---------- Header：与首页 .top 一致的浅色紧凑栏 ---------- */
   header {
-    position: relative;
-    margin: 0 -22px 22px;
-    padding: 30px 22px 28px;
-    background: #394fae;
-    border: 1px solid #273982;
-    border-width: 0 0 1px;
-    border-radius: 0 0 19px 19px;
-    overflow: hidden;
-  }
-  /* 首页 hero 同款点阵纹理 */
-  header::before {
-    content: "";
-    position: absolute; inset: 0;
-    background: radial-gradient(circle, #ffffff38 1px, transparent 1.3px) 0 0 / 15px 15px;
-    -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 90%);
-    mask-image: linear-gradient(90deg, transparent 30%, #000 90%);
-    pointer-events: none;
-  }
-  header::after {
-    content: "";
-    position: absolute;
-    width: 220px; height: 220px; right: -60px; top: -100px;
-    border: 1px dashed #dbe5fcaa;
-    border-radius: 50%;
-    transform: rotate(-18deg);
-    pointer-events: none;
+    margin: 0 0 22px;
+    background: #fffdf6;
+    border-bottom: 1px solid #e9e6db;
   }
 
   .header-inner {
     max-width: 1180px;
     margin: 0 auto;
+    padding: 0 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    position: relative;
-    z-index: 1;
+    min-height: 56px;
   }
 
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    color: var(--lime);
-    font-weight: 800;
+  .brand {
+    display: flex; align-items: center; gap: 12px;
+    font-weight: 900; font-size: 17px; line-height: 1.2;
+    color: var(--ink);
   }
-
-  .eyebrow::before {
-    content: "";
-    width: 22px;
-    height: 3px;
-    background: var(--lime);
-    border-radius: 2px;
+  .brand-icon {
+    display: grid; place-items: center;
+    width: 38px; height: 38px; border-radius: 12px;
+    background: var(--blue); color: #fff;
+    transform: rotate(-7deg);
+    font-family: var(--en); font-size: 20px; font-weight: 900;
   }
-
-  h1 {
-    font-family: var(--sans);
-    font-size: clamp(30px, 4.6vw, 46px);
-    line-height: 1.09;
-    margin: 8px 0 6px;
-    letter-spacing: -0.04em;
-    font-weight: 950;
-    color: #fff;
-  }
-
-  h1 .unit {
-    color: var(--lime);
-    font-family: var(--en);
-    font-weight: 800;
-  }
-
-  .subtitle {
-    margin: 0;
-    color: #f0f1ff;
-    font-size: 14px;
-    font-weight: 650;
+  .sr-only {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
 
   .home-link {
-    flex: 0 0 auto; align-self: flex-start;
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 9px 15px; border: 1px solid #c7d0ff; border-radius: 11px;
-    background: #fff; color: #2a3d8f;
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 8px 14px; border-radius: 100px;
+    background: #e7edff; color: #2a3d8f;
     font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap;
-    box-shadow: 0 3px 10px rgba(20,30,80,0.18); transition: 0.18s ease;
+    transition: 0.18s ease;
   }
-  .home-link:hover { background: #e8edff; transform: translateY(-1px); }
-  .home-link span { font-size: 18px; line-height: 1; }
+  .home-link:hover { background: #dbe4fd; transform: translateY(-1px); }
+  .home-link span { font-size: 17px; line-height: 1; }
 
   /* ---------- Nav ---------- */
   nav {
@@ -466,13 +420,12 @@
 
   @media (max-width: 760px) {
     .wrap { padding: 0 12px 36px; }
-    header { margin: 0 -12px 14px; padding: 18px 14px 15px; }
-    header::before, header::after { display: none; }
-    .eyebrow { font-size: 11px; letter-spacing: 0.12em; }
-    h1 { font-size: 27px; margin: 6px 0 4px; }
-    .subtitle { font-size: 12px; }
-    .home-link { padding: 7px 11px; font-size: 12px; }
-    .home-link span { font-size: 17px; }
+    header { margin: 0 0 14px; }
+    .header-inner { padding: 0 12px; min-height: 46px; }
+    .brand { font-size: 15px; gap: 8px; }
+    .brand-icon { width: 30px; height: 30px; border-radius: 9px; font-size: 17px; }
+    .home-link { padding: 6px 12px; font-size: 12px; }
+    .home-link span { font-size: 16px; }
     .unit-switcher select { font-size: 12px; padding: 6px 26px 6px 10px; }
     nav { padding: 8px 0; gap: 8px; margin-bottom: 14px; }
     nav a, nav button { font-size: 12px; padding: 6px 10px; }
@@ -630,11 +583,8 @@
   /* ============ 手机单卡：参考首页单词卡（图在上、字在下），必须置于主样式之后 ============ */
   @media (max-width: 760px) {
     body.single-mode .wrap { padding: 0 12px 18px; }
-    body.single-mode header { padding: 11px 14px 10px; margin: 0 -12px 10px; }
-    body.single-mode header::before, body.single-mode header::after { display: none; }
-    body.single-mode .eyebrow { display: none; }
-    body.single-mode h1 { font-size: 22px; margin: 0 0 2px; }
-    body.single-mode .subtitle { font-size: 11px; }
+    body.single-mode header { margin: 0 0 10px; }
+    body.single-mode .header-inner { min-height: 46px; }
     body.single-mode nav { padding: 6px 0; gap: 6px; margin-bottom: 10px; }
     body.single-mode nav a, body.single-mode nav button { font-size: 11px; padding: 6px 9px; }
 
@@ -680,11 +630,12 @@
 
 <header>
   <div class="header-inner">
-    <div>
-      <div class="eyebrow">ENGLISH · GRADE 1</div>
-      <h1><span class="unit" id="unitLabel">Unit 8</span> 整理卷</h1>
-      <p class="subtitle" id="unitSubtitle">看图认读 · 听音跟读 · 快乐复习</p>
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">Aa</span>
+      <span>整理卷复习</span>
     </div>
+    <h1 class="sr-only" id="pageTitle"><span class="unit" id="unitLabel">Unit 8</span> 整理卷</h1>
+    <p class="sr-only" id="unitSubtitle">看图认读 · 听音跟读 · 快乐复习</p>
     <a class="home-link" href="../index.html">闪卡首页 <span aria-hidden="true">›</span></a>
   </div>
 </header>
@@ -697,12 +648,12 @@
     </div>
     <div class="nav-tools">
       <span class="view-toggle" role="group" aria-label="卡片视图">
-        <button type="button" data-view="grid">多卡</button>
-        <button type="button" data-view="single" class="on">单卡</button>
+        <button type="button" data-view="grid">多张</button>
+        <button type="button" data-view="single" class="on">单张</button>
       </span>
       <span class="accent-toggle" role="group" aria-label="发音口音">
-        <button type="button" data-accent="uk" class="on">UK</button>
-        <button type="button" data-accent="us">US</button>
+        <button type="button" data-accent="uk">英式</button>
+        <button type="button" data-accent="us" class="on">美式</button>
       </span>
       <button id="toggleAll" type="button">全部隐藏中文</button>
     </div>
@@ -949,7 +900,7 @@
   var requested = params.get("view");
   var view = requested === "single" || requested === "grid"
     ? requested
-    : (storedView() || (window.matchMedia("(max-width: 760px)").matches ? "single" : "grid"));
+    : (storedView() || "single");
 
   function fitDeck() {
     if (view !== "single") return;
@@ -993,7 +944,7 @@
   audio.addEventListener("ended", clearPlaying);
   audio.addEventListener("pause", clearPlaying);
   audio.preload = "none";
-  var accent = "uk";
+  var accent = "us";
   var playingBtn = null;
   function clearPlaying() {
     if (playingBtn) {
