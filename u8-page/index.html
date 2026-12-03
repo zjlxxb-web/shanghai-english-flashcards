@@ -433,30 +433,52 @@
   }
 
   @media (max-width: 760px) {
-    .wrap { padding: 0 14px 50px; }
-    header { margin: 0 -14px 20px; padding: 26px 14px 24px; }
-    h1 { font-size: 34px; }
-    .subtitle { font-size: 13px; }
-    .section-head h2 { font-size: 22px; }
-    .section-head p { font-size: 12px; }
-    .words .grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-    .phrases .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-    .sentences .grid { grid-template-columns: 1fr; gap: 12px; }
+    .wrap { padding: 0 12px 36px; }
+    header { margin: 0 -12px 14px; padding: 18px 14px 15px; }
+    header::before, header::after { display: none; }
+    .eyebrow { font-size: 11px; letter-spacing: 0.12em; }
+    h1 { font-size: 27px; margin: 6px 0 4px; }
+    .subtitle { font-size: 12px; }
+    nav { padding: 8px 0; gap: 8px; margin-bottom: 14px; }
+    nav a, nav button { font-size: 12px; padding: 6px 10px; }
+    .nav-links {
+      flex-wrap: nowrap; overflow-x: auto; width: 100%;
+      padding-bottom: 2px; scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links > * { flex: 0 0 auto; }
+    .nav-tools { width: 100%; margin-left: 0; justify-content: space-between; }
+    section { margin-top: 26px; }
+    .section-head { gap: 10px; margin-bottom: 12px; padding-bottom: 9px; }
+    .section-head h2 { font-size: 20px; }
+    .section-head p { font-size: 11px; }
+    .section-no { width: 36px; height: 36px; font-size: 16px; border-radius: 10px; }
+    .words .grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+    .phrases .grid { grid-template-columns: 1fr; gap: 10px; }
+    .sentences .grid { grid-template-columns: 1fr; gap: 10px; }
     .sentences .card { grid-template-columns: 1fr; }
-    .sentences .pic { aspect-ratio: 1 / 1; height: auto; }
-    .sentences .body { padding: 14px 16px; }
-    nav a, nav button { font-size: 13px; padding: 7px 11px; }
-    nav button { margin-left: 0; }
+    .sentences .pic { aspect-ratio: 1 / 1; height: auto; min-height: 0; }
+    .sentences .body { padding: 12px 14px; }
     .word-actions button, .actions button { min-height: 40px; }
+
+    .slide { flex-basis: 92vw; }
+    .single-card { grid-template-columns: 1fr; align-items: start; }
+    .single-pic { aspect-ratio: auto; height: 36vh; min-height: 200px; }
+    .single-pic img { object-fit: contain; }
+    .single-info { padding: 14px 16px; gap: 8px; }
+    .single-info .en { font-size: 26px; }
+    .single-info .ipa { font-size: 13px; }
+    .single-info .zh { font-size: 16px; }
+    .single-actions button { min-height: 44px; }
+    .deck-bar { margin-top: 4px; }
   }
 
   @media (max-width: 420px) {
-    .word-panel-top { flex-direction: column; align-items: stretch; gap: 10px; }
+    .word-panel-top { flex-direction: column; align-items: stretch; gap: 8px; }
     .tiles { justify-content: flex-start; }
-    .word-meta .en { font-size: 22px; }
-    .nav-links { width: 100%; }
-    nav button { width: 100%; }
-    .stamp { display: none; }
+    .word-meta .en { font-size: 21px; }
+    .nav-tools { gap: 6px; }
+    nav .view-toggle button, nav .accent-toggle button { padding: 6px 9px; }
   }
 
   @media print {
@@ -476,6 +498,74 @@
     padding: 6px 12px; border: 0; background: transparent; color: var(--ink-soft); cursor: pointer;
   }
   .accent-toggle button.on { background: var(--accent); color: #fff; }
+
+  /* ---------- image fallback ---------- */
+  .word-pic picture, .pic picture, .single-pic picture { display: block; width: 100%; height: 100%; }
+
+  /* ---------- view toggle ---------- */
+  nav .view-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--card); }
+  nav .view-toggle button {
+    margin: 0; border: 0; border-radius: 0; padding: 6px 13px;
+    font-size: 12px; font-weight: 800; background: transparent; color: var(--ink-soft);
+  }
+  nav .view-toggle button.on { background: var(--accent); color: #fff; }
+
+  /* ---------- single card mode ---------- */
+  #sections[hidden], #deckView[hidden] { display: none; }
+  .deck-bar { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 2px 0 4px; }
+  .deck-nav {
+    width: 46px; height: 46px; border-radius: 50%; font-size: 28px; line-height: 1;
+    display: grid; place-items: center; padding: 0; color: var(--accent-dark) !important;
+  }
+  .deck-nav:disabled { opacity: 0.35; cursor: default; transform: none !important; }
+  #deckCounter { font-family: var(--en); font-size: 15px; font-weight: 800; color: var(--ink-soft); min-width: 78px; text-align: center; }
+  .deck {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    padding: 6px 0 14px; overscroll-behavior-x: contain;
+  }
+  .deck::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 min(92vw, 800px); scroll-snap-align: center; scroll-snap-stop: always; }
+  .single-card {
+    display: grid; grid-template-columns: 1fr 1fr; align-items: stretch;
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+    overflow: hidden; box-shadow: var(--shadow); min-height: 380px;
+  }
+  .single-pic { position: relative; background: #f2e6cf; overflow: hidden; }
+  .single-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .single-badge {
+    position: absolute; top: 14px; left: 14px; z-index: 1;
+    width: 40px; height: 40px; border-radius: 50%; background: #fffaf0;
+    border: 1px solid var(--line); color: var(--accent);
+    font-family: var(--en); font-weight: 800; font-size: 16px;
+    display: grid; place-items: center; box-shadow: 0 2px 8px rgba(96,74,45,0.14);
+  }
+  .single-info { display: flex; flex-direction: column; justify-content: center; gap: 11px; padding: 22px 24px; }
+  .single-info .en { font-size: 30px; margin: 0; line-height: 1.2; }
+  .single-info .ipa { font-family: var(--en); font-size: 15px; color: var(--ink-soft); margin: 0; }
+  .single-info .zh { font-family: var(--serif); font-size: 18px; color: var(--ink-soft); margin: 0; }
+  .single-actions { display: flex; gap: 10px; margin-top: 6px; }
+  .single-actions button {
+    flex: 1; font-family: var(--sans); font-size: 14px; color: var(--ink-soft);
+    background: #fffdf8; border: 1px solid var(--line); border-radius: 999px;
+    padding: 10px 8px; cursor: pointer; transition: 0.15s ease;
+  }
+  .single-actions button:hover { color: var(--accent-dark); border-color: var(--accent); background: #fff6e8; }
+  .deck-hint { text-align: center; color: var(--ink-soft); font-size: 12px; padding: 2px 0 0; }
+
+  /* 单卡手机样式：必须放在通用单卡样式之后，避免被覆盖 */
+  @media (max-width: 760px) {
+    .slide { flex: 0 0 92vw; }
+    .single-card { grid-template-columns: 1fr; align-items: start; }
+    .single-pic { aspect-ratio: auto; height: 36vh; min-height: 200px; }
+    .single-pic img { object-fit: contain; }
+    .single-info { padding: 14px 16px; gap: 8px; }
+    .single-info .en { font-size: 26px; }
+    .single-info .ipa { font-size: 13px; }
+    .single-info .zh { font-size: 16px; }
+    .single-actions button { min-height: 44px; }
+    footer { font-size: 11px; padding-left: 8px; padding-right: 8px; }
+  }
 </style>
 </head>
 <body>
@@ -498,6 +588,10 @@
       <span id="groupNav" class="nav-links"></span>
     </div>
     <div class="nav-tools">
+      <span class="view-toggle" role="group" aria-label="卡片视图">
+        <button type="button" data-view="grid">多卡</button>
+        <button type="button" data-view="single" class="on">单卡</button>
+      </span>
       <span class="accent-toggle" role="group" aria-label="发音口音">
         <button type="button" data-accent="uk" class="on">UK</button>
         <button type="button" data-accent="us">US</button>
@@ -508,17 +602,28 @@
 
   <div id="sections"></div>
 
+  <div id="deckView" hidden>
+    <div class="deck-bar">
+      <button type="button" class="deck-nav" id="deckPrev" aria-label="上一张">‹</button>
+      <span id="deckCounter">1 / 1</span>
+      <button type="button" class="deck-nav" id="deckNext" aria-label="下一张">›</button>
+    </div>
+    <div class="deck" id="deck"></div>
+    <p class="deck-hint">左右滑动切换 · 点击「朗读」听发音</p>
+  </div>
+
   <footer id="pageFooter"></footer>
 </div>
 
-<script src="../review-data.js"></script><script src="../review-data.js"></script>
+<script src="../review-data.js"></script>
 <script>
 (function () {
   "use strict";
 
   var DATA = window.REVIEW_DATA;
+  var sections = document.getElementById("sections");
   if (!DATA || !DATA.units || !DATA.units.length) {
-    document.getElementById("sections").textContent = "数据未加载，请检查 review-data.js。";
+    sections.textContent = "数据未加载，请检查 review-data.js。";
     return;
   }
 
@@ -537,35 +642,42 @@
 
   var cnNo = ["一", "二", "三", "四", "五"];
   document.getElementById("groupNav").innerHTML = unit.groups.map(function (g, i) {
-    return '<a href="#' + g.key + '">' + (cnNo[i] || (i + 1)) + '、' + g.title + '</a>';
+    return '<a href="#' + g.key + '" data-group="' + g.key + '">' + (cnNo[i] || (i + 1)) + '、' + g.title + '</a>';
   }).join("");
 
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  }
+  function imgTag(item, eager) {
+    var base = DATA.imageBase;
+    return '<picture>' +
+      '<source type="image/webp" srcset="' + base + 'webp/' + item.id + '.webp" />' +
+      '<img src="' + base + item.id + '.png" alt="' + esc(item.en) + '" loading="' +
+        (eager ? 'eager' : 'lazy') + '" decoding="async" />' +
+      '</picture>';
+  }
   function tileClass(text, i) {
     if (i === 0) return text.length === 1 ? "t-orange" : "t-yellow";
     if (i === 1) return "t-purple";
     return "t-green";
   }
-  function esc(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  function tilesHTML(item) {
+    return (item.parts || []).map(function (part, i) {
+      return '<span class="tile ' + tileClass(part[0], i) + '"><b>' + esc(part[0]) + '</b><small>' + esc(part[1]) + '</small></span>';
+    }).join("");
   }
-  function imgTag(item) {
-    return '<img src="' + DATA.imageBase + item.id + '.png" alt="' + esc(item.en) + '" loading="lazy" />';
-  }
-  function actions(item) {
-    return '<div class="word-actions">' +
+  function actions(item, cls) {
+    return '<div class="' + (cls || "word-actions") + '">' +
       '<button type="button" class="speak" data-text="' + esc(item.en) + '" data-key="' + esc(item.audioKey) + '">朗读</button>' +
       '<button type="button" class="hidezh">隐藏释义</button>' +
       '</div>';
   }
   function wordCardHTML(item, index) {
-    var tiles = (item.parts || []).map(function (part, i) {
-      return '<span class="tile ' + tileClass(part[0], i) + '"><b>' + esc(part[0]) + '</b><small>' + esc(part[1]) + '</small></span>';
-    }).join("");
-    return '<article class="word-card">' +
+    return '<article class="word-card" data-card>' +
       '<div class="word-pic">' + imgTag(item) + '<div class="badge">' + (item.no || index + 1) + '</div></div>' +
       '<div class="word-panel">' +
         '<div class="word-panel-top">' +
-          '<div class="tiles">' + tiles + '</div>' +
+          '<div class="tiles">' + tilesHTML(item) + '</div>' +
           '<div class="word-meta">' +
             '<p class="en">' + esc(item.en) + '</p>' +
             (item.ipa ? '<p class="ipa">' + esc(item.ipa) + '</p>' : '') +
@@ -576,7 +688,7 @@
       '</div></article>';
   }
   function cardHTML(item, index) {
-    return '<article class="card">' +
+    return '<article class="card" data-card>' +
       '<div class="pic">' + imgTag(item) + '<div class="badge">' + (index + 1) + '</div></div>' +
       '<div class="body">' +
         '<p class="en">' + esc(item.en) + '</p>' +
@@ -588,13 +700,10 @@
       '</div></article>';
   }
 
-  document.getElementById("sections").innerHTML = unit.groups.map(function (g) {
-    var cards;
-    if (g.key === "words") {
-      cards = g.items.map(wordCardHTML).join("");
-    } else {
-      cards = g.items.map(cardHTML).join("");
-    }
+  sections.innerHTML = unit.groups.map(function (g) {
+    var cards = g.key === "words"
+      ? g.items.map(wordCardHTML).join("")
+      : g.items.map(cardHTML).join("");
     return '<section id="' + g.key + '" class="' + g.key + '">' +
       '<div class="section-head">' +
         '<div class="section-no">' + g.no + '</div>' +
@@ -604,10 +713,104 @@
       '</section>';
   }).join("");
 
+  /* ---------- single-card deck ---------- */
+  var flat = [];
+  var groupStart = {};
+  unit.groups.forEach(function (g) {
+    groupStart[g.key] = flat.length;
+    g.items.forEach(function (item) { flat.push({ item: item, group: g }); });
+  });
+
+  var deckView = document.getElementById("deckView");
+  var deck = document.getElementById("deck");
+  var counter = document.getElementById("deckCounter");
+  var prevBtn = document.getElementById("deckPrev");
+  var nextBtn = document.getElementById("deckNext");
+  var currentIndex = 0;
+  var deckReady = false;
+
+  function singleCardHTML(entry, index) {
+    var item = entry.item;
+    var isWord = entry.group.key === "words";
+    return '<div class="slide" data-index="' + index + '" data-group="' + entry.group.key + '">' +
+      '<article class="single-card" data-card>' +
+        '<div class="single-pic">' + imgTag(item, index < 3) +
+          '<div class="single-badge">' + (item.no || index + 1) + '</div></div>' +
+        '<div class="single-info">' +
+          (isWord ? '<div class="tiles">' + tilesHTML(item) + '</div>' : '') +
+          '<div class="single-meta">' +
+            '<p class="en">' + esc(item.en) + '</p>' +
+            (item.ipa ? '<p class="ipa">' + esc(item.ipa) + '</p>' : '') +
+            '<p class="zh">' + esc(item.zh) + '</p>' +
+          '</div>' +
+          actions(item, "single-actions") +
+        '</div>' +
+      '</article></div>';
+  }
+
+  function updateCounter() {
+    counter.textContent = (currentIndex + 1) + " / " + flat.length;
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.disabled = currentIndex === flat.length - 1;
+  }
+
+  function renderDeck() {
+    deck.innerHTML = flat.map(singleCardHTML).join("");
+    deckReady = true;
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && e.intersectionRatio >= 0.55) {
+            currentIndex = Number(e.target.dataset.index);
+            updateCounter();
+          }
+        });
+      }, { root: deck, threshold: [0.55] });
+      [].forEach.call(deck.children, function (el) { io.observe(el); });
+    }
+    updateCounter();
+  }
+
+  function goTo(i) {
+    i = Math.max(0, Math.min(flat.length - 1, i));
+    var el = deck.children[i];
+    if (el) el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    currentIndex = i;
+    updateCounter();
+  }
+
+  function storedView() {
+    try { return localStorage.getItem("review-view"); } catch (e) { return null; }
+  }
+  var requested = params.get("view");
+  var view = requested === "single" || requested === "grid"
+    ? requested
+    : (storedView() || (window.matchMedia("(max-width: 760px)").matches ? "single" : "grid"));
+
+  function setView(v, updateUrl) {
+    view = v;
+    sections.hidden = (v === "single");
+    deckView.hidden = (v !== "single");
+    document.querySelectorAll(".view-toggle button").forEach(function (b) {
+      b.classList.toggle("on", b.dataset.view === v);
+    });
+    if (v === "single") {
+      if (!deckReady) renderDeck();
+      requestAnimationFrame(function () { goTo(currentIndex); });
+    }
+    try { localStorage.setItem("review-view", v); } catch (e) {}
+    if (updateUrl) {
+      var url = new URL(window.location.href);
+      if (v === "grid") url.searchParams.delete("view"); else url.searchParams.set("view", v);
+      window.history.replaceState(null, "", url);
+    }
+  }
+  setView(view, false);
+
+  /* ---------- audio & interactions ---------- */
   var audio = new Audio();
   audio.preload = "none";
   var accent = "uk";
-
   function speak(text, key) {
     var src = DATA.audioBase + accent + "/" + key + ".mp3";
     function fallback() {
@@ -627,6 +830,9 @@
   }
 
   document.addEventListener("click", function (e) {
+    var viewBtn = e.target.closest(".view-toggle button");
+    if (viewBtn) { setView(viewBtn.dataset.view, true); return; }
+
     var accentBtn = e.target.closest(".accent-toggle button");
     if (accentBtn) {
       accent = accentBtn.dataset.accent;
@@ -635,18 +841,33 @@
       });
       return;
     }
+
     var speakBtn = e.target.closest(".speak");
-    if (speakBtn) {
-      speak(speakBtn.dataset.text, speakBtn.dataset.key);
-      return;
-    }
+    if (speakBtn) { speak(speakBtn.dataset.text, speakBtn.dataset.key); return; }
+
     var hideBtn = e.target.closest(".hidezh");
     if (hideBtn) {
-      var scope = hideBtn.closest(".word-card") || hideBtn.closest(".card");
+      var scope = hideBtn.closest("[data-card]");
       var zh = scope.querySelector(".zh");
       zh.classList.toggle("hidden");
       hideBtn.textContent = zh.classList.contains("hidden") ? "显示释义" : "隐藏释义";
     }
+  });
+
+  document.getElementById("groupNav").addEventListener("click", function (e) {
+    var link = e.target.closest("a[data-group]");
+    if (link && view === "single") {
+      e.preventDefault();
+      goTo(groupStart[link.dataset.group] || 0);
+    }
+  });
+
+  prevBtn.addEventListener("click", function () { goTo(currentIndex - 1); });
+  nextBtn.addEventListener("click", function () { goTo(currentIndex + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (view !== "single" || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); goTo(currentIndex - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); goTo(currentIndex + 1); }
   });
 
   var toggleAll = document.getElementById("toggleAll");
