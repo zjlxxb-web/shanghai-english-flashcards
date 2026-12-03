@@ -303,7 +303,13 @@
   .t-green  { background: #cbe8c8; border-color: #a9d3a5; color: #2f6239; }
   .t-orange { background: #f7c79c; border-color: #edb080; color: #7a441f; }
 
-  .word-meta { min-width: 0; flex: 1; text-align: right; }
+  /* 多卡词卡：色块保持一行不换行、完整单词左对齐 */
+  .word-panel .tiles { flex-wrap: nowrap; gap: 5px; }
+  .word-panel .tile { min-width: 0; padding: 6px 5px 4px; flex: 0 0 auto; }
+  .word-panel .tile b { font-size: 19px; }
+  .word-panel .tile small { font-size: 9px; }
+
+  .word-meta { min-width: 0; flex: 1; text-align: left; }
   .word-meta .en { font-size: 24px; margin: 0 0 1px; }
   .word-meta .ipa { font-family: var(--en); font-size: 13px; color: var(--ink-soft); margin: 0; }
   .word-meta .zh { font-family: var(--serif); font-size: 15px; margin: 3px 0 0; }
@@ -537,7 +543,10 @@
     padding: 2px 0 8px; overscroll-behavior-x: contain;
   }
   .deck::-webkit-scrollbar { display: none; }
-  .slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+  .slide {
+    flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always;
+    content-visibility: auto; contain-intrinsic-size: auto 500px;
+  }
   .single-card {
     display: grid; grid-template-columns: 1fr 1fr; align-items: stretch;
     background: var(--card); border: 1px solid var(--line); border-radius: 19px;
@@ -857,33 +866,39 @@
     nextBtn.disabled = currentIndex === flat.length - 1;
   }
 
-  /* 图片预加载：先加载相邻几张，再后台分批把全部图片放进缓存，
-     避免翻到新卡时才懒加载网络请求 + 解码造成卡顿 */
-  var preloaded = {};
-  function preloadImg(i) {
-    if (i < 0 || i >= flat.length) return;
+  /* 参考首页闪卡的图片调度：持有 Image 对象引用 + decode 后台预解码，
+     只保留当前±2 的解码位图，翻到时直接合成不再等待解码；远离的释放引用交回浏览器回收 */
+  var imgPool = {};
+  function getImg(i) {
+    if (i < 0 || i >= flat.length) return null;
     var id = flat[i].item.id;
-    if (preloaded[id]) return;
-    preloaded[id] = true;
-    var pic = new Image();
-    pic.src = DATA.imageBase + "webp/" + id + ".webp";
+    var pic = imgPool[id];
+    if (!pic) {
+      pic = new Image();
+      pic.decoding = "async";
+      pic.src = DATA.imageBase + "webp/" + id + ".webp";
+      imgPool[id] = pic;
+    }
+    return pic;
+  }
+  function warmImg(i) {
+    var pic = getImg(i);
+    if (pic && pic.decode && !pic.dataset.ready) {
+      pic.decode().then(function () { pic.dataset.ready = "1"; }).catch(function () {});
+    }
   }
   function preloadAround(i) {
-    [0, -1, 1, -2, 2, -3, 3].forEach(function (k) { preloadImg(i + k); });
-  }
-  function preloadAll() {
-    var i = 0;
-    (function batch() {
-      for (var n = 0; n < 6 && i < flat.length; n++, i++) preloadImg(i);
-      if (i < flat.length) setTimeout(batch, 120);
-    })();
+    warmImg(i);
+    warmImg(i - 1);
+    warmImg(i + 1);
+    // 更远的两张只发起请求不强制解码，减少内存
+    getImg(i - 2); getImg(i + 2);
   }
 
   function renderDeck() {
     deck.innerHTML = flat.map(singleCardHTML).join("");
     deckReady = true;
     preloadAround(0);
-    setTimeout(preloadAll, 1000);
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
