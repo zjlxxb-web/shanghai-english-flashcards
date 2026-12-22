@@ -1,0 +1,123 @@
+{
+  "id": "u4",
+  "title": "My classroom",
+  "credit": "竹园小学 鲍蓓蕾",
+  "basic": [
+    {
+      "no": "I",
+      "title": "Look and say",
+      "zh": "看图抢答：What's this? 大声说英语，再点一下核对",
+      "type": "pics",
+      "items": [
+        { "img": "look-blackboard", "en": "blackboard", "key": "blackboard" },
+        { "img": "look-door", "en": "door", "key": "door" },
+        { "img": "look-desk", "en": "desk", "key": "desk" },
+        { "img": "look-chair", "en": "chair", "key": "chair" },
+        { "img": "look-floor", "en": "floor", "key": "floor" }
+      ]
+    },
+    {
+      "no": "II",
+      "title": "Read the words and phrases",
+      "zh": "大声朗读下列单词和词组",
+      "type": "chips",
+      "groups": [
+        {
+          "name": "Words（单词）",
+          "items": [
+            { "en": "classroom", "zh": "教室", "key": "classroom" },
+            { "en": "clean", "zh": "打扫；擦净", "key": "clean" },
+            { "en": "blackboard", "zh": "黑板", "key": "blackboard" },
+            { "en": "door", "zh": "门", "key": "door" },
+            { "en": "desk", "zh": "课桌", "key": "desk" },
+            { "en": "chair", "zh": "椅子", "key": "chair" },
+            { "en": "floor", "zh": "地板", "key": "floor" },
+            { "en": "on duty", "zh": "值日", "key": "on-duty" }
+          ]
+        },
+        {
+          "name": "Phrases（词组）",
+          "items": [
+            { "en": "clean the floor", "zh": "打扫地板", "key": "clean-the-floor" },
+            { "en": "clean the blackboard", "zh": "擦黑板", "key": "clean-the-blackboard" },
+            { "en": "put the books back", "zh": "把书放回原处", "key": "put-the-books-back" },
+            { "en": "let me help you", "zh": "让我来帮你", "key": "let-me-help-you" }
+          ]
+        }
+      ]
+    },
+    {
+      "no": "III",
+      "title": "Read the sentences",
+      "zh": "大声朗读下列句子",
+      "type": "sents",
+      "items": [
+        { "en": "Who's on duty today? — Me!", "zh": "今天谁值日？——我！", "key": "whos-on-duty-today" },
+        { "en": "Let me clean the floor.", "zh": "让我来打扫地板吧。", "key": "let-me-clean-the-floor" },
+        { "en": "Let me clean the blackboard.", "zh": "让我来擦黑板吧。", "key": "let-me-clean-the-blackboard" },
+        { "en": "Let me help you.", "zh": "让我来帮你吧。", "key": "let-me-help-you" },
+        { "en": "Thank you. / Well done!", "zh": "谢谢你。/ 做得好！", "key": "thank-you-well-done" }
+      ]
+    }
+  ],
+  "extend": [
+    {
+      "no": "IV",
+      "title": "Read the chant",
+      "zh": "大声朗读下面的儿歌",
+      "type": "chant",
+      "lines": "Clean your desk. Clean my desk.\nClean your chair. Clean my chair.\nClean, clean. Clean our classroom.",
+      "keys": [
+        { "k": "chant", "label": "朗读儿歌" },
+        { "k": "chant-line1", "label": "第1句" },
+        { "k": "chant-line2", "label": "第2句" },
+        { "k": "chant-line3", "label": "第3句" }
+      ]
+    },
+    {
+      "no": "V",
+      "title": "Look and say（动作篇）",
+      "zh": "这些小朋友在做什么？用 “Let me...” 说一说（参考答案，点喇叭听一听）",
+      "type": "sents",
+      "items": [
+        { "en": "Let me clean the desk.", "zh": "让我来擦课桌吧。", "key": "let-me-clean-the-desk" },
+        { "en": "Let me clean the floor.", "zh": "让我来打扫地板吧。", "key": "let-me-clean-the-floor" },
+        { "en": "Let me put the books back.", "zh": "让我把书放回原处吧。", "key": "let-me-put-the-books-back" }
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "no": "VII",
+      "title": "Choose and say",
+      "zh": "先两人一组演一演 Say and act，再选一张人物卡和一张物品卡，三人一组创编“值日生打扫教室”的对话（左右滑动切换场景，点下划线可隐藏答案）",
+      "type": "talk",
+      "items": [
+        { "img": "talk-1", "key": "talk-1", "label": "听场景1" },
+        { "img": "talk-2", "key": "talk-2", "label": "听场景2" }
+      ]
+    }
+  ],
+  "talk": [
+    {
+      "key": "talk-1",
+      "label": "帮忙整理书本",
+      "rows": [
+        { "sp": "A", "parts": ["Oops! Let me ", ["put the books back"], "."] },
+        { "sp": "B", "parts": ["Let me ", ["help"], " you."] },
+        { "sp": "A", "parts": [["Thank"], " you."] }
+      ]
+    },
+    {
+      "key": "talk-2",
+      "label": "值日打扫教室",
+      "rows": [
+        { "sp": "Shenshen", "parts": ["Who's ", ["on duty"], " today?"] },
+        { "sp": "Jack", "parts": ["Me! Let me ", ["clean the blackboard"], "."] },
+        { "sp": "Lily", "parts": ["Let me ", ["help"], " you."] },
+        { "sp": "Jack", "parts": [["Thank you"], ". Let me ", ["clean the floor"], "."] },
+        { "sp": "Lily", "parts": [["Well done"], "!"] }
+      ]
+    }
+  ]
+}

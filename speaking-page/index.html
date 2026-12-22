@@ -208,9 +208,8 @@
   </nav>
 
   <div id="content"></div>
-  <div id="content"></div>
 
-  <p class="foot">口语练习资源 · 供教师参考使用（万科实验小学 杨蓓丽）</p>
+  <p class="foot" id="foot">口语练习资源 · 供教师参考使用（万科实验小学 杨蓓丽）</p>
 </main>
 
 <audio id="player" preload="none"></audio>
@@ -229,6 +228,12 @@
     {id:"u10",label:"Unit 10",title:""}
   ];
   var A="assets/u1/audio/", I="assets/u1/img/", AV="?v=46", IV="?v=2";
+  var CUR=null, loading=false; // 当前单元数据（u1 内联；其它单元读 assets/uN/data.json）
+  function setPaths(u){
+    A="assets/"+u+"/audio/"; I="assets/"+u+"/img/";
+    if(u==="u1"){AV="?v=46";IV="?v=2";}else{AV="";IV="";}
+  }
+  function talkScenes(){ return (CUR&&CUR.talk)||[]; }
   var params=new URLSearchParams(location.search);
   var unit=params.get("unit")||"u1";
 
@@ -333,15 +338,15 @@
   var LARGE_KEYS=["chant-beat"];
   function collectKeys(tierIds){
     var keys={};
-    if(unit==="u1"){
-      (tierIds||["basic","extend","challenge"]).forEach(function(tid){
-        (DATA_U1[tid]||[]).forEach(function(p){
-          (p.items||[]).forEach(function(it){if(it.key)keys[it.key]=1;});
-          (p.groups||[]).forEach(function(g){(g.items||[]).forEach(function(it){if(it.key)keys[it.key]=1;});});
-          (p.keys||[]).forEach(function(k){if(k.k)keys[k.k]=1;});
-        });
+    if(!CUR)return [];
+    (tierIds||["basic","extend","challenge"]).forEach(function(tid){
+      (CUR[tid]||[]).forEach(function(p){
+        (p.items||[]).forEach(function(it){if(it.key)keys[it.key]=1;});
+        (p.groups||[]).forEach(function(g){(g.items||[]).forEach(function(it){if(it.key)keys[it.key]=1;});});
+        (p.keys||[]).forEach(function(k){if(k.k)keys[k.k]=1;});
+        if(p.type==="talk"){(CUR.talk||[]).forEach(function(sc){if(sc.key)keys[sc.key]=1;});}
       });
-    }
+    });
     return Object.keys(keys);
   }
   function ensureAudio(k){
@@ -354,21 +359,23 @@
     });
   }
   function warmImages(){
-    if(unit!=="u1")return;
+    if(!CUR)return;
     var set={};
-    DATA_U1.basic.concat(DATA_U1.extend,DATA_U1.challenge).forEach(function(p){
-      (p.items||[]).forEach(function(it){if(it.img)set[it.img]=1;});
+    ["basic","extend","challenge"].forEach(function(t){
+      (CUR[t]||[]).forEach(function(p){
+        (p.items||[]).forEach(function(it){if(it.img)set[it.img]=1;});
+      });
     });
     Object.keys(set).forEach(function(n){
       var im=new Image();im.src=I+n+".webp"+IV;
     });
   }
   function warmTalkImages(){
-    if(unit!=="u1")return;
-    TALK_SCENES.forEach(function(sc){var im=new Image();im.src=I+sc.key+".webp"+IV;});
+    if(!CUR)return;
+    (CUR.talk||[]).forEach(function(sc){var im=new Image();im.src=I+sc.key+".webp"+IV;});
   }
   function scheduleWarm(){
-    if(unit!=="u1")return;
+    if(!CUR)return;
     var basicKeys=collectKeys(["basic"]);
     // 立即：基础型全部（默认页） + 当前分层
     warmAudio(basicKeys);
@@ -419,13 +426,13 @@
           return '<button class="speak big" data-key="'+k.k+'" style="width:auto;border-radius:14px;padding:10px 14px;font-weight:800;color:var(--blue)">'+SPK+' '+k.label+'</button>';
         }).join("")+'<div class="lbl">点音符，跟着节拍读一读</div></div></div>';
     }else if(p.type==="talk"){
-      h+='<div class="talk-deck" id="talkDeck">'+TALK_SCENES.map(function(sc,i){
+      h+='<div class="talk-deck" id="talkDeck">'+talkScenes().map(function(sc,i){
         return '<div class="talk-slide" data-scene="'+i+'"><div class="talk-card">'+
           '<img src="'+I+sc.key+'.webp'+IV+'" alt="'+sc.label+'" decoding="async" fetchpriority="high">'+
           '<div class="playrow">'+spkBtn(sc.key)+'<span>场景'+(i+1)+' · '+sc.label+'</span></div></div></div>';
       }).join("")+'</div>'+
       '<div class="deck-bar"><button type="button" class="deck-nav" data-dir="-1" aria-label="上一个场景">‹</button>'+
-        '<div class="deck-center"><div class="deck-counter" id="talkCounter">1 / '+TALK_SCENES.length+'</div>'+
+        '<div class="deck-center"><div class="deck-counter" id="talkCounter">1 / '+talkScenes().length+'</div>'+
         '<div class="deck-hint">左右滑动切换场景</div></div>'+
         '<button type="button" class="deck-nav" data-dir="1" aria-label="下一个场景">›</button></div>'+
       '<div class="say-wrap">'+
@@ -437,20 +444,22 @@
   }
   function render(){
     var wrap=document.getElementById("content");
-    if(unit!=="u1"){
-      document.getElementById("tierTabs").innerHTML="";
-      wrap.innerHTML='<div class="panel placeholder"><div class="big">📚</div><h2>'+
-        UNITS.filter(function(x){return x.id===unit;})[0].label+' 口语材料准备中</h2><p>该单元的口语练习资源尚未提供，敬请期待。</p></div>';
+    var tabsWrap=document.getElementById("tierTabs");
+    var u=UNITS.filter(function(x){return x.id===unit;})[0]||{label:unit};
+    if(!CUR){
+      tabsWrap.innerHTML="";
+      wrap.innerHTML='<div class="panel placeholder"><div class="big">📚</div><h2>'+u.label+(loading?' 加载中…':' 口语材料准备中')+'</h2><p>'+(loading?'正在加载该单元的口语练习资源…':'该单元的口语练习资源尚未提供，敬请期待。')+'</p></div>';
       return;
     }
-    var d=DATA_U1;
-    var tabsWrap=document.getElementById("tierTabs");
+    var d=CUR;
     tabsWrap.innerHTML=TIERS.map(function(t){
       return '<button class="tier-tab'+(t.id===curTier?' on':'')+'" data-tier="'+t.id+'" aria-label="'+t.name+'" title="'+t.name+'：'+t.desc+'">'+t.name+'</button>';
     }).join("");
     var panels=d[curTier].map(panelHTML).join("");
     ["__talkRO","__picRO"].forEach(function(k){if(window[k]){try{window[k].disconnect();}catch(e){}window[k]=null;}});
     wrap.innerHTML=panels;
+    var foot=document.getElementById("foot");
+    if(foot)foot.textContent="口语练习资源 · 供教师参考使用"+(d.credit?"（"+d.credit+"）":"");
     tabsWrap.querySelectorAll(".tier-tab").forEach(function(b){
       b.addEventListener("click",function(){curTier=b.dataset.tier;render();});
     });
@@ -508,6 +517,8 @@
   function bindTalk(scope){
     var deck=scope.querySelector(".talk-deck");
     if(!deck)return;
+    var scenes=talkScenes();
+    if(!scenes.length)return;
     var blank=scope.querySelector("#talkBlank");
     var counter=scope.querySelector("#talkCounter");
     var tbar=deck.nextElementSibling;
@@ -540,14 +551,14 @@
       window.__talkRO.observe(deck);
     }
     function fill(i,scroll){
-      i=Math.max(0,Math.min(TALK_SCENES.length-1,i));
+      i=Math.max(0,Math.min(scenes.length-1,i));
       if(i!==cur)stopAudio();
       cur=i;
-      var sc=TALK_SCENES[i];
+      var sc=scenes[i];
       blank.innerHTML=talkTableHTML(sc,true);
       syncToggle();
-      counter.textContent=(i+1)+" / "+TALK_SCENES.length+" · "+sc.label;
-      navs[0].disabled=(i===0);navs[1].disabled=(i===TALK_SCENES.length-1);
+      counter.textContent=(i+1)+" / "+scenes.length+" · "+sc.label;
+      navs[0].disabled=(i===0);navs[1].disabled=(i===scenes.length-1);
       if(scroll){
         var left=slideLeft(i);
         try{deck.scrollTo({left:left,behavior:"smooth"});}catch(e){deck.scrollLeft=left;}
@@ -609,12 +620,29 @@
     a.addEventListener("ended",onend);
     var p=a.play();if(p&&p.catch)p.catch(function(){if(curAudio===a){if(el)el.classList.remove("playing");}});
   }
+  function loadUnit(u,cb){
+    setPaths(u);
+    if(u==="u1"){
+      CUR={basic:DATA_U1.basic,extend:DATA_U1.extend,challenge:DATA_U1.challenge,talk:TALK_SCENES,credit:"万科实验小学 杨蓓丽"};
+      loading=false;cb();return;
+    }
+    loading=true;CUR=null;render();
+    fetch("assets/"+u+"/data.json?v=1",{cache:"no-cache"}).then(function(r){
+      if(!r.ok)throw 0;return r.json();
+    }).then(function(d){
+      if(!d||!d.basic||!d.basic.length)throw 0;
+      d.talk=d.talk||[];
+      CUR=d;loading=false;cb();
+    }).catch(function(){CUR=null;loading=false;cb();});
+  }
   document.getElementById("unitSelect").addEventListener("change",function(e){
     unit=e.target.value;
     var url=new URL(location.href);url.searchParams.set("unit",unit);history.replaceState(null,"",url);
-    render();scheduleWarm();
+    curTier="basic";audioCache={};stopAudio();
+    loadUnit(unit,function(){render();scheduleWarm();});
   });
-  buildSelect();render();scheduleWarm();
+  buildSelect();
+  loadUnit(unit,function(){render();scheduleWarm();});
   // 注册 Service Worker（预缓存核心资源与 U1 发音，首次点击也能快速播放）
   if("serviceWorker" in navigator){
     try{navigator.serviceWorker.register("../sw.js").catch(function(){});}catch(e){}

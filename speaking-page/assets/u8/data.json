@@ -1,0 +1,365 @@
+{
+  "id": "u8",
+  "title": "Have a go!",
+  "credit": "三灶实验小学 杨晓婧",
+  "basic": [
+    {
+      "no": "I",
+      "title": "Look and read",
+      "zh": "大声用英语说出下列图片",
+      "type": "pics",
+      "items": [
+        {
+          "img": "look-bird",
+          "en": "bird",
+          "key": "bird"
+        },
+        {
+          "img": "look-hill",
+          "en": "hill",
+          "key": "hill"
+        },
+        {
+          "img": "look-wing",
+          "en": "wing(s)",
+          "key": "wing"
+        },
+        {
+          "img": "look-fly-away",
+          "en": "fly away",
+          "key": "fly-away"
+        },
+        {
+          "img": "look-come-back",
+          "en": "come back",
+          "key": "come-back"
+        },
+        {
+          "img": "look-flap-wings",
+          "en": "flap wings",
+          "key": "flap-wings"
+        }
+      ]
+    },
+    {
+      "no": "II",
+      "title": "Read the words and phrases",
+      "zh": "大声朗读下列单词和词组",
+      "type": "chips",
+      "groups": [
+        {
+          "name": "Words（单词）",
+          "items": [
+            {
+              "en": "bird",
+              "zh": "鸟",
+              "key": "bird"
+            },
+            {
+              "en": "blackbird(s)",
+              "zh": "乌鸫（黑鸟）",
+              "key": "blackbird"
+            },
+            {
+              "en": "hill",
+              "zh": "小山",
+              "key": "hill"
+            },
+            {
+              "en": "wing(s)",
+              "zh": "翅膀",
+              "key": "wing"
+            },
+            {
+              "en": "high",
+              "zh": "高的",
+              "key": "high"
+            },
+            {
+              "en": "brave",
+              "zh": "勇敢的",
+              "key": "brave"
+            }
+          ]
+        },
+        {
+          "name": "Phrases（词组）",
+          "items": [
+            {
+              "en": "two little blackbirds",
+              "zh": "两只小乌鸫",
+              "key": "two-little-blackbirds"
+            },
+            {
+              "en": "sit on a hill",
+              "zh": "坐在小山上",
+              "key": "sit-on-a-hill"
+            },
+            {
+              "en": "flap your wings",
+              "zh": "扇动你的翅膀",
+              "key": "flap-your-wings"
+            },
+            {
+              "en": "fly away",
+              "zh": "飞走",
+              "key": "fly-away"
+            },
+            {
+              "en": "come back",
+              "zh": "回来",
+              "key": "come-back"
+            },
+            {
+              "en": "too high",
+              "zh": "太高",
+              "key": "too-high"
+            },
+            {
+              "en": "have a go",
+              "zh": "试一试",
+              "key": "have-a-go"
+            },
+            {
+              "en": "you can do it",
+              "zh": "你能做到的",
+              "key": "you-can-do-it"
+            },
+            {
+              "en": "I can do it",
+              "zh": "我能做到的",
+              "key": "i-can-do-it"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "no": "III",
+      "title": "Read the sentences",
+      "zh": "大声朗读下列句子",
+      "type": "sents",
+      "items": [
+        {
+          "en": "It's time to fly.",
+          "zh": "该起飞了。",
+          "key": "its-time-to-fly"
+        },
+        {
+          "en": "Oh, my! It's too high.",
+          "zh": "哎呀！太高了。",
+          "key": "oh-my-too-high"
+        },
+        {
+          "en": "Flap your wings. Ready?",
+          "zh": "扇动你的翅膀。准备好了吗？",
+          "key": "flap-your-wings-ready"
+        },
+        {
+          "en": "Have a go!",
+          "zh": "试一试！",
+          "key": "have-a-go"
+        },
+        {
+          "en": "You can do it!",
+          "zh": "你能做到的！",
+          "key": "you-can-do-it"
+        },
+        {
+          "en": "I can do it!",
+          "zh": "我能做到的！",
+          "key": "i-can-do-it"
+        }
+      ]
+    }
+  ],
+  "extend": [
+    {
+      "no": "IV",
+      "title": "Sing the song",
+      "zh": "点击小喇叭，跟着音频唱一唱",
+      "type": "chant",
+      "lines": "Two little blackbirds\nSitting on a hill,\nOne named Jack,\nOne named Jill.\nFly away, Jack.\nFly away, Jill.\nCome back, Jack.\nCome back, Jill.",
+      "keys": [
+        {
+          "k": "chant",
+          "label": "听歌曲"
+        }
+      ]
+    },
+    {
+      "no": "V",
+      "title": "Try to make a new song",
+      "zh": "试一试，跟着伴奏，唱一首新歌",
+      "type": "chant",
+      "lines": "Two little bees\nSitting on a bag,\nOne named _____,\nOne named _____.\n...",
+      "keys": [
+        {
+          "k": "chant-beat",
+          "label": "跟读伴奏"
+        }
+      ]
+    },
+    {
+      "no": "VI",
+      "title": "Try to make a new song",
+      "zh": "挑战一下，选一幅图片，跟着伴奏，唱一首不一样的歌吧！",
+      "type": "chant",
+      "lines": "Two _____ _____\nSitting in/on a _____,\nOne named _____,\nOne named _____.\n...",
+      "keys": [
+        {
+          "k": "chant-beat",
+          "label": "跟读伴奏"
+        }
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "no": "VII",
+      "title": "Say and act",
+      "zh": "看图补全对话，并和小伙伴演一演",
+      "type": "talk",
+      "items": [
+        {
+          "img": "talk-1",
+          "key": "talk-1",
+          "label": "听场景1"
+        },
+        {
+          "img": "talk-2",
+          "key": "talk-2",
+          "label": "听场景2"
+        },
+        {
+          "img": "talk-3",
+          "key": "talk-3",
+          "label": "听场景3"
+        }
+      ]
+    },
+    {
+      "no": "VIII",
+      "title": "Act it out",
+      "zh": "选一个场景，选择合适的鼓励语言，演一演（三个场景提示：Oh, no! ／ Oh, no! I can't swim. ／ Oh, my! It's too high!）",
+      "type": "chips",
+      "groups": [
+        {
+          "name": "Cheer words（鼓励语言）",
+          "items": [
+            {
+              "en": "Go, go, go!",
+              "zh": "冲，冲，冲！",
+              "key": "go-go-go"
+            },
+            {
+              "en": "Have a try!",
+              "zh": "试一试！",
+              "key": "have-a-try"
+            },
+            {
+              "en": "Don't be afraid!",
+              "zh": "别害怕！",
+              "key": "dont-be-afraid"
+            },
+            {
+              "en": "Come on!",
+              "zh": "加油！",
+              "key": "come-on"
+            },
+            {
+              "en": "Have a go!",
+              "zh": "试一试！",
+              "key": "have-a-go"
+            },
+            {
+              "en": "You can do it!",
+              "zh": "你能做到的！",
+              "key": "you-can-do-it"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "talk": [
+    {
+      "key": "talk-1",
+      "label": "不敢飞",
+      "rows": [
+        {
+          "sp": "A",
+          "parts": [
+            "It's time to ",
+            [
+              "fly"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "B",
+          "parts": [
+            "Oh, my! It's too ",
+            [
+              "high"
+            ],
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "talk-2",
+      "label": "学展翅",
+      "rows": [
+        {
+          "sp": "A",
+          "parts": [
+            "Flap ",
+            [
+              "your"
+            ],
+            " wings. Ready?"
+          ]
+        },
+        {
+          "sp": "B",
+          "parts": [
+            "Flap ",
+            [
+              "my"
+            ],
+            " wings. Hooray!"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "talk-3",
+      "label": "飞起来",
+      "rows": [
+        {
+          "sp": "A",
+          "parts": [
+            "Have a go! You ",
+            [
+              "can"
+            ],
+            " do it!"
+          ]
+        },
+        {
+          "sp": "B",
+          "parts": [
+            "Hooray! ",
+            [
+              "Good job"
+            ],
+            "!"
+          ]
+        }
+      ]
+    }
+  ]
+}

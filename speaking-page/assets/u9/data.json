@@ -1,0 +1,144 @@
+{
+  "id": "u9",
+  "title": "I can help",
+  "credit": "川中南校 张天韵",
+  "basic": [
+    {
+      "no": "I",
+      "title": "Look and say",
+      "zh": "大声用英语说出下列图片对应的单词或词组",
+      "type": "pics",
+      "items": [
+        { "img": "look-wash", "en": "wash", "key": "wash" },
+        { "img": "look-tie-shoelaces", "en": "tie shoelaces", "key": "tie-shoelaces" },
+        { "img": "look-take-a-photo", "en": "take a photo", "key": "take-a-photo" },
+        { "img": "look-find-my-bag", "en": "find my bag", "key": "find-my-bag" }
+      ]
+    },
+    {
+      "no": "II",
+      "title": "Read the words and phrases",
+      "zh": "大声朗读下列单词和词组",
+      "type": "chips",
+      "groups": [
+        {
+          "name": "Words（单词）",
+          "items": [
+            { "en": "wash", "zh": "洗", "key": "wash" },
+            { "en": "spoon", "zh": "勺子", "key": "spoon" },
+            { "en": "can", "zh": "能；会", "key": "can" },
+            { "en": "can’t", "zh": "不能；不会", "key": "cant" },
+            { "en": "look", "zh": "看", "key": "look" },
+            { "en": "sorry", "zh": "对不起；抱歉", "key": "sorry" },
+            { "en": "please", "zh": "请", "key": "please" },
+            { "en": "do", "zh": "做", "key": "do" }
+          ]
+        },
+        {
+          "name": "Phrases（词组）",
+          "items": [
+            { "en": "tie shoelaces", "zh": "系鞋带", "key": "tie-shoelaces" },
+            { "en": "take a photo", "zh": "拍张照片", "key": "take-a-photo" },
+            { "en": "lunch box", "zh": "午餐盒；饭盒", "key": "lunch-box" },
+            { "en": "find my bag", "zh": "找到我的书包", "key": "find-my-bag" },
+            { "en": "by myself", "zh": "我自己；独自", "key": "by-myself" },
+            { "en": "for us", "zh": "给我们；为我们", "key": "for-us" }
+          ]
+        }
+      ]
+    },
+    {
+      "no": "III",
+      "title": "Read the sentences",
+      "zh": "大声朗读下列句子",
+      "type": "sents",
+      "items": [
+        { "en": "I can pack my pencil case.", "zh": "我能整理我的铅笔盒。", "key": "i-can-pack-my-pencil-case" },
+        { "en": "I can wash my lunch box.", "zh": "我能洗我的午餐盒。", "key": "i-can-wash-my-lunch-box" },
+        { "en": "I can clean my desk.", "zh": "我能擦我的课桌。", "key": "i-can-clean-my-desk" },
+        { "en": "I can do it by myself.", "zh": "我能自己做到。", "key": "i-can-do-it-by-myself" },
+        { "en": "Can you help me tie my shoelaces, please?", "zh": "你能帮我系一下鞋带吗？", "key": "can-you-help-me-tie-my-shoelaces" },
+        { "en": "Yes, I can.", "zh": "是的，我可以。", "key": "yes-i-can" },
+        { "en": "Can you take a photo for us, please?", "zh": "你能帮我们拍张照片吗？", "key": "can-you-take-a-photo-for-us" },
+        { "en": "No, I can’t.", "zh": "不，我不能。", "key": "no-i-cant" },
+        { "en": "Oh, I’m sorry.", "zh": "哦，很抱歉。", "key": "oh-im-sorry" }
+      ]
+    }
+  ],
+  "extend": [
+    {
+      "no": "IV",
+      "title": "Read the chant",
+      "zh": "大声朗读下列儿歌，点音符跟着节拍读一读",
+      "type": "chant",
+      "lines": "I can pack my pencil case.\nI can pack my schoolbag.\nI can wash my spoon.\nI can wash my lunch box.\nI can do it by myself!",
+      "keys": [
+        { "k": "chant", "label": "朗读儿歌" },
+        { "k": "chant-beat", "label": "跟读伴奏" }
+      ]
+    },
+    {
+      "no": "V",
+      "title": "Make a new chant",
+      "zh": "先听示例，再选一个场景，用 I can … I can … I can … I can do it by myself! 编首新儿歌",
+      "type": "sents",
+      "items": [
+        { "en": "I can clean the desk.", "zh": "我能擦课桌。", "key": "i-can-clean-the-desk" },
+        { "en": "I can pack my schoolbag.", "zh": "我能整理我的书包。", "key": "i-can-pack-my-schoolbag" },
+        { "en": "I can put the books back.", "zh": "我能把书放回原处。", "key": "i-can-put-the-books-back" },
+        { "en": "I can do it by myself!", "zh": "我能自己做到！", "key": "i-can-do-it-by-myself-2" }
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "no": "VI",
+      "title": "Choose and say · Try to say",
+      "zh": "① 选一选，说一说：用 I can… I can… I can do it by myself! 说一说你能做到的事；② 选一张图片问问小伙伴：Can you …? Yes, I can. / No, I can’t.；③ 观察四格漫画，把对话补全并演一演（左右滑动切换场景，点下划线可隐藏答案）",
+      "type": "talk",
+      "items": [
+        { "img": "talk-1", "key": "talk-1", "label": "听场景1" },
+        { "img": "talk-2", "key": "talk-2", "label": "听场景2" },
+        { "img": "talk-3", "key": "talk-3", "label": "听场景3" },
+        { "img": "talk-4", "key": "talk-4", "label": "听场景4" }
+      ]
+    }
+  ],
+  "talk": [
+    {
+      "key": "talk-1",
+      "label": "选图说一说",
+      "rows": [
+        { "sp": "A", "parts": ["I can ", ["clean my desk"], ". I can ", ["pack my pencil case"], ". ", ["I can do it by myself"], "!"] },
+        { "sp": "B", "parts": ["I can ", ["wash my lunch box"], ". ", ["I can do it by myself"], "!"] }
+      ]
+    },
+    {
+      "key": "talk-2",
+      "label": "系鞋带",
+      "rows": [
+        { "sp": "Girl", "spu": 1, "parts": ["Can you help me ", ["tie my shoelaces"], ", please?"] },
+        { "sp": "Mum", "parts": [["Yes, I can"], "."] }
+      ]
+    },
+    {
+      "key": "talk-3",
+      "label": "找书包",
+      "rows": [
+        { "sp": "Girl", "spu": 1, "parts": ["Mum, can you ", ["find my bag"], ", please?"] },
+        { "sp": "Mum", "parts": [["Yes, here it is"], "!"] }
+      ]
+    },
+    {
+      "key": "talk-4",
+      "label": "公园拍照",
+      "rows": [
+        { "sp": "Mum", "spu": 1, "parts": ["Can you ", ["take a photo for us"], ", please?"] },
+        { "sp": "Girl", "spu": 1, "parts": [["No, I can’t"], "."] },
+        { "sp": "Sister", "spu": 1, "parts": ["Come on! ", ["You can do it"], "."] },
+        { "sp": "Sister", "parts": ["How ", ["nice"], "! ", ["Say ‘cheese’"], "!"] },
+        { "sp": "Girl", "parts": [["Let me see"], "."] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+{
+ "id": "u5",
+ "title": "Lovely faces",
+ "credit": "六师二附小 钱晶",
+ "basic": [
+  {
+   "no": "I",
+   "title": "Look and read",
+   "zh": "大声用英语说出下列图片",
+   "type": "pics",
+   "items": [
+    {
+     "img": "look-eye",
+     "en": "eye",
+     "key": "eye"
+    },
+    {
+     "img": "look-ear",
+     "en": "ear",
+     "key": "ear"
+    },
+    {
+     "img": "look-nose",
+     "en": "nose",
+     "key": "nose"
+    },
+    {
+     "img": "look-face",
+     "en": "face",
+     "key": "face"
+    },
+    {
+     "img": "look-mouth",
+     "en": "mouth",
+     "key": "mouth"
+    },
+    {
+     "img": "look-lovely-face",
+     "en": "a lovely face",
+     "key": "a-lovely-face"
+    }
+   ]
+  },
+  {
+   "no": "II",
+   "title": "Read the words and phrases",
+   "zh": "大声朗读下列单词和词组",
+   "type": "chips",
+   "groups": [
+    {
+     "name": "Words（单词）",
+     "items": [
+      {
+       "en": "eye",
+       "zh": "眼睛",
+       "key": "eye"
+      },
+      {
+       "en": "ear",
+       "zh": "耳朵",
+       "key": "ear"
+      },
+      {
+       "en": "nose",
+       "zh": "鼻子",
+       "key": "nose"
+      },
+      {
+       "en": "mouth",
+       "zh": "嘴",
+       "key": "mouth"
+      },
+      {
+       "en": "face",
+       "zh": "脸",
+       "key": "face"
+      },
+      {
+       "en": "draw",
+       "zh": "画",
+       "key": "draw"
+      },
+      {
+       "en": "lovely",
+       "zh": "漂亮的；可爱的",
+       "key": "lovely"
+      },
+      {
+       "en": "big",
+       "zh": "大的",
+       "key": "big"
+      },
+      {
+       "en": "small",
+       "zh": "小的",
+       "key": "small"
+      }
+     ]
+    },
+    {
+     "name": "Phrases（词组）",
+     "items": [
+      {
+       "en": "a lovely face",
+       "zh": "漂亮的脸",
+       "key": "a-lovely-face"
+      },
+      {
+       "en": "two eyes",
+       "zh": "两只眼睛",
+       "key": "two-eyes"
+      },
+      {
+       "en": "small ears",
+       "zh": "小耳朵",
+       "key": "small-ears"
+      },
+      {
+       "en": "a big mouth",
+       "zh": "大嘴巴",
+       "key": "a-big-mouth"
+      },
+      {
+       "en": "a red nose",
+       "zh": "红鼻子",
+       "key": "a-red-nose"
+      },
+      {
+       "en": "a cute face",
+       "zh": "可爱的脸",
+       "key": "a-cute-face"
+      },
+      {
+       "en": "a happy face",
+       "zh": "快乐的脸",
+       "key": "a-happy-face"
+      },
+      {
+       "en": "a funny face",
+       "zh": "滑稽的脸",
+       "key": "a-funny-face"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": "III",
+   "title": "Read the sentences",
+   "zh": "大声朗读下列句子",
+   "type": "sents",
+   "items": [
+    {
+     "en": "Draw a face.",
+     "zh": "画一张脸。",
+     "key": "draw-a-face"
+    },
+    {
+     "en": "A nose and a mouth.",
+     "zh": "一个鼻子和一张嘴。",
+     "key": "a-nose-and-a-mouth"
+    },
+    {
+     "en": "I see a cute face.",
+     "zh": "我看到一张可爱的脸。",
+     "key": "i-see-a-cute-face"
+    },
+    {
+     "en": "Look, a big nose!",
+     "zh": "看，一个大鼻子！",
+     "key": "look-a-big-nose"
+    },
+    {
+     "en": "Aww, small eyes!",
+     "zh": "啊，小小的眼睛！",
+     "key": "aww-small-eyes"
+    },
+    {
+     "en": "Can you find the faces?",
+     "zh": "你能找到这些脸吗？",
+     "key": "can-you-find-the-faces"
+    }
+   ]
+  }
+ ],
+ "extend": [
+  {
+   "no": "IV",
+   "title": "Read the chant",
+   "zh": "大声朗读下列儿歌",
+   "type": "chant",
+   "lines": "Face, face,\nA lovely face,\nEyes, eyes,\nTwo big eyes,\nEars, ears,\nTwo small ears,\nA nose and a mouth,\nAha, a cute face!",
+   "keys": [
+    {
+     "k": "chant",
+     "label": "朗读儿歌"
+    },
+    {
+     "k": "chant-beat",
+     "label": "跟读伴奏"
+    }
+   ]
+  }
+ ],
+ "challenge": [
+  {
+   "no": "V",
+   "title": "Try to say",
+   "zh": "读一读，并模仿申申说一说（左右滑动切换场景，点下划线可隐藏答案）",
+   "type": "talk",
+   "items": [
+    {
+     "img": "talk-1",
+     "key": "talk-1",
+     "label": "听场景1"
+    },
+    {
+     "img": "talk-2",
+     "key": "talk-2",
+     "label": "听场景2"
+    },
+    {
+     "img": "talk-3",
+     "key": "talk-3",
+     "label": "听场景3"
+    },
+    {
+     "img": "talk-4",
+     "key": "talk-4",
+     "label": "听场景4"
+    }
+   ]
+  },
+  {
+   "no": "VI",
+   "title": "Try to say",
+   "zh": "选一张你喜欢的图片，和小伙伴一起说一说吧",
+   "type": "pics",
+   "items": [
+    {
+     "img": "say-funny-face",
+     "en": "a funny face",
+     "key": "a-funny-face"
+    },
+    {
+     "img": "say-happy-face",
+     "en": "a happy face",
+     "key": "a-happy-face"
+    },
+    {
+     "img": "say-cute-face",
+     "en": "a cute face",
+     "key": "a-cute-face"
+    },
+    {
+     "img": "say-lovely-face",
+     "en": "a lovely face",
+     "key": "a-lovely-face"
+    }
+   ]
+  }
+ ],
+ "talk": [
+  {
+   "key": "talk-1",
+   "label": "游乐场里",
+   "rows": [
+    {
+     "sp": "Mum",
+     "spu": 1,
+     "parts": [
+      [
+       "Look"
+      ],
+      ", ",
+      [
+       "Shenshen"
+      ],
+      "! A ",
+      [
+       "funny"
+      ],
+      " face."
+     ]
+    },
+    {
+     "sp": "Shenshen",
+     "parts": [
+      [
+       "Aww"
+      ],
+      ", I see a ",
+      [
+       "red"
+      ],
+      " ",
+      [
+       "nose"
+      ],
+      "."
+     ]
+    },
+    {
+     "sp": "Shenshen",
+     "parts": [
+      [
+       "Haha"
+      ],
+      ", I see a ",
+      [
+       "big"
+      ],
+      " ",
+      [
+       "mouth"
+      ],
+      "."
+     ]
+    },
+    {
+     "sp": "Mum",
+     "spu": 1,
+     "parts": [
+      [
+       "Yes"
+      ],
+      ", a ",
+      [
+       "funny"
+      ],
+      " face."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "talk-2",
+   "label": "早餐桌边",
+   "rows": [
+    {
+     "sp": "Mum",
+     "spu": 1,
+     "parts": [
+      [
+       "Look"
+      ],
+      ", ",
+      [
+       "Shenshen"
+      ],
+      "! A ",
+      [
+       "cute"
+      ],
+      " face."
+     ]
+    },
+    {
+     "sp": "Shenshen",
+     "parts": [
+      [
+       "Aww"
+      ],
+      ", I see ",
+      [
+       "two"
+      ],
+      " ",
+      [
+       "small"
+      ],
+      " ",
+      [
+       "eyes"
+      ],
+      "."
+     ]
+    },
+    {
+     "sp": "Shenshen",
+     "parts": [
+      [
+       "Haha"
+      ],
+      ", I see a ",
+      [
+       "small"
+      ],
+      " ",
+      [
+       "mouth"
+      ],
+      "."
+     ]
+    },
+    {
+     "sp": "Mum",
+     "spu": 1,
+     "parts": [
+      [
+       "Yes"
+      ],
+      ", a ",
+      [
+       "cute"
+      ],
+      " face."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "talk-3",
+   "label": "水果摊前",
+   "rows": [
+    {
+     "sp": "Mum",
+     "spu": 1,
+     "parts": [
+      [
+       "Look"
+      ],
+      ", ",
+      [
+       "Shenshen"
+      ],
+      "! A ",
+      [
+       "happy"
+      ],
+      " face."
+     ]
+    },
+    {
+     "sp": "Shenshen",
+     "parts": [
+      [
+       "Aww"
+      ],
+      ", I see ",
+      [
+       "two"
+      ],
+      " ",
+      [
+       "big"
+      ],
+      " ",
+      [
+       "eyes"
+      ],
+      "."
+     ]
+    },
+    {
+     "sp": "Shenshen",
+     "parts": [
+      [
+       "Haha"
+      ],
+      ", I see a ",
+      [
+       "big"
+      ],
+      " ",
+      [
+       "mouth"
+      ],
+      "."
+     ]
+    },
+    {
+     "sp": "Mum",
+     "spu": 1,
+     "parts": [
+      [
+       "Yes"
+      ],
+      ", a ",
+      [
+       "happy"
+      ],
+      " face."
+     ]
+    }
+   ]
+  },
+  {
+   "key": "talk-4",
+   "label": "郊外田野",
+   "rows": [
+    {
+     "sp": "Mum",
+     "spu": 1,
+     "parts": [
+      [
+       "Look"
+      ],
+      ", ",
+      [
+       "Shenshen"
+      ],
+      "! A ",
+      [
+       "cute"
+      ],
+      " face."
+     ]
+    },
+    {
+     "sp": "Shenshen",
+     "parts": [
+      [
+       "Aww"
+      ],
+      ", I see ",
+      [
+       "two"
+      ],
+      " ",
+      [
+       "long"
+      ],
+      " ",
+      [
+       "ears"
+      ],
+      "."
+     ]
+    },
+    {
+     "sp": "Shenshen",
+     "parts": [
+      [
+       "Haha"
+      ],
+      ", I see a ",
+      [
+       "big"
+      ],
+      " ",
+      [
+       "mouth"
+      ],
+      "."
+     ]
+    },
+    {
+     "sp": "Mum",
+     "spu": 1,
+     "parts": [
+      [
+       "Yes"
+      ],
+      ", a ",
+      [
+       "cute"
+      ],
+      " face."
+     ]
+    }
+   ]
+  }
+ ]
+}

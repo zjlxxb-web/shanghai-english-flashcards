@@ -1,0 +1,355 @@
+{
+  "id": "u7",
+  "title": "Animals in our lives",
+  "credit": "上海大学附属浦东实验小学 严琪",
+  "basic": [
+    {
+      "no": "I",
+      "title": "Look and read",
+      "zh": "大声用英语说出下列图片",
+      "type": "pics",
+      "items": [
+        {
+          "img": "look-pet-home",
+          "en": "Pet home",
+          "key": "pet-home"
+        },
+        {
+          "img": "look-cat",
+          "en": "cat",
+          "key": "cat"
+        },
+        {
+          "img": "look-dog",
+          "en": "dog",
+          "key": "dog"
+        },
+        {
+          "img": "look-horse",
+          "en": "horse",
+          "key": "horse"
+        },
+        {
+          "img": "look-hen",
+          "en": "hen",
+          "key": "hen"
+        },
+        {
+          "img": "look-bee",
+          "en": "bee",
+          "key": "bee"
+        }
+      ]
+    },
+    {
+      "no": "II",
+      "title": "Read the words and phrases",
+      "zh": "大声朗读下列单词和词组",
+      "type": "chips",
+      "groups": [
+        {
+          "name": "Words（单词）",
+          "items": [
+            {
+              "en": "helpful",
+              "zh": "有帮助的；有益的",
+              "key": "helpful"
+            },
+            {
+              "en": "animal",
+              "zh": "动物",
+              "key": "animal"
+            },
+            {
+              "en": "cat",
+              "zh": "猫",
+              "key": "cat"
+            },
+            {
+              "en": "dog",
+              "zh": "狗",
+              "key": "dog"
+            },
+            {
+              "en": "horse",
+              "zh": "马",
+              "key": "horse"
+            },
+            {
+              "en": "hen",
+              "zh": "母鸡",
+              "key": "hen"
+            },
+            {
+              "en": "bee",
+              "zh": "蜜蜂",
+              "key": "bee"
+            }
+          ]
+        },
+        {
+          "name": "Phrases（词组）",
+          "items": [
+            {
+              "en": "helpful animals",
+              "zh": "有益的动物",
+              "key": "helpful-animals"
+            },
+            {
+              "en": "lay eggs",
+              "zh": "下蛋；产卵",
+              "key": "lay-eggs"
+            },
+            {
+              "en": "make honey",
+              "zh": "酿蜜",
+              "key": "make-honey"
+            },
+            {
+              "en": "our pet home",
+              "zh": "我们的宠物之家",
+              "key": "our-pet-home"
+            },
+            {
+              "en": "warm and cozy",
+              "zh": "温暖又舒适",
+              "key": "warm-and-cozy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "no": "III",
+      "title": "Read the sentences",
+      "zh": "大声朗读下列句子",
+      "type": "sents",
+      "items": [
+        {
+          "en": "Horses take us for rides.",
+          "zh": "马儿带我们去兜风。",
+          "key": "horses-take-us-for-rides"
+        },
+        {
+          "en": "Dogs stay with us and love us.",
+          "zh": "狗狗陪在我们身边，爱着我们。",
+          "key": "dogs-stay-with-us"
+        },
+        {
+          "en": "Look! Helpful animals.",
+          "zh": "看！有益的动物。",
+          "key": "look-helpful-animals"
+        },
+        {
+          "en": "I have a house for Mira. It’s warm and cozy.",
+          "zh": "我给米拉做了一个窝。它温暖又舒适。",
+          "key": "house-for-mira"
+        },
+        {
+          "en": "I have a ball for Mira. It’s round and soft.",
+          "zh": "我给米拉准备了一个球。它又圆又软。",
+          "key": "ball-for-mira"
+        }
+      ]
+    }
+  ],
+  "extend": [
+    {
+      "no": "IV",
+      "title": "Read the chant",
+      "zh": "大声朗读下面的儿歌，跟着节奏一起念",
+      "type": "chant",
+      "lines": "Hens lay eggs for us.\nBees make honey for us.\nHorses take us for rides.\nDogs stay with us and love us.\nAnimals, animals, big and small.\nThank you for your help!\nWhat can I do for you?\nWhat can I do for you?",
+      "keys": [
+        {
+          "k": "chant",
+          "label": "朗读儿歌"
+        }
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "no": "VI",
+      "title": "Say and act",
+      "zh": "看图补全对话，演一演（左右滑动切换场景，点下划线可隐藏答案）",
+      "type": "talk",
+      "items": [
+        {
+          "img": "talk-1",
+          "key": "talk-1",
+          "label": "听场景1"
+        },
+        {
+          "img": "talk-2",
+          "key": "talk-2",
+          "label": "听场景2"
+        },
+        {
+          "img": "talk-3",
+          "key": "talk-3",
+          "label": "听场景3"
+        },
+        {
+          "img": "talk-4",
+          "key": "talk-4",
+          "label": "听场景4"
+        }
+      ]
+    }
+  ],
+  "talk": [
+    {
+      "key": "talk-1",
+      "label": "宠物问答",
+      "rows": [
+        {
+          "sp": "A",
+          "parts": [
+            "Look at my pet. It's a little ",
+            [
+              "dog"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "B",
+          "parts": [
+            "Wow! It's cute. Little ",
+            [
+              "dog"
+            ],
+            ", little ",
+            [
+              "dog"
+            ],
+            ", what can I do for you?"
+          ]
+        },
+        {
+          "sp": "A",
+          "parts": [
+            "I have a ",
+            [
+              "house"
+            ],
+            " for it."
+          ]
+        },
+        {
+          "sp": "B",
+          "parts": [
+            "It's ",
+            [
+              "warm"
+            ],
+            " and ",
+            [
+              "cozy"
+            ],
+            ". We love it!"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "talk-2",
+      "label": "发现小猫",
+      "rows": [
+        {
+          "sp": "A",
+          "parts": [
+            "Look! What's this?"
+          ]
+        },
+        {
+          "sp": "B",
+          "parts": [
+            "A ",
+            [
+              "cat"
+            ],
+            "! A little ",
+            [
+              "cat"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "A",
+          "parts": [
+            "She is ",
+            [
+              "cute"
+            ],
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "talk-3",
+      "label": "收留小猫",
+      "rows": [
+        {
+          "sp": "A",
+          "parts": [
+            "It is our cat now."
+          ]
+        },
+        {
+          "sp": "B",
+          "parts": [
+            "I have a ",
+            [
+              "house"
+            ],
+            " for her."
+          ]
+        },
+        {
+          "sp": "A",
+          "parts": [
+            "It's ",
+            [
+              "warm"
+            ],
+            " and ",
+            [
+              "cozy"
+            ],
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "talk-4",
+      "label": "给猫安家",
+      "rows": [
+        {
+          "sp": "B",
+          "parts": [
+            "Look at her ",
+            [
+              "house"
+            ],
+            "!"
+          ]
+        },
+        {
+          "sp": "A",
+          "parts": [
+            "She is ",
+            [
+              "happy"
+            ],
+            " now."
+          ]
+        }
+      ]
+    }
+  ]
+}

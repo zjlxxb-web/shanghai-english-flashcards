@@ -67,6 +67,18 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // 单元数据 JSON：网络优先，失败回退缓存（保证内容更新及时）
+  if (/\/assets\/u\d+\/data\.json$/.test(url.pathname)) {
+    e.respondWith(
+      fetch(req).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        return res;
+      }).catch(() => caches.match(req))
+    );
+    return;
+  }
+
   // HTML：网络优先，失败回退缓存（保证更新及时）
   if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
     e.respondWith(

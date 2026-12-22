@@ -1,0 +1,424 @@
+{
+  "id": "u2",
+  "title": "New friends",
+  "credit": "昌邑小学 张彬晓",
+  "basic": [
+    {
+      "no": "I",
+      "title": "Look and say",
+      "zh": "观察图片，大声用英语说出下列图片对应的单词、词组",
+      "type": "pics",
+      "items": [
+        {
+          "img": "look-welcome",
+          "en": "welcome",
+          "key": "welcome"
+        },
+        {
+          "img": "look-friends",
+          "en": "friends",
+          "key": "friends"
+        },
+        {
+          "img": "look-name",
+          "en": "name",
+          "key": "name"
+        },
+        {
+          "img": "look-welcome-to-china",
+          "en": "welcome to China",
+          "key": "welcome-to-china"
+        }
+      ]
+    },
+    {
+      "no": "II",
+      "title": "Look and say",
+      "zh": "这些小朋友在校园里见面啦，他们会怎么打招呼呢？想一想，答案不唯一哦！（点喇叭听一听，你能说出几种呢？）",
+      "type": "sents",
+      "items": [
+        {
+          "en": "Hello!",
+          "zh": "你好！",
+          "key": "hello"
+        },
+        {
+          "en": "Hi!",
+          "zh": "嗨！",
+          "key": "hi"
+        },
+        {
+          "en": "Nihao!",
+          "zh": "你好！（用中文打招呼）",
+          "key": "nihao"
+        }
+      ]
+    },
+    {
+      "no": "III",
+      "title": "Read the words and phrases",
+      "zh": "大声朗读下列单词和词组",
+      "type": "chips",
+      "groups": [
+        {
+          "name": "Words（单词）",
+          "items": [
+            {
+              "en": "hello",
+              "zh": "你好",
+              "key": "hello"
+            },
+            {
+              "en": "hi",
+              "zh": "嗨；你好",
+              "key": "hi"
+            },
+            {
+              "en": "nihao",
+              "zh": "你好",
+              "key": "nihao"
+            },
+            {
+              "en": "welcome",
+              "zh": "欢迎",
+              "key": "welcome"
+            },
+            {
+              "en": "friend",
+              "zh": "朋友",
+              "key": "friend"
+            },
+            {
+              "en": "friends",
+              "zh": "朋友们",
+              "key": "friends"
+            },
+            {
+              "en": "name",
+              "zh": "名字",
+              "key": "name"
+            },
+            {
+              "en": "sorry",
+              "zh": "对不起；抱歉",
+              "key": "sorry"
+            }
+          ]
+        },
+        {
+          "name": "Phrases（词组）",
+          "items": [
+            {
+              "en": "my friends",
+              "zh": "我的朋友们",
+              "key": "my-friends"
+            },
+            {
+              "en": "welcome to China",
+              "zh": "欢迎来到中国",
+              "key": "welcome-to-china"
+            },
+            {
+              "en": "make new friends",
+              "zh": "结识新朋友",
+              "key": "make-new-friends"
+            },
+            {
+              "en": "meeting Lily",
+              "zh": "遇见 Lily",
+              "key": "meeting-lily"
+            },
+            {
+              "en": "my name",
+              "zh": "我的名字",
+              "key": "my-name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "no": "IV",
+      "title": "Read the sentences",
+      "zh": "大声朗读下列句子",
+      "type": "sents",
+      "items": [
+        {
+          "en": "Hello, Minmin!",
+          "zh": "你好，旻旻！",
+          "key": "hello-minmin"
+        },
+        {
+          "en": "Hi, Lily. Welcome to China!",
+          "zh": "嗨，Lily。欢迎来到中国！",
+          "key": "hi-lily-welcome"
+        },
+        {
+          "en": "Hello. My name is Shenshen.",
+          "zh": "你好。我的名字叫申申。",
+          "key": "hello-my-name-is-shenshen"
+        },
+        {
+          "en": "Oh, my name is Lily White. I'm Lily.",
+          "zh": "哦，我的名字叫 Lily White。我是 Lily。",
+          "key": "oh-my-name-is-lily-white"
+        },
+        {
+          "en": "Sorry. Nice to meet you, Lily.",
+          "zh": "对不起。很高兴认识你，Lily。",
+          "key": "sorry-nice-to-meet-you"
+        },
+        {
+          "en": "Good to meet you.",
+          "zh": "很高兴认识你。",
+          "key": "good-to-meet-you"
+        }
+      ]
+    }
+  ],
+  "extend": [
+    {
+      "no": "V",
+      "title": "Read the chant",
+      "zh": "大声朗读下面的儿歌",
+      "type": "chant",
+      "lines": "Hello, hello!\nHello, my friends.\nHi, hi! Welcome to China.\nHello, Shenshen.\nHello, Minmin.\nNice to meet you.\nNice to meet you too.",
+      "keys": [
+        {
+          "k": "chant",
+          "label": "朗读儿歌"
+        },
+        {
+          "k": "chant-beat",
+          "label": "跟读伴奏"
+        }
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "no": "VI",
+      "title": "Say and act & Choose and say",
+      "zh": "先看图补全对话，说一说，演一演；再选一张人物卡片，和 Xiaopu 一起创编对话（左右滑动切换场景，点下划线可隐藏答案）",
+      "type": "talk",
+      "items": [
+        {
+          "img": "talk-1",
+          "key": "talk-1",
+          "label": "听场景1"
+        },
+        {
+          "img": "talk-2",
+          "key": "talk-2",
+          "label": "听场景2"
+        },
+        {
+          "img": "talk-3",
+          "key": "talk-3",
+          "label": "听场景3"
+        },
+        {
+          "img": "talk-4",
+          "key": "talk-4",
+          "label": "听场景4"
+        }
+      ]
+    }
+  ],
+  "talk": [
+    {
+      "key": "talk-1",
+      "label": "欢迎 Lily",
+      "rows": [
+        {
+          "sp": "Lily",
+          "spu": 1,
+          "parts": [
+            "Hello, ",
+            [
+              "Minmin"
+            ],
+            "! My name is ",
+            [
+              "Lily White"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "Minmin",
+          "parts": [
+            [
+              "Hi"
+            ],
+            ", ",
+            [
+              "Lily"
+            ],
+            ". ",
+            [
+              "Welcome"
+            ],
+            " to China!"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "talk-2",
+      "label": "扮演 Lily",
+      "rows": [
+        {
+          "sp": "Lily White",
+          "spu": 1,
+          "parts": [
+            [
+              "Hello"
+            ],
+            ". My name is ",
+            [
+              "Lily White"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "Xiaopu",
+          "parts": [
+            [
+              "Hi"
+            ],
+            ", ",
+            [
+              "Lily"
+            ],
+            ". I'm Xiaopu."
+          ]
+        },
+        {
+          "sp": "Lily White",
+          "spu": 1,
+          "parts": [
+            [
+              "Nice to meet you"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "Xiaopu",
+          "parts": [
+            [
+              "Nice to meet you, too"
+            ],
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "talk-3",
+      "label": "扮演 Shenshen",
+      "rows": [
+        {
+          "sp": "Lu Shenshen",
+          "spu": 1,
+          "parts": [
+            [
+              "Good morning"
+            ],
+            ". My name is ",
+            [
+              "Lu Shenshen"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "Xiaopu",
+          "parts": [
+            [
+              "Good morning"
+            ],
+            ", ",
+            [
+              "Shenshen"
+            ],
+            ". I'm Xiaopu."
+          ]
+        },
+        {
+          "sp": "Lu Shenshen",
+          "spu": 1,
+          "parts": [
+            [
+              "Good to meet you"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "Xiaopu",
+          "parts": [
+            [
+              "Good to meet you, too"
+            ],
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "talk-4",
+      "label": "扮演 Jack",
+      "rows": [
+        {
+          "sp": "Jack Green",
+          "spu": 1,
+          "parts": [
+            [
+              "Good evening"
+            ],
+            ". My name is ",
+            [
+              "Jack Green"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "Xiaopu",
+          "parts": [
+            [
+              "Good evening"
+            ],
+            ", ",
+            [
+              "Jack"
+            ],
+            ". I'm Xiaopu."
+          ]
+        },
+        {
+          "sp": "Jack Green",
+          "spu": 1,
+          "parts": [
+            [
+              "How are you"
+            ],
+            "?"
+          ]
+        },
+        {
+          "sp": "Xiaopu",
+          "parts": [
+            [
+              "I'm fine"
+            ],
+            ". Thank you."
+          ]
+        }
+      ]
+    }
+  ]
+}

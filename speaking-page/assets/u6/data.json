@@ -1,0 +1,101 @@
+{
+  "id": "u6",
+  "title": "My family",
+  "credit": "六师附小 龚丽华",
+  "basic": [
+    {
+      "no": "I",
+      "title": "Look and read",
+      "zh": "大声用英语说出下列图片",
+      "type": "pics",
+      "items": [
+        { "img": "look-mum", "en": "mum", "key": "mum" },
+        { "img": "look-dad", "en": "dad", "key": "dad" },
+        { "img": "look-brother", "en": "brother", "key": "brother" },
+        { "img": "look-me", "en": "me", "key": "me" },
+        { "img": "look-sister", "en": "sister", "key": "sister" }
+      ]
+    },
+    {
+      "no": "II",
+      "title": "Read the words and phrases",
+      "zh": "大声朗读下列单词和词组",
+      "type": "chips",
+      "groups": [
+        {
+          "name": "Words（单词）",
+          "items": [
+            { "en": "family", "zh": "家庭", "key": "family" },
+            { "en": "mum", "zh": "妈妈", "key": "mum" },
+            { "en": "dad", "zh": "爸爸", "key": "dad" },
+            { "en": "brother", "zh": "哥哥；弟弟", "key": "brother" },
+            { "en": "sister", "zh": "姐姐；妹妹", "key": "sister" },
+            { "en": "love", "zh": "爱", "key": "love" },
+            { "en": "warm", "zh": "温暖的", "key": "warm" },
+            { "en": "happy", "zh": "快乐的；幸福的", "key": "happy" }
+          ]
+        },
+        {
+          "name": "Phrases（词组）",
+          "items": [
+            { "en": "my family", "zh": "我的家庭", "key": "my-family" },
+            { "en": "my dad", "zh": "我的爸爸", "key": "my-dad" },
+            { "en": "my mum and me", "zh": "我的妈妈和我", "key": "my-mum-and-me" },
+            { "en": "love my brother", "zh": "爱我的哥哥（弟弟）", "key": "love-my-brother" },
+            { "en": "love my sister", "zh": "爱我的姐姐（妹妹）", "key": "love-my-sister" },
+            { "en": "warm and happy", "zh": "温馨又快乐", "key": "warm-and-happy" }
+          ]
+        }
+      ]
+    },
+    {
+      "no": "III",
+      "title": "Read the sentences",
+      "zh": "大声朗读下列句子",
+      "type": "sents",
+      "items": [
+        { "en": "This is my family.", "zh": "这是我的家庭。", "key": "this-is-my-family" },
+        { "en": "This is my mum.", "zh": "这是我的妈妈。", "key": "this-is-my-mum" },
+        { "en": "This is my sister.", "zh": "这是我的姐姐（妹妹）。", "key": "this-is-my-sister" },
+        { "en": "Mum, Mum, I love you.", "zh": "妈妈，妈妈，我爱你。", "key": "mum-mum-i-love-you" },
+        { "en": "I love my family.", "zh": "我爱我的家庭。", "key": "i-love-my-family" },
+        { "en": "My family is warm and happy.", "zh": "我的家庭温馨又快乐。", "key": "my-family-is-warm-and-happy" }
+      ]
+    }
+  ],
+  "extend": [
+    {
+      "no": "IV",
+      "title": "Sing the song",
+      "zh": "大家一起唱起来",
+      "type": "chant",
+      "lines": "Family, family,\nWhat is a family?\nMum, Dad, Brother, Sister and me.\nThis is my family.\nWarm and happy.\n\nMum, Mum, I love you.\nDad, Dad, I love you.\nBrother, Brother, I love you.\nSister, Sister, I love you.\nI love my family.\nWarm and happy.",
+      "keys": [
+        { "k": "chant", "label": "朗读儿歌" }
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "no": "V",
+      "title": "Try to say",
+      "zh": "读一读，并模仿小浦介绍家人（左右滑动切换场景，点下划线可隐藏答案）",
+      "type": "talk",
+      "items": [
+        { "img": "talk-1", "key": "talk-1", "label": "听场景1" }
+      ]
+    }
+  ],
+  "talk": [
+    {
+      "key": "talk-1",
+      "label": "介绍妈妈",
+      "rows": [
+        { "sp": "小浦", "spu": 1, "parts": ["Look, this is my ", ["mum"], "."] },
+        { "sp": "小浦", "parts": ["I love my ", ["mum"], "."] },
+        { "sp": "小浦", "parts": ["I love my ", ["family"], "."] },
+        { "sp": "小浦", "parts": ["My family is ", ["happy"], "."] }
+      ]
+    }
+  ]
+}
