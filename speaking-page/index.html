@@ -36,7 +36,7 @@
   .hero .sub{color:var(--ink-soft);font-size:14px;margin:8px 0 0}
 
   /* 单元 / 分层切换行（同整理卷导航行） */
-  nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:nowrap;align-items:center;gap:10px;
     padding:9px 13px;margin-bottom:20px;background:#fffdf8;backdrop-filter:blur(8px);
     border:1px solid var(--line);border-radius:16px}
   .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -48,14 +48,13 @@
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23334baa' stroke-width='2'/%3E%3C/svg%3E");
     background-repeat:no-repeat;background-position:right 11px center}
 
-  /* 分层切换（图片按钮 · 分段选择器，同整理卷 view-toggle 风格） */
-  .tiers{display:inline-flex;align-items:center;gap:3px;padding:3px;border:0;border-radius:10px;
-    background:#eeeee9;overflow:hidden}
-  .tier-tab{flex:0 0 auto;display:block;padding:2px;border:none;background:transparent;cursor:pointer;line-height:0;
-    border-radius:8px;opacity:.66;transition:opacity .15s,background .15s,box-shadow .15s}
-  .tier-tab img{display:block;height:32px;width:auto;border-radius:8px}
-  .tier-tab:hover{opacity:.9}
-  .tier-tab.on{opacity:1;background:#fff;box-shadow:0 2px 9px rgba(47,59,101,.18)}
+  /* 分层切换（文字按钮，字体同整理卷「一、单词认读」分组导航） */
+  .tiers{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .tier-tab{font-family:var(--sans);font-size:13px;font-weight:750;color:var(--ink);
+    border:1px solid #e5e1d1;background:#fffdf8;padding:7px 14px;border-radius:11px;
+    cursor:pointer;transition:.18s ease}
+  .tier-tab:hover{border-color:#c3d27b;background:#f0f7c1}
+  .tier-tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
 
   /* 练习区块 */
   .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
@@ -148,11 +147,12 @@
     .hero{margin:10px 0 10px}
     .hero h1{font-size:22px}
     .hero .sub{font-size:12px;margin:6px 0 0;line-height:1.5}
-    nav{padding:8px 10px;gap:8px;margin-bottom:14px}
-    .unit-switcher select{font-size:12px;padding:6px 26px 6px 10px}
-    .nav-links{width:100%}
-    .nav-tools{width:100%;margin-left:0;justify-content:center}
-    .tier-tab img{height:28px}
+    nav{padding:8px 10px;gap:8px;margin-bottom:14px;flex-wrap:nowrap}
+    .unit-switcher select{font-size:12px;padding:6px 24px 6px 9px}
+    .nav-links{flex:0 0 auto}
+    .nav-tools{flex:0 0 auto;min-width:0}
+    .tiers{flex-wrap:nowrap;gap:5px}
+    .tier-tab{font-size:12px;padding:6px 8px;white-space:nowrap}
     .panel{padding:16px}
     .pic-grid{grid-template-columns:1fr;gap:12px}
     .chips{flex-direction:column;gap:8px}
@@ -368,7 +368,7 @@
   function buildSelect(){
     var s=document.getElementById("unitSelect");
     s.innerHTML=UNITS.map(function(u){
-      return '<option value="'+u.id+'"'+(u.id===unit?' selected':'')+'>'+u.label+(u.title?' · '+u.title:'')+'</option>';
+      return '<option value="'+u.id+'"'+(u.id===unit?' selected':'')+'>'+u.label+'</option>';
     }).join("");
   }
   function panelHTML(p){
@@ -426,8 +426,7 @@
     var d=DATA_U1;
     var tabsWrap=document.getElementById("tierTabs");
     tabsWrap.innerHTML=TIERS.map(function(t){
-      return '<button class="tier-tab'+(t.id===curTier?' on':'')+'" data-tier="'+t.id+'" aria-label="'+t.name+'" title="'+t.name+'：'+t.desc+'">'+
-        '<img src="assets/tier-'+t.id+'.webp" alt="'+t.name+'"></button>';
+      return '<button class="tier-tab'+(t.id===curTier?' on':'')+'" data-tier="'+t.id+'" aria-label="'+t.name+'" title="'+t.name+'：'+t.desc+'">'+t.name+'</button>';
     }).join("");
     var panels=d[curTier].map(panelHTML).join("");
     if(window.__talkRO){try{window.__talkRO.disconnect();}catch(e){}window.__talkRO=null;}
