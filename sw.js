@@ -3,7 +3,7 @@
 const CACHE = "shanghai-flashcards-v49";
 // U1 口语发音（小文件）首次安装即预缓存，保证首次点击秒播
 const AUDIO_VER = "?v=46";
-const AUDIO = ["morning","afternoon","evening","good-morning","good-afternoon","good-evening","hello","fine","goodbye","thank-you","the-first-day","how-are-you","good-evening-dad","good-afternoon-class","im-fine-thank-you","talk-1","talk-2","talk-3","talk-4"]
+const AUDIO = ["morning","afternoon","evening","good-morning","good-afternoon","good-evening","hello","fine","goodbye","thank-you","the-first-day","how-are-you","good-evening-dad","good-afternoon-class","im-fine-thank-you"]
   .map(k => "./speaking-page/assets/u1/audio/" + k + ".mp3" + AUDIO_VER);
 // 图片预缓存（U1 口语页的看图与场景图，首次访问后切换分层即可秒出）
 const IMG_VER = "?v=2";
