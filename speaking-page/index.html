@@ -65,7 +65,7 @@
 
   .pic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .pic-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fbfbfd;text-align:center}
-  .pic-card .pic{width:100%;aspect-ratio:16/10;object-fit:cover;background:#fff;display:block;cursor:pointer}
+  .pic-card .pic{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;display:block;cursor:pointer}
   .pic-card .cap{padding:10px 8px 12px;font-family:var(--en);font-weight:800;font-size:15px;color:var(--ink);
     display:flex;align-items:center;justify-content:center;gap:8px}
   .speak{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;
@@ -97,7 +97,7 @@
 
   .talk-scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
   .talk-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fbfbfd}
-  .talk-card img{width:100%;object-fit:cover;background:#fff;display:block;aspect-ratio:16/9}
+  .talk-card img{width:100%;object-fit:contain;background:#fff;display:block;aspect-ratio:16/9}
   .talk-card .body{padding:12px 14px}
   .talk-card .dlg{font-family:var(--en);font-size:14px;font-weight:700;line-height:2.1}
   .talk-card .dlg .line{white-space:nowrap;overflow-x:auto}
