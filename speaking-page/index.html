@@ -76,6 +76,10 @@
   .speak.big{width:44px;height:44px}
   .speak.big svg{width:21px;height:21px}
 
+  .chip-group{margin-bottom:14px}
+  .chip-group:last-child{margin-bottom:0}
+  .chip-group .g-title{font-size:13px;font-weight:900;color:var(--blue);margin:0 0 9px;display:flex;align-items:center;gap:7px}
+  .chip-group .g-title:before{content:"";width:4px;height:14px;border-radius:2px;background:var(--blue);display:inline-block}
   .chips{display:flex;flex-wrap:wrap;gap:12px}
   .chip{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);border-radius:100px;
     background:#fbfbfd;font-family:var(--en);font-weight:800;font-size:16px}
@@ -190,13 +194,17 @@
         {img:"look-ga",en:"Good afternoon",key:"good-afternoon"},
         {img:"look-ge",en:"Good evening",key:"good-evening"}
       ]},
-      {no:"II",title:"Read the words and phrases",zh:"大声朗读下列单词和词组",type:"chips",items:[
-        {en:"morning",zh:"早上",key:"morning"},{en:"afternoon",zh:"下午",key:"afternoon"},
-        {en:"evening",zh:"傍晚",key:"evening"},{en:"hello",zh:"你好",key:"hello"},
-        {en:"fine",zh:"很好",key:"fine"},{en:"goodbye",zh:"再见",key:"goodbye"},
-        {en:"good morning",zh:"早上好",key:"good-morning"},{en:"good afternoon",zh:"下午好",key:"good-afternoon"},
-        {en:"good evening",zh:"晚上好",key:"good-evening"},{en:"thank you",zh:"谢谢",key:"thank-you"},
-        {en:"the first day",zh:"第一天",key:"the-first-day"}
+      {no:"II",title:"Read the words and phrases",zh:"大声朗读下列单词和词组",type:"chips",groups:[
+        {name:"Words（单词）",items:[
+          {en:"morning",zh:"早上",key:"morning"},{en:"afternoon",zh:"下午",key:"afternoon"},
+          {en:"evening",zh:"傍晚",key:"evening"},{en:"hello",zh:"你好",key:"hello"},
+          {en:"fine",zh:"很好",key:"fine"},{en:"goodbye",zh:"再见",key:"goodbye"}
+        ]},
+        {name:"Phrases（词组）",items:[
+          {en:"good morning",zh:"早上好",key:"good-morning"},{en:"good afternoon",zh:"下午好",key:"good-afternoon"},
+          {en:"good evening",zh:"晚上好",key:"good-evening"},{en:"thank you",zh:"谢谢",key:"thank-you"},
+          {en:"the first day",zh:"第一天",key:"the-first-day"}
+        ]}
       ]},
       {no:"III",title:"Read the sentences",zh:"大声朗读下列句子",type:"sents",items:[
         {en:"Good morning.",zh:"早上好。",key:"good-morning"},
@@ -236,6 +244,7 @@
     if(unit==="u1"){
       DATA_U1.basic.concat(DATA_U1.extend,DATA_U1.challenge).forEach(function(p){
         (p.items||[]).forEach(function(it){if(it.key)keys[it.key]=1;});
+        (p.groups||[]).forEach(function(g){(g.items||[]).forEach(function(it){if(it.key)keys[it.key]=1;});});
         (p.keys||[]).forEach(function(k){if(k.k)keys[k.k]=1;});
       });
     }
@@ -267,9 +276,13 @@
           '<div class="cap">'+spkBtn(it.key)+'<span>'+it.en+'</span></div></div>';
       }).join("")+'</div>';
     }else if(p.type==="chips"){
-      h+='<div class="chips">'+p.items.map(function(it){
-        return '<span class="chip">'+spkBtn(it.key)+'<span>'+it.en+'</span><span class="zh">'+it.zh+'</span></span>';
-      }).join("")+'</div>';
+      var groups=p.groups?p.groups:[{name:"",items:p.items}];
+      h+=groups.map(function(g){
+        var head=g.name?'<div class="g-title">'+g.name+'</div>':'';
+        return '<div class="chip-group">'+head+'<div class="chips">'+g.items.map(function(it){
+          return '<span class="chip">'+spkBtn(it.key)+'<span>'+it.en+'</span><span class="zh">'+it.zh+'</span></span>';
+        }).join("")+'</div></div>';
+      }).join("");
     }else if(p.type==="sents"){
       h+='<div class="sent-list">'+p.items.map(function(it,i){
         return '<div class="sent"><span class="no">'+(i+1)+'</span>'+spkBtn(it.key)+
