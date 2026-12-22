@@ -27,26 +27,33 @@
   .brand-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;
     font-size:15px;font-weight:900;letter-spacing:-.04em;transform:rotate(-7deg)}
   .brand small{display:block;font-size:10px;font-weight:700;color:var(--ink-soft);letter-spacing:.06em}
-  .unit-select{display:flex;align-items:center;font-size:13px;font-weight:800;color:var(--ink-soft)}
-  .unit-select select{font:inherit;font-weight:800;color:var(--blue);padding:8px 32px 8px 14px;border:1px solid #c7d0ff;
-    border-radius:100px;background:#eef1ff;cursor:pointer;appearance:none;text-align:left;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%23334baa' stroke-width='2' fill='none' stroke-linecap='round'/></svg>");
-    background-repeat:no-repeat;background-position:right 11px center}
   .home-link{margin-left:auto;padding:8px 14px;border:1px solid #c7d0ff;border-radius:100px;background:#e7edff;color:var(--blue);
     text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
 
-  .hero{margin:6px 0 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-  .hero-txt{flex:1;min-width:240px}
+  .hero{margin:14px 0 12px}
   .hero h1{margin:0;font-size:30px;line-height:1.15;font-weight:900;letter-spacing:-.02em}
   .hero h1 span{color:var(--blue)}
   .hero .sub{color:var(--ink-soft);font-size:14px;margin:8px 0 0}
 
-  /* 分层切换（图片按钮 · 分段选择器） */
-  .tiers{display:flex;align-items:center;gap:4px;margin:0;padding:4px;border-radius:100px;flex:0 0 auto;
-    background:#efecdf;box-shadow:inset 0 1px 3px rgba(47,59,101,.10)}
+  /* 单元 / 分层切换行（同整理卷导航行） */
+  nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    padding:9px 13px;margin-bottom:20px;background:#fffdf8;backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-radius:16px}
+  .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .nav-tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+  .unit-switcher{display:inline-flex;align-items:center}
+  .unit-switcher select{font-family:var(--sans);font-size:13px;font-weight:800;color:var(--blue);
+    border:1px solid #dce1f6;background:#edf0ff;padding:7px 28px 7px 12px;border-radius:9px;cursor:pointer;
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23334baa' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 11px center}
+
+  /* 分层切换（图片按钮 · 分段选择器，同整理卷 view-toggle 风格） */
+  .tiers{display:inline-flex;align-items:center;gap:3px;padding:3px;border:0;border-radius:10px;
+    background:#eeeee9;overflow:hidden}
   .tier-tab{flex:0 0 auto;display:block;padding:2px;border:none;background:transparent;cursor:pointer;line-height:0;
-    border-radius:100px;opacity:.66;transition:opacity .15s,transform .15s,box-shadow .15s,background .15s}
-  .tier-tab img{display:block;height:42px;width:auto;border-radius:100px}
+    border-radius:8px;opacity:.66;transition:opacity .15s,background .15s,box-shadow .15s}
+  .tier-tab img{display:block;height:32px;width:auto;border-radius:8px}
   .tier-tab:hover{opacity:.9}
   .tier-tab.on{opacity:1;background:#fff;box-shadow:0 2px 9px rgba(47,59,101,.18)}
 
@@ -134,20 +141,18 @@
   .foot{text-align:center;color:var(--ink-soft);font-size:12px;margin-top:26px}
 
   @media(max-width:760px){
-    .hero h1{font-size:25px}
     .header-inner{flex-wrap:wrap;padding:8px 16px;gap:8px}
     .brand{font-size:14px}.brand-icon{width:30px;height:30px}
     .brand small{display:none}
-    .unit-select select{padding:7px 28px 7px 12px;font-size:12px}
     .home-link{padding:7px 11px;font-size:11px}
-    .hero{flex-wrap:wrap;align-items:center;gap:8px}
-    .hero-txt{display:contents}
-    .hero h1{order:1;font-size:20px;flex:0 0 auto}
-    .hero .sub{order:3;flex:1 0 100%;font-size:12px;margin:0;line-height:1.5}
-    .tiers{order:2;margin-left:auto;padding:2px;gap:2px}
-    .tier-tab{padding:1px}
-    .tier-tab img{height:30px}
-    .tier-tab:hover,.tier-tab.on{transform:none}
+    .hero{margin:10px 0 10px}
+    .hero h1{font-size:22px}
+    .hero .sub{font-size:12px;margin:6px 0 0;line-height:1.5}
+    nav{padding:8px 10px;gap:8px;margin-bottom:14px}
+    .unit-switcher select{font-size:12px;padding:6px 26px 6px 10px}
+    .nav-links{width:100%}
+    .nav-tools{width:100%;margin-left:0;justify-content:center}
+    .tier-tab img{height:28px}
     .panel{padding:16px}
     .pic-grid{grid-template-columns:1fr;gap:12px}
     .chips{flex-direction:column;gap:8px}
@@ -167,27 +172,33 @@
     .say-tbl th{width:82px;font-size:12px;padding:6px 7px}
     .say-tbl td{padding:6px 7px}
   }
-  @media print{.speak,.tier-tab,.home-link,.unit-select{display:none!important}.panel{break-inside:avoid}}
+  @media print{.speak,nav,.home-link{display:none!important}.panel{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header>
   <div class="header-inner">
     <a class="brand" href="../index.html"><span class="brand-icon">Aa</span><span>单词放学啦！<small>WORD CLUB</small></span></a>
-    <label class="unit-select"><select id="unitSelect" aria-label="选择单元"></select></label>
     <a class="home-link" href="../index.html">闪卡首页</a>
   </div>
 </header>
 
 <main class="wrap">
   <div class="hero">
-    <div class="hero-txt">
-      <h1>口语<span>练习</span></h1>
-      <p class="sub">看图说一说，跟着录音发音朗读，挑战情景对话</p>
-    </div>
-    <div class="tiers" id="tierTabs"></div>
+    <h1>口语<span>练习</span></h1>
+    <p class="sub">看图说一说，跟着录音发音朗读，挑战情景对话</p>
   </div>
 
+  <nav>
+    <div class="nav-links">
+      <span class="unit-switcher"><select id="unitSelect" aria-label="选择单元"></select></span>
+    </div>
+    <div class="nav-tools">
+      <div class="tiers" id="tierTabs"></div>
+    </div>
+  </nav>
+
+  <div id="content"></div>
   <div id="content"></div>
 
   <p class="foot">口语练习资源 · 供教师参考使用（万科实验小学 杨蓓丽）</p>
