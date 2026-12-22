@@ -228,7 +228,7 @@
     {id:"u9",label:"Unit 9",title:""},
     {id:"u10",label:"Unit 10",title:""}
   ];
-  var A="assets/u1/audio/", I="assets/u1/img/", AV="?v=45";
+  var A="assets/u1/audio/", I="assets/u1/img/", AV="?v=46", IV="?v=2";
   var params=new URLSearchParams(location.search);
   var unit=params.get("unit")||"u1";
 
@@ -360,12 +360,12 @@
       (p.items||[]).forEach(function(it){if(it.img)set[it.img]=1;});
     });
     Object.keys(set).forEach(function(n){
-      var im=new Image();im.src=I+n+".webp"+(n.indexOf("talk-")===0?"?v=2":"");
+      var im=new Image();im.src=I+n+".webp"+IV;
     });
   }
   function warmTalkImages(){
     if(unit!=="u1")return;
-    TALK_SCENES.forEach(function(sc){var im=new Image();im.src=I+sc.key+".webp?v=2";});
+    TALK_SCENES.forEach(function(sc){var im=new Image();im.src=I+sc.key+".webp"+IV;});
   }
   function scheduleWarm(){
     if(unit!=="u1")return;
@@ -377,7 +377,7 @@
     // 其余分层的音频、其他图片：空闲时补
     var rest=collectKeys().filter(function(k){return basicKeys.indexOf(k)<0 && (curTier==="basic"||collectKeys([curTier]).indexOf(k)<0);});
     var doRest=function(){warmAudio(rest);warmImages();};
-    if("requestIdleCallback" in window)requestIdleCallback(doRest,{timeout:600});
+    if("requestIdleCallback" in window)requestIdleCallback(doRest,{timeout:1200});
     else setTimeout(doRest,250);
     // 大文件（儿歌伴奏 1.1MB）最后再拉
     setTimeout(function(){warmAudio(LARGE_KEYS);},3000);
@@ -393,7 +393,7 @@
     var h='<section class="panel"><h2><span class="num">'+p.no+'</span>'+p.title+'</h2><p class="hint">'+p.zh+'</p>';
     if(p.type==="pics"){
       h+='<div class="pic-deck" id="picDeck">'+p.items.map(function(it){
-        return '<div class="pic-slide"><div class="pic-card"><img class="pic" src="'+I+it.img+'.webp" alt="'+it.en+'" decoding="async" data-key="'+it.key+'">'+
+        return '<div class="pic-slide"><div class="pic-card"><img class="pic" src="'+I+it.img+'.webp'+IV+'" alt="'+it.en+'" decoding="async" data-key="'+it.key+'">'+
           '<div class="cap">'+spkBtn(it.key)+'<span>'+it.en+'</span></div></div></div>';
       }).join("")+'</div>'+
       '<div class="deck-bar pic-bar"><button type="button" class="deck-nav" data-dir="-1" aria-label="上一张">‹</button>'+
@@ -421,7 +421,7 @@
     }else if(p.type==="talk"){
       h+='<div class="talk-deck" id="talkDeck">'+TALK_SCENES.map(function(sc,i){
         return '<div class="talk-slide" data-scene="'+i+'"><div class="talk-card">'+
-          '<img src="'+I+sc.key+'.webp?v=2" alt="'+sc.label+'" decoding="async" fetchpriority="high">'+
+          '<img src="'+I+sc.key+'.webp'+IV+'" alt="'+sc.label+'" decoding="async" fetchpriority="high">'+
           '<div class="playrow">'+spkBtn(sc.key)+'<span>场景'+(i+1)+' · '+sc.label+'</span></div></div></div>';
       }).join("")+'</div>'+
       '<div class="deck-bar"><button type="button" class="deck-nav" data-dir="-1" aria-label="上一个场景">‹</button>'+
