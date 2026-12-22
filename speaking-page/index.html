@@ -41,22 +41,14 @@
   .hero h1 span{color:var(--blue)}
   .hero .sub{color:var(--ink-soft);font-size:14px;margin:8px 0 0}
 
-  /* 分层切换 */
-  .tiers{display:flex;gap:10px;margin:0;flex-wrap:nowrap}
-  .tier-tab{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:16px;
-    border:2px solid transparent;background:#fff;box-shadow:var(--shadow);cursor:pointer;text-align:left;
-    transition:transform .16s,border-color .16s,box-shadow .16s}
-  .tier-tab:hover{transform:translateY(-2px)}
-  .tier-tab .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;font-size:20px;font-weight:900;flex:0 0 auto}
-  .tier-tab .txt{display:flex;flex-direction:column;line-height:1.25}
-  .tier-tab .tt{font-weight:900;font-size:15px;white-space:nowrap}
-  .tier-tab .td{font-size:11px;color:var(--ink-soft);font-weight:600;white-space:nowrap}
-  .tier-tab[data-tier="basic"] .ic{background:var(--basic-bg);color:var(--basic)}
-  .tier-tab[data-tier="extend"] .ic{background:var(--extend-bg);color:var(--extend)}
-  .tier-tab[data-tier="challenge"] .ic{background:var(--challenge-bg);color:var(--challenge)}
-  .tier-tab.on[data-tier="basic"]{border-color:var(--basic)}
-  .tier-tab.on[data-tier="extend"]{border-color:var(--extend)}
-  .tier-tab.on[data-tier="challenge"]{border-color:var(--challenge)}
+  /* 分层切换（图片按钮） */
+  .tiers{display:flex;gap:12px;margin:0;flex-wrap:nowrap;align-items:center}
+  .tier-tab{flex:0 0 auto;display:block;padding:0;border:none;background:none;cursor:pointer;line-height:0;
+    border-radius:16px;opacity:.68;transition:transform .15s,opacity .15s}
+  .tier-tab img{display:block;height:52px;width:auto;border-radius:16px}
+  .tier-tab:hover{opacity:.85;transform:translateY(-2px)}
+  .tier-tab.on{opacity:1;transform:translateY(-2px)}
+  .tier-tab.on img{filter:drop-shadow(0 5px 12px rgba(47,59,101,.22))}
 
   /* 练习区块 */
   .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
@@ -129,15 +121,13 @@
     .brand small{display:none}
     .unit-select select{padding:7px 28px 7px 12px;font-size:12px}
     .home-link{padding:7px 11px;font-size:11px}
-    .hero{flex-wrap:nowrap;align-items:flex-start;gap:10px}
+    .hero{flex-wrap:nowrap;align-items:center;gap:8px}
     .hero-txt{min-width:0}
-    .hero h1{font-size:24px}
-    .hero .sub{font-size:12px;margin:6px 0 0}
-    .tiers{gap:6px;flex:0 0 auto}
-    .tier-tab{width:38px;height:38px;padding:0;justify-content:center;border-radius:12px;box-shadow:0 3px 10px rgba(47,59,101,.12)}
-    .tier-tab:hover{transform:none}
-    .tier-tab .ic{width:32px;height:32px;font-size:15px;border-radius:9px}
-    .tier-tab .txt{display:none}
+    .hero h1{font-size:22px}
+    .hero .sub{font-size:11px;margin:4px 0 0}
+    .tiers{gap:4px;flex:0 0 auto}
+    .tier-tab img{height:30px;border-radius:10px}
+    .tier-tab:hover,.tier-tab.on{transform:none}
     .panel{padding:16px}
     .pic-grid{grid-template-columns:1fr;gap:12px}
     .chips{flex-direction:column;gap:8px}
@@ -340,8 +330,8 @@
     var d=DATA_U1;
     var tabsWrap=document.getElementById("tierTabs");
     tabsWrap.innerHTML=TIERS.map(function(t){
-      return '<button class="tier-tab'+(t.id===curTier?' on':'')+'" data-tier="'+t.id+'">'+
-        '<span class="ic">'+t.ic+'</span><span class="txt"><span class="tt">'+t.name+'</span><span class="td">'+t.desc+'</span></span></button>';
+      return '<button class="tier-tab'+(t.id===curTier?' on':'')+'" data-tier="'+t.id+'" aria-label="'+t.name+'" title="'+t.name+'：'+t.desc+'">'+
+        '<img src="assets/tier-'+t.id+'.webp" alt="'+t.name+'"></button>';
     }).join("");
     var panels=d[curTier].map(panelHTML).join("");
     wrap.innerHTML=panels;
