@@ -25,10 +25,13 @@ function cacheOneByOne(cache, urls, concurrency) {
   const next = () => {
     if (!queue.length) return Promise.resolve();
     const u = queue.shift();
-    return fetch(u, { cache: "reload" })
-      .then(res => (res && res.ok ? cache.put(u, res) : null))
-      .catch(() => null)
-      .then(next);
+    // 已缓存的同版本资源直接跳过（版本已在 URL 中，内容变化一定换 URL）
+    return cache.match(u).then(hit => {
+      if (hit) return;
+      return fetch(u, { cache: "reload" })
+        .then(res => (res && res.ok ? cache.put(u, res) : null))
+        .catch(() => null);
+    }).then(next);
   };
   const lanes = [];
   for (let i = 0; i < concurrency; i++) lanes.push(next());
