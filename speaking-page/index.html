@@ -397,6 +397,10 @@
     render();scheduleWarm();
   });
   buildSelect();render();scheduleWarm();
+  // 注册 Service Worker（预缓存核心资源与 U1 发音，首次点击也能快速播放）
+  if("serviceWorker" in navigator){
+    try{navigator.serviceWorker.register("../sw.js").catch(function(){});}catch(e){}
+  }
 })();
 </script>
 </body>
