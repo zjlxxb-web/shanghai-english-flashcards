@@ -131,6 +131,8 @@
   .say-clear{margin-left:auto;height:28px;padding:0 10px;border-radius:9px;border:1px solid #d8cfb8;background:#fffdf8;
     color:var(--ink);font-family:var(--sans);font-size:11px;font-weight:800;cursor:pointer}
   .say-clear:hover{border-color:#c3d27b;background:#f0f7c1}
+  .say-btns{margin-left:auto;display:inline-flex;gap:6px}
+  .say-btns .say-clear{margin-left:0}
   .uline{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px}
   .say-tbl{width:100%;border-collapse:collapse;font-family:var(--en);font-weight:700;font-size:14px;line-height:1.45}
   .say-tbl th,.say-tbl td{border:1px solid #c9c3b5;padding:7px 9px;text-align:left;background:#fff;vertical-align:middle}
@@ -420,7 +422,7 @@
         '<div class="deck-hint">左右滑动切换场景</div></div>'+
         '<button type="button" class="deck-nav" data-dir="1" aria-label="下一个场景">›</button></div>'+
       '<div class="say-wrap">'+
-        '<div class="say-box"><div class="say-hd">挖空练习<button type="button" class="say-clear" id="talkClear">一键清空</button></div>'+
+        '<div class="say-box"><div class="say-hd">挖空练习<span class="say-btns"><button type="button" class="say-clear" id="talkShow">显示</button><button type="button" class="say-clear" id="talkHide">隐藏</button></span></div>'+
           '<table class="say-tbl" id="talkBlank"></table></div>'+
       '</div>';
     }
@@ -503,7 +505,7 @@
     var counter=scope.querySelector("#talkCounter");
     var tbar=deck.nextElementSibling;
     var navs=tbar&&tbar.classList.contains("deck-bar")?tbar.querySelectorAll(".deck-nav"):[];
-    var clearBtn=scope.querySelector("#talkClear");
+    var showBtn=scope.querySelector("#talkShow"),hideBtn=scope.querySelector("#talkHide");
     var cur=-1,st=null;
     // 视口尺寸变化（横竖屏/窗口缩放）时把滚动位置对齐到当前场景
     var lastW=deck.clientWidth;
@@ -542,7 +544,10 @@
       var b=e.target.closest?e.target.closest(".blank"):null;
       if(b)b.classList.toggle("filled");
     });
-    if(clearBtn)clearBtn.addEventListener("click",function(){
+    if(showBtn)showBtn.addEventListener("click",function(){
+      blank.querySelectorAll(".blank").forEach(function(b){b.classList.add("filled");});
+    });
+    if(hideBtn)hideBtn.addEventListener("click",function(){
       blank.querySelectorAll(".blank").forEach(function(b){b.classList.remove("filled");});
     });
     navs.forEach(function(btn){
