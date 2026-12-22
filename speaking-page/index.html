@@ -27,20 +27,18 @@
   .brand-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;
     font-size:15px;font-weight:900;letter-spacing:-.04em;transform:rotate(-7deg)}
   .brand small{display:block;font-size:10px;font-weight:700;color:var(--ink-soft);letter-spacing:.06em}
-  .header-right{margin-left:auto;display:flex;align-items:center;gap:12px}
-  .unit-select{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--ink-soft)}
-  .unit-select select{font:inherit;font-weight:800;color:var(--blue);padding:8px 30px 8px 12px;border:1px solid #c7d0ff;
-    border-radius:100px;background:#eef1ff;cursor:pointer;appearance:none;
+  .unit-select{display:flex;align-items:center;font-size:13px;font-weight:800;color:var(--ink-soft)}
+  .unit-select select{font:inherit;font-weight:800;color:var(--blue);padding:8px 32px 8px 14px;border:1px solid #c7d0ff;
+    border-radius:100px;background:#eef1ff;cursor:pointer;appearance:none;text-align:left;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%23334baa' stroke-width='2' fill='none' stroke-linecap='round'/></svg>");
     background-repeat:no-repeat;background-position:right 11px center}
-  .home-link{padding:8px 14px;border:1px solid #c7d0ff;border-radius:100px;background:#e7edff;color:var(--blue);
+  .home-link{margin-left:auto;padding:8px 14px;border:1px solid #c7d0ff;border-radius:100px;background:#e7edff;color:var(--blue);
     text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
 
-  .hero{display:flex;align-items:flex-end;gap:16px;margin:6px 0 22px;flex-wrap:wrap}
+  .hero{margin:6px 0 22px}
   .hero h1{margin:0;font-size:30px;line-height:1.15;font-weight:900;letter-spacing:-.02em}
   .hero h1 span{color:var(--blue)}
   .hero .sub{color:var(--ink-soft);font-size:14px;margin:8px 0 0}
-  .unit-badge{margin-left:auto;padding:8px 16px;border-radius:100px;background:var(--blue);color:#fff;font-weight:800;font-size:14px}
 
   /* 分层切换 */
   .tiers{display:flex;gap:10px;margin:0 0 22px;flex-wrap:wrap}
@@ -65,9 +63,9 @@
   .panel h2 .num{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--blue-soft);color:var(--blue);font-size:14px}
   .panel .hint{color:var(--ink-soft);font-size:13px;margin:0 0 16px}
 
-  .pic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .pic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .pic-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fbfbfd;text-align:center}
-  .pic-card .pic{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;display:block;cursor:pointer}
+  .pic-card .pic{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;display:block;cursor:pointer;padding:8px}
   .pic-card .cap{padding:10px 8px 12px;font-family:var(--en);font-weight:800;font-size:15px;color:var(--ink);
     display:flex;align-items:center;justify-content:center;gap:8px}
   .speak{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;
@@ -101,8 +99,12 @@
   .talk-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fbfbfd}
   .talk-card img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;display:block}
   .talk-card .body{padding:12px 14px}
-  .talk-card .dlg{font-family:var(--en);font-size:14px;font-weight:700;line-height:1.7}
+  .talk-card .dlg{font-family:var(--en);font-size:14px;font-weight:700;line-height:2.1}
   .talk-card .dlg b{color:var(--blue)}
+  .talk-card .dlg .blank{display:inline-block;min-width:62px;border-bottom:2px solid var(--blue);
+    color:transparent;cursor:pointer;text-align:center;line-height:1.1;vertical-align:baseline;font-weight:800;
+    user-select:none;transition:color .12s}
+  .talk-card .dlg .blank.filled{color:var(--blue);background:#eef1ff;border-radius:4px 4px 0 0}
   .talk-card .playrow{display:flex;align-items:center;gap:10px;margin-top:10px}
   .talk-card .playrow span{font-size:12px;color:var(--ink-soft);font-weight:700}
 
@@ -114,9 +116,12 @@
   .foot{text-align:center;color:var(--ink-soft);font-size:12px;margin-top:26px}
 
   @media(max-width:760px){
-    .hero h1{font-size:25px}.unit-badge{margin-left:0}
+    .hero h1{font-size:25px}
     .header-inner{flex-wrap:wrap;padding:8px 16px;gap:8px}
     .brand{font-size:14px}.brand-icon{width:30px;height:30px}
+    .brand small{display:none}
+    .unit-select select{padding:7px 28px 7px 12px;font-size:12px}
+    .home-link{padding:7px 11px;font-size:11px}
     .tier-tab{min-width:0;flex:1 1 100%;padding:11px 14px}
     .tier-tab .ic{width:36px;height:36px;font-size:17px}
     .panel{padding:16px}
@@ -124,6 +129,7 @@
     .chip{font-size:14px;padding:8px 12px}
     .sent{padding:10px 12px}.sent .en{font-size:15px}
     .chant-text{font-size:16px;padding:14px}
+    .talk-scenes{grid-template-columns:1fr}
   }
   @media print{.speak,.tier-tab,.home-link,.unit-select{display:none!important}.panel{break-inside:avoid}}
 </style>
@@ -132,12 +138,8 @@
 <header>
   <div class="header-inner">
     <a class="brand" href="../index.html"><span class="brand-icon">Aa</span><span>单词放学啦！<small>WORD CLUB</small></span></a>
-    <div class="header-right">
-      <label class="unit-select">单元
-        <select id="unitSelect" aria-label="选择单元"></select>
-      </label>
-      <a class="home-link" href="../index.html">闪卡首页</a>
-    </div>
+    <label class="unit-select"><select id="unitSelect" aria-label="选择单元"></select></label>
+    <a class="home-link" href="../index.html">闪卡首页</a>
   </div>
 </header>
 
@@ -145,9 +147,8 @@
   <div class="hero">
     <div>
       <h1>口语<span>练习</span></h1>
-      <p class="sub">看图说一说，跟着录发音朗读，挑战情景对话</p>
+      <p class="sub">看图说一说，跟着录音发音朗读，挑战情景对话</p>
     </div>
-    <div class="unit-badge" id="unitBadge">Unit 1 · Greetings</div>
   </div>
 
   <div id="content"></div>
@@ -211,11 +212,11 @@
         keys:[{k:"chant",label:"朗读儿歌"},{k:"chant-beat",label:"跟读伴奏"}]}
     ],
     challenge:[
-      {no:"V",title:"Try to say",zh:"读一读，并模仿申申打招呼",type:"talk",items:[
-        {img:"talk-1",key:"talk-1",dlg:"Ms Yu: Good morning, Shenshen.<br>Shenshen: Good morning, Ms Yu."},
-        {img:"talk-2",key:"talk-2",dlg:"Ms Yu: How are you?<br>Shenshen: I'm fine. Thank you."},
-        {img:"talk-3",key:"talk-3",dlg:"Good morning / Good afternoon<br>Goodbye — 和同伴打招呼"},
-        {img:"talk-4",key:"talk-4",dlg:"看图片，模仿申申和同学、老师打招呼"}
+      {no:"V",title:"Try to say",zh:"看图补全对话，再模仿打招呼（点下划线看答案）",type:"talk",items:[
+        {img:"talk-1",key:"talk-1",dlg:"[[Ms Yu]]: Good [[morning]], Shenshen.<br>Shenshen: Good [[morning]], [[Ms Yu]]."},
+        {img:"talk-2",key:"talk-2",dlg:"[[Ms Yu]]: How are you?<br>Shenshen: I'm [[fine]]. [[Thank]] you."},
+        {img:"talk-3",key:"talk-3",dlg:"[[Shenshen]]: Good [[afternoon]], Ms Yu.<br>Ms Yu: Good [[afternoon]], Shenshen."},
+        {img:"talk-4",key:"talk-4",dlg:"[[Shenshen]]: [[Goodbye]], Ms Yu.<br>Ms Yu: [[Goodbye]], Shenshen."}
       ]}
     ]
   };
@@ -226,17 +227,36 @@
     {id:"challenge",name:"挑战型",desc:"情景模仿 · 开口对话",ic:"C"}
   ];
   var curTier="basic";
-  var player=document.getElementById("player");
+
+  // 音频预热：把当前单元所有发音预加载成独立 Audio 对象，首次点击零延迟
+  var audioCache={};
+  function collectKeys(){
+    var keys={};
+    if(unit==="u1"){
+      DATA_U1.basic.concat(DATA_U1.extend,DATA_U1.challenge).forEach(function(p){
+        (p.items||[]).forEach(function(it){if(it.key)keys[it.key]=1;});
+        (p.keys||[]).forEach(function(k){if(k.k)keys[k.k]=1;});
+      });
+    }
+    return Object.keys(keys);
+  }
+  function warmAudio(){
+    collectKeys().forEach(function(k){
+      if(!audioCache[k]){
+        var a=new Audio(A+k+".mp3");a.preload="auto";a.load();audioCache[k]=a;
+      }
+    });
+  }
+  function scheduleWarm(){
+    if("requestIdleCallback" in window)requestIdleCallback(warmAudio,{timeout:1500});
+    else setTimeout(warmAudio,500);
+  }
 
   function buildSelect(){
     var s=document.getElementById("unitSelect");
     s.innerHTML=UNITS.map(function(u){
       return '<option value="'+u.id+'"'+(u.id===unit?' selected':'')+'>'+u.label+(u.title?' · '+u.title:'')+'</option>';
     }).join("");
-  }
-  function setBadge(){
-    var u=UNITS.filter(function(x){return x.id===unit;})[0];
-    document.getElementById("unitBadge").textContent=u.label+(u.title?' · '+u.title:'')+" · 口语练习";
   }
   function panelHTML(p){
     var h='<section class="panel"><h2><span class="num">'+p.no+'</span>'+p.title+'</h2><p class="hint">'+p.zh+'</p>';
@@ -261,8 +281,11 @@
         }).join("")+'<div class="lbl">点音符，跟着节拍读一读</div></div></div>';
     }else if(p.type==="talk"){
       h+='<div class="talk-scenes">'+p.items.map(function(it){
+        var dlg=it.dlg.replace(/\[\[(.+?)\]\]/g,function(m,w){
+          return '<span class="blank" data-ans="'+w+'" title="点击显示/隐藏答案">'+w+'</span>';
+        });
         return '<div class="talk-card"><img src="'+I+it.img+'.webp" alt="对话场景" loading="lazy">'+
-          '<div class="body"><div class="dlg">'+it.dlg+'</div><div class="playrow">'+spkBtn(it.key)+'<span>听对话发音</span></div></div></div>';
+          '<div class="body"><div class="dlg">'+dlg+'</div><div class="playrow">'+spkBtn(it.key)+'<span>听对话发音</span></div></div></div>';
       }).join("")+'</div>';
     }
     return h+'</section>';
@@ -284,6 +307,9 @@
     wrap.querySelectorAll(".tier-tab").forEach(function(b){
       b.addEventListener("click",function(){curTier=b.dataset.tier;render();});
     });
+    wrap.querySelectorAll(".talk-card .dlg .blank").forEach(function(b){
+      b.addEventListener("click",function(){b.classList.toggle("filled");});
+    });
     bindSpeak(wrap);
   }
   function bindSpeak(scope){
@@ -293,20 +319,21 @@
   }
   function play(key,el){
     if(!key)return;
-    player.pause();
+    var a=audioCache[key];
+    if(!a){a=new Audio(A+key+".mp3");a.preload="auto";audioCache[key]=a;}
     document.querySelectorAll(".speak.playing").forEach(function(b){b.classList.remove("playing");});
-    player.src=A+key+".mp3";
+    try{a.pause();a.currentTime=0;}catch(e){}
     if(el&&el.classList.contains("speak"))el.classList.add("playing");
-    var onend=function(){if(el)el.classList.remove("playing");player.removeEventListener("ended",onend);};
-    player.addEventListener("ended",onend);
-    player.play().catch(function(){if(el)el.classList.remove("playing");});
+    var onend=function(){if(el)el.classList.remove("playing");a.removeEventListener("ended",onend);};
+    a.addEventListener("ended",onend);
+    var p=a.play();if(p&&p.catch)p.catch(function(){if(el)el.classList.remove("playing");});
   }
   document.getElementById("unitSelect").addEventListener("change",function(e){
     unit=e.target.value;
     var url=new URL(location.href);url.searchParams.set("unit",unit);history.replaceState(null,"",url);
-    setBadge();render();
+    render();scheduleWarm();
   });
-  buildSelect();setBadge();render();
+  buildSelect();render();scheduleWarm();
 })();
 </script>
 </body>
