@@ -65,7 +65,7 @@
 
   .pic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .pic-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fbfbfd;text-align:center}
-  .pic-card .pic{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;display:block;cursor:pointer;padding:8px}
+  .pic-card .pic{width:100%;aspect-ratio:16/10;object-fit:cover;background:#fff;display:block;cursor:pointer}
   .pic-card .cap{padding:10px 8px 12px;font-family:var(--en);font-weight:800;font-size:15px;color:var(--ink);
     display:flex;align-items:center;justify-content:center;gap:8px}
   .speak{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;
@@ -95,11 +95,12 @@
   .chant-side .note{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:14px;cursor:pointer}
   .chant-side .lbl{font-size:12px;color:var(--ink-soft);font-weight:700;text-align:center}
 
-  .talk-scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .talk-scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
   .talk-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fbfbfd}
-  .talk-card img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;display:block}
+  .talk-card img{width:100%;object-fit:cover;background:#fff;display:block;aspect-ratio:16/9}
   .talk-card .body{padding:12px 14px}
   .talk-card .dlg{font-family:var(--en);font-size:14px;font-weight:700;line-height:2.1}
+  .talk-card .dlg .line{white-space:nowrap;overflow-x:auto}
   .talk-card .dlg b{color:var(--blue)}
   .talk-card .dlg .blank{display:inline-block;min-width:62px;border-bottom:2px solid var(--blue);
     color:transparent;cursor:pointer;text-align:center;line-height:1.1;vertical-align:baseline;font-weight:800;
@@ -214,7 +215,7 @@
     challenge:[
       {no:"V",title:"Try to say",zh:"看图补全对话，再模仿打招呼（点下划线看答案）",type:"talk",items:[
         {img:"talk-1",key:"talk-1",dlg:"[[Ms Yu]]: Good [[morning]], Shenshen.<br>Shenshen: Good [[morning]], [[Ms Yu]]."},
-        {img:"talk-2",key:"talk-2",dlg:"[[Ms Yu]]: How are you?<br>Shenshen: I'm [[fine]]. [[Thank]] you."},
+        {img:"talk-2",key:"talk-2",dlg:"[[Ms Yu]]: How are you?<br>Shenshen: I'm [[fine]]. Thank you."},
         {img:"talk-3",key:"talk-3",dlg:"[[Shenshen]]: Good [[afternoon]], Ms Yu.<br>Ms Yu: Good [[afternoon]], Shenshen."},
         {img:"talk-4",key:"talk-4",dlg:"[[Shenshen]]: [[Goodbye]], Ms Yu.<br>Ms Yu: [[Goodbye]], Shenshen."}
       ]}
@@ -281,9 +282,12 @@
         }).join("")+'<div class="lbl">点音符，跟着节拍读一读</div></div></div>';
     }else if(p.type==="talk"){
       h+='<div class="talk-scenes">'+p.items.map(function(it){
-        var dlg=it.dlg.replace(/\[\[(.+?)\]\]/g,function(m,w){
-          return '<span class="blank" data-ans="'+w+'" title="点击显示/隐藏答案">'+w+'</span>';
-        });
+        var dlg=it.dlg.split("<br>").map(function(line){
+          var filled=line.replace(/\[\[(.+?)\]\]/g,function(m,w){
+            return '<span class="blank" data-ans="'+w+'" title="点击显示/隐藏答案">'+w+'</span>';
+          });
+          return '<div class="line">'+filled+'</div>';
+        }).join("");
         return '<div class="talk-card"><img src="'+I+it.img+'.webp" alt="对话场景" loading="lazy">'+
           '<div class="body"><div class="dlg">'+dlg+'</div><div class="playrow">'+spkBtn(it.key)+'<span>听对话发音</span></div></div></div>';
       }).join("")+'</div>';
