@@ -27,6 +27,11 @@
     .review-entry-text { font-size: 14px; font-weight: 800; line-height: 1.25; }
     .review-entry-text small { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: #d8dcf5; }
     .review-entry-arrow { font-size: 26px; line-height: 1; color: #ebf783; font-weight: 400; }
+    .entry-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .speak-entry { border-color: rgba(146,232,190,.6); }
+    .speak-entry:hover { border-color: #92e8be; }
+    .speak-entry .review-entry-icon { background: #92e8be; color: #16492f; font-size: 17px; }
+    .speak-entry .review-entry-arrow { color: #92e8be; }
     .review-rail {
       display: flex; align-items: center; gap: 9px;
       margin-top: 10px; padding: 7px 9px;
@@ -42,6 +47,10 @@
     }
     .review-rail small { display: block; margin-top: 1px; font-size: 10px; font-weight: 650; color: #6b78a8; }
     .review-rail-arrow { margin-left: auto; font-size: 20px; line-height: 1; color: #526ae0; }
+    .speak-rail { border-color: #a8e6c8; background: #eefaf3; color: #1c6b45; }
+    .speak-rail:hover { background: #def3e8; border-color: #6fcfa0; }
+    .speak-rail .review-rail-icon { background: #2f9e69; color: #fff; }
+    .speak-rail .review-rail-arrow { color: #2f9e69; }
     .top-right { display: flex; align-items: center; gap: 10px; }
     .review-top {
       flex: 0 0 auto; padding: 8px 13px;
@@ -72,6 +81,7 @@
         <span>单词放学啦！<small>WORD CLUB</small></span>
       </a>
       <div class="top-right">
+        <a class="review-top" href="speaking-page/index.html">口语练习</a>
         <a class="review-top" href="u8-page/index.html">整理卷复习</a>
         <span class="grade">沪教版 · 一年级上册</span>
       </div>
@@ -82,11 +92,18 @@
       <div class="hero-copy">
         <h1 id="page-title">我的英语<span>闪卡</span></h1>
         <p class="intro">看图认单词，点一下听发音。</p>
+        <div class="entry-row">
         <a class="review-entry" href="u8-page/index.html">
           <span class="review-entry-icon" aria-hidden="true">Aa</span>
           <span class="review-entry-text">整理卷复习<small>单词 · 词组 · 句子，看图认读</small></span>
           <span class="review-entry-arrow" aria-hidden="true">›</span>
         </a>
+        <a class="review-entry speak-entry" href="speaking-page/index.html">
+          <span class="review-entry-icon" aria-hidden="true">说</span>
+          <span class="review-entry-text">口语练习<small>看图说 · 朗读 · 情景对话</small></span>
+          <span class="review-entry-arrow" aria-hidden="true">›</span>
+        </a>
+        </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <span class="orbit"></span><span class="hero-spark spark-a">✦</span><span class="hero-spark spark-b">✧</span>
@@ -103,6 +120,11 @@
         <a class="review-rail" href="u8-page/index.html">
           <span class="review-rail-icon" aria-hidden="true">Aa</span>
           <span>整理卷复习<small>单词 · 词组 · 句子</small></span>
+          <span class="review-rail-arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="review-rail speak-rail" href="speaking-page/index.html">
+          <span class="review-rail-icon" aria-hidden="true">说</span>
+          <span>口语练习<small>看图说 · 朗读 · 对话</small></span>
           <span class="review-rail-arrow" aria-hidden="true">›</span>
         </a>
         <details class="mobile-lessons" id="lesson-picker">

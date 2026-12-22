@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>口语练习 · 沪教英语闪卡</title>
+<style>
+  :root {
+    --paper:#faf8f0; --paper-deep:#eef1fb; --card:#fff; --ink:#1e263d; --ink-soft:#61667a;
+    --blue:#334baa; --blue-dark:#2a3d8f; --blue-soft:#e7edff; --lime:#e8f48c;
+    --line:#dededc; --shadow:0 5px 18px rgba(47,59,101,.10); --radius:18px;
+    --basic:#3a9d6e; --basic-bg:#e8f6ee; --extend:#3a6fd8; --extend-bg:#e8efff; --challenge:#c47a1a; --challenge-bg:#fff3e0;
+    --sans:"Aptos","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    --en:"Aptos","Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;color:var(--ink);font-family:var(--sans);line-height:1.6;
+    background-color:var(--paper);
+    background-image:radial-gradient(circle,rgba(51,75,170,.07) 1px,transparent 1.2px);
+    background-size:19px 19px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px 70px}
+
+  header{margin:0 0 22px;background:#fffdf6;border-bottom:1px solid #e9e6db}
+  .header-inner{max-width:1180px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:14px;min-height:56px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:16px}
+  .brand-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;
+    font-size:15px;font-weight:900;letter-spacing:-.04em;transform:rotate(-7deg)}
+  .brand small{display:block;font-size:10px;font-weight:700;color:var(--ink-soft);letter-spacing:.06em}
+  .header-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+  .unit-select{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--ink-soft)}
+  .unit-select select{font:inherit;font-weight:800;color:var(--blue);padding:8px 30px 8px 12px;border:1px solid #c7d0ff;
+    border-radius:100px;background:#eef1ff;cursor:pointer;appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%23334baa' stroke-width='2' fill='none' stroke-linecap='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 11px center}
+  .home-link{padding:8px 14px;border:1px solid #c7d0ff;border-radius:100px;background:#e7edff;color:var(--blue);
+    text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
+
+  .hero{display:flex;align-items:flex-end;gap:16px;margin:6px 0 22px;flex-wrap:wrap}
+  .hero h1{margin:0;font-size:30px;line-height:1.15;font-weight:900;letter-spacing:-.02em}
+  .hero h1 span{color:var(--blue)}
+  .hero .sub{color:var(--ink-soft);font-size:14px;margin:8px 0 0}
+  .unit-badge{margin-left:auto;padding:8px 16px;border-radius:100px;background:var(--blue);color:#fff;font-weight:800;font-size:14px}
+
+  /* 分层切换 */
+  .tiers{display:flex;gap:10px;margin:0 0 22px;flex-wrap:wrap}
+  .tier-tab{flex:1;min-width:200px;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;
+    border:2px solid transparent;background:#fff;box-shadow:var(--shadow);cursor:pointer;text-align:left;
+    transition:transform .16s,border-color .16s,box-shadow .16s}
+  .tier-tab:hover{transform:translateY(-2px)}
+  .tier-tab .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;font-size:20px;font-weight:900}
+  .tier-tab .tt{font-weight:900;font-size:16px}
+  .tier-tab .td{font-size:12px;color:var(--ink-soft);font-weight:600}
+  .tier-tab[data-tier="basic"] .ic{background:var(--basic-bg);color:var(--basic)}
+  .tier-tab[data-tier="extend"] .ic{background:var(--extend-bg);color:var(--extend)}
+  .tier-tab[data-tier="challenge"] .ic{background:var(--challenge-bg);color:var(--challenge)}
+  .tier-tab.on[data-tier="basic"]{border-color:var(--basic)}
+  .tier-tab.on[data-tier="extend"]{border-color:var(--extend)}
+  .tier-tab.on[data-tier="challenge"]{border-color:var(--challenge)}
+
+  /* 练习区块 */
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:20px 22px;margin:0 0 18px}
+  .panel h2{margin:0 0 4px;font-size:19px;font-weight:900;display:flex;align-items:center;gap:10px}
+  .panel h2 .num{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--blue-soft);color:var(--blue);font-size:14px}
+  .panel .hint{color:var(--ink-soft);font-size:13px;margin:0 0 16px}
+
+  .pic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .pic-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fbfbfd;text-align:center}
+  .pic-card .pic{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;display:block;cursor:pointer}
+  .pic-card .cap{padding:10px 8px 12px;font-family:var(--en);font-weight:800;font-size:15px;color:var(--ink);
+    display:flex;align-items:center;justify-content:center;gap:8px}
+  .speak{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--blue-soft);color:var(--blue);flex:0 0 auto;transition:transform .12s,background .12s}
+  .speak svg{width:17px;height:17px;fill:currentColor}
+  .speak:hover{background:#d6e0ff;transform:scale(1.06)}
+  .speak.playing{background:var(--lime);color:#6b7a12}
+  .speak.big{width:44px;height:44px}
+  .speak.big svg{width:21px;height:21px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:12px}
+  .chip{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);border-radius:100px;
+    background:#fbfbfd;font-family:var(--en);font-weight:800;font-size:16px}
+  .chip .zh{font-family:var(--sans);font-weight:600;font-size:12px;color:var(--ink-soft)}
+
+  .sent-list{display:flex;flex-direction:column;gap:10px}
+  .sent{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--line);border-radius:13px;background:#fbfbfd}
+  .sent .no{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--blue-soft);color:var(--blue);
+    font-weight:900;font-size:13px;flex:0 0 auto}
+  .sent .en{font-family:var(--en);font-weight:800;font-size:17px;flex:1}
+  .sent .zh{font-size:12px;color:var(--ink-soft);font-weight:600}
+
+  .chant-box{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+  .chant-text{flex:1;min-width:260px;font-family:var(--en);font-weight:800;font-size:19px;line-height:2;
+    background:#fbfbfd;border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+  .chant-side{width:230px;display:flex;flex-direction:column;gap:12px;align-items:center}
+  .chant-side .note{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:14px;cursor:pointer}
+  .chant-side .lbl{font-size:12px;color:var(--ink-soft);font-weight:700;text-align:center}
+
+  .talk-scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .talk-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fbfbfd}
+  .talk-card img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;display:block}
+  .talk-card .body{padding:12px 14px}
+  .talk-card .dlg{font-family:var(--en);font-size:14px;font-weight:700;line-height:1.7}
+  .talk-card .dlg b{color:var(--blue)}
+  .talk-card .playrow{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .talk-card .playrow span{font-size:12px;color:var(--ink-soft);font-weight:700}
+
+  .placeholder{display:grid;place-items:center;min-height:420px;text-align:center}
+  .placeholder .big{font-size:54px}
+  .placeholder h2{font-size:22px;margin:8px 0}
+  .placeholder p{color:var(--ink-soft);margin:0}
+
+  .foot{text-align:center;color:var(--ink-soft);font-size:12px;margin-top:26px}
+
+  @media(max-width:760px){
+    .hero h1{font-size:25px}.unit-badge{margin-left:0}
+    .header-inner{flex-wrap:wrap;padding:8px 16px;gap:8px}
+    .brand{font-size:14px}.brand-icon{width:30px;height:30px}
+    .tier-tab{min-width:0;flex:1 1 100%;padding:11px 14px}
+    .tier-tab .ic{width:36px;height:36px;font-size:17px}
+    .panel{padding:16px}
+    .pic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .chip{font-size:14px;padding:8px 12px}
+    .sent{padding:10px 12px}.sent .en{font-size:15px}
+    .chant-text{font-size:16px;padding:14px}
+  }
+  @media print{.speak,.tier-tab,.home-link,.unit-select{display:none!important}.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><span class="brand-icon">Aa</span><span>单词放学啦！<small>WORD CLUB</small></span></a>
+    <div class="header-right">
+      <label class="unit-select">单元
+        <select id="unitSelect" aria-label="选择单元"></select>
+      </label>
+      <a class="home-link" href="../index.html">闪卡首页</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>口语<span>练习</span></h1>
+      <p class="sub">看图说一说，跟着录发音朗读，挑战情景对话</p>
+    </div>
+    <div class="unit-badge" id="unitBadge">Unit 1 · Greetings</div>
+  </div>
+
+  <div id="content"></div>
+
+  <p class="foot">口语练习资源 · 供教师参考使用（万科实验小学 杨蓓丽）</p>
+</main>
+
+<audio id="player" preload="none"></audio>
+<script>
+(function(){
+  var UNITS=[
+    {id:"u1",label:"Unit 1",title:"Greetings"},
+    {id:"u2",label:"Unit 2",title:""},
+    {id:"u3",label:"Unit 3",title:""},
+    {id:"u4",label:"Unit 4",title:""},
+    {id:"u5",label:"Unit 5",title:""},
+    {id:"u6",label:"Unit 6",title:""},
+    {id:"u7",label:"Unit 7",title:""},
+    {id:"u8",label:"Unit 8",title:""},
+    {id:"u9",label:"Unit 9",title:""},
+    {id:"u10",label:"Unit 10",title:""}
+  ];
+  var A="assets/u1/audio/", I="assets/u1/img/";
+  var params=new URLSearchParams(location.search);
+  var unit=params.get("unit")||"u1";
+
+  var SPK='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.8-1-3.3-2.5-4v8c1.5-.7 2.5-2.2 2.5-4zM14 3.2v2.1c2.9.9 5 3.5 5 6.7s-2.1 5.8-5 6.7v2.1c4-1 7-4.5 7-8.8s-3-7.8-7-8.8z"/></svg>';
+  function spkBtn(key,big){return '<button class="speak'+(big?' big':'')+'" data-key="'+key+'" aria-label="播放发音">'+SPK+'</button>';}
+
+  // U1 数据（按基础/拓展/挑战分层）
+  var DATA_U1={
+    basic:[
+      {no:"I",title:"Look and read",zh:"大声用英语说出下列图片",type:"pics",items:[
+        {img:"look-morning",en:"morning",key:"morning"},
+        {img:"look-afternoon",en:"afternoon",key:"afternoon"},
+        {img:"look-evening",en:"evening",key:"evening"},
+        {img:"look-gm",en:"Good morning",key:"good-morning"},
+        {img:"look-ga",en:"Good afternoon",key:"good-afternoon"},
+        {img:"look-ge",en:"Good evening",key:"good-evening"}
+      ]},
+      {no:"II",title:"Read the words and phrases",zh:"大声朗读下列单词和词组",type:"chips",items:[
+        {en:"morning",zh:"早上",key:"morning"},{en:"afternoon",zh:"下午",key:"afternoon"},
+        {en:"evening",zh:"傍晚",key:"evening"},{en:"hello",zh:"你好",key:"hello"},
+        {en:"fine",zh:"很好",key:"fine"},{en:"goodbye",zh:"再见",key:"goodbye"},
+        {en:"good morning",zh:"早上好",key:"good-morning"},{en:"good afternoon",zh:"下午好",key:"good-afternoon"},
+        {en:"good evening",zh:"晚上好",key:"good-evening"},{en:"thank you",zh:"谢谢",key:"thank-you"},
+        {en:"the first day",zh:"第一天",key:"the-first-day"}
+      ]}
+    ],
+    extend:[
+      {no:"III",title:"Read the sentences",zh:"大声朗读下列句子",type:"sents",items:[
+        {en:"Good morning.",zh:"早上好。",key:"good-morning"},
+        {en:"Good afternoon, class.",zh:"同学们，下午好。",key:"good-afternoon-class"},
+        {en:"Good evening, Dad.",zh:"爸爸，晚上好。",key:"good-evening-dad"},
+        {en:"Goodbye.",zh:"再见。",key:"goodbye"},
+        {en:"How are you?",zh:"你好吗？",key:"how-are-you"},
+        {en:"I'm fine. Thank you.",zh:"我很好，谢谢。",key:"thank-you"}
+      ]},
+      {no:"IV",title:"Read the chant",zh:"跟着节拍大声朗读儿歌",type:"chant",
+        lines:"Morning, morning,\nGood morning,\nAfternoon, afternoon,\nGood afternoon,\nEvening, evening,\nGood evening,\nHow are you?\nI'm fine. Thank you.",
+        keys:[{k:"chant",label:"朗读儿歌"},{k:"chant-beat",label:"跟读伴奏"}]}
+    ],
+    challenge:[
+      {no:"V",title:"Try to say",zh:"读一读，并模仿申申打招呼",type:"talk",items:[
+        {img:"talk-1",key:"talk-1",dlg:"Ms Yu: Good morning, Shenshen.<br>Shenshen: Good morning, Ms Yu."},
+        {img:"talk-2",key:"talk-2",dlg:"Ms Yu: How are you?<br>Shenshen: I'm fine. Thank you."},
+        {img:"talk-3",key:"talk-3",dlg:"Good morning / Good afternoon<br>Goodbye — 和同伴打招呼"},
+        {img:"talk-4",key:"talk-4",dlg:"看图片，模仿申申和同学、老师打招呼"}
+      ]}
+    ]
+  };
+
+  var TIERS=[
+    {id:"basic",name:"基础型",desc:"看图认读 · 单词词组",ic:"A"},
+    {id:"extend",name:"拓展型",desc:"句子朗读 · 儿歌跟读",ic:"B"},
+    {id:"challenge",name:"挑战型",desc:"情景模仿 · 开口对话",ic:"C"}
+  ];
+  var curTier="basic";
+  var player=document.getElementById("player");
+
+  function buildSelect(){
+    var s=document.getElementById("unitSelect");
+    s.innerHTML=UNITS.map(function(u){
+      return '<option value="'+u.id+'"'+(u.id===unit?' selected':'')+'>'+u.label+(u.title?' · '+u.title:'')+'</option>';
+    }).join("");
+  }
+  function setBadge(){
+    var u=UNITS.filter(function(x){return x.id===unit;})[0];
+    document.getElementById("unitBadge").textContent=u.label+(u.title?' · '+u.title:'')+" · 口语练习";
+  }
+  function panelHTML(p){
+    var h='<section class="panel"><h2><span class="num">'+p.no+'</span>'+p.title+'</h2><p class="hint">'+p.zh+'</p>';
+    if(p.type==="pics"){
+      h+='<div class="pic-grid">'+p.items.map(function(it){
+        return '<div class="pic-card"><img class="pic" src="'+I+it.img+'.webp" alt="'+it.en+'" loading="lazy" data-key="'+it.key+'">'+
+          '<div class="cap">'+spkBtn(it.key)+'<span>'+it.en+'</span></div></div>';
+      }).join("")+'</div>';
+    }else if(p.type==="chips"){
+      h+='<div class="chips">'+p.items.map(function(it){
+        return '<span class="chip">'+spkBtn(it.key)+'<span>'+it.en+'</span><span class="zh">'+it.zh+'</span></span>';
+      }).join("")+'</div>';
+    }else if(p.type==="sents"){
+      h+='<div class="sent-list">'+p.items.map(function(it,i){
+        return '<div class="sent"><span class="no">'+(i+1)+'</span>'+spkBtn(it.key)+
+          '<span class="en">'+it.en+'</span><span class="zh">'+it.zh+'</span></div>';
+      }).join("")+'</div>';
+    }else if(p.type==="chant"){
+      h+='<div class="chant-box"><div class="chant-text">'+p.lines.split("\n").map(function(l){return l?'<div>'+l+'</div>':'<br>';}).join("")+'</div>'+
+        '<div class="chant-side">'+p.keys.map(function(k){
+          return '<button class="speak big" data-key="'+k.k+'" style="width:auto;border-radius:14px;padding:10px 14px;font-weight:800;color:var(--blue)">'+SPK+' '+k.label+'</button>';
+        }).join("")+'<div class="lbl">点音符，跟着节拍读一读</div></div></div>';
+    }else if(p.type==="talk"){
+      h+='<div class="talk-scenes">'+p.items.map(function(it){
+        return '<div class="talk-card"><img src="'+I+it.img+'.webp" alt="对话场景" loading="lazy">'+
+          '<div class="body"><div class="dlg">'+it.dlg+'</div><div class="playrow">'+spkBtn(it.key)+'<span>听对话发音</span></div></div></div>';
+      }).join("")+'</div>';
+    }
+    return h+'</section>';
+  }
+  function render(){
+    var wrap=document.getElementById("content");
+    if(unit!=="u1"){
+      wrap.innerHTML='<div class="panel placeholder"><div class="big">📚</div><h2>'+
+        UNITS.filter(function(x){return x.id===unit;})[0].label+' 口语材料准备中</h2><p>该单元的口语练习资源尚未提供，敬请期待。</p></div>';
+      return;
+    }
+    var d=DATA_U1;
+    var tabs='<div class="tiers">'+TIERS.map(function(t){
+      return '<button class="tier-tab'+(t.id===curTier?' on':'')+'" data-tier="'+t.id+'">'+
+        '<span class="ic">'+t.ic+'</span><span><span class="tt">'+t.name+'</span><span class="td">'+t.desc+'</span></span></button>';
+    }).join("")+'</div>';
+    var panels=d[curTier].map(panelHTML).join("");
+    wrap.innerHTML=tabs+panels;
+    wrap.querySelectorAll(".tier-tab").forEach(function(b){
+      b.addEventListener("click",function(){curTier=b.dataset.tier;render();});
+    });
+    bindSpeak(wrap);
+  }
+  function bindSpeak(scope){
+    scope.querySelectorAll("[data-key]").forEach(function(el){
+      el.addEventListener("click",function(){play(el.dataset.key,el);});
+    });
+  }
+  function play(key,el){
+    if(!key)return;
+    player.pause();
+    document.querySelectorAll(".speak.playing").forEach(function(b){b.classList.remove("playing");});
+    player.src=A+key+".mp3";
+    if(el&&el.classList.contains("speak"))el.classList.add("playing");
+    var onend=function(){if(el)el.classList.remove("playing");player.removeEventListener("ended",onend);};
+    player.addEventListener("ended",onend);
+    player.play().catch(function(){if(el)el.classList.remove("playing");});
+  }
+  document.getElementById("unitSelect").addEventListener("change",function(e){
+    unit=e.target.value;
+    var url=new URL(location.href);url.searchParams.set("unit",unit);history.replaceState(null,"",url);
+    setBadge();render();
+  });
+  buildSelect();setBadge();render();
+})();
+</script>
+</body>
+</html>
