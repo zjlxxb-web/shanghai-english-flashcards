@@ -363,11 +363,16 @@
       var im=new Image();im.src=I+n+".webp"+(n.indexOf("talk-")===0?"?v=2":"");
     });
   }
+  function warmTalkImages(){
+    if(unit!=="u1")return;
+    TALK_SCENES.forEach(function(sc){var im=new Image();im.src=I+sc.key+".webp?v=2";});
+  }
   function scheduleWarm(){
     if(unit!=="u1")return;
     var basicKeys=collectKeys(["basic"]);
     // 立即：基础型全部（默认页） + 当前分层
     warmAudio(basicKeys);
+    warmTalkImages();
     if(curTier!=="basic")warmAudio(collectKeys([curTier]));
     // 其余分层的音频、其他图片：空闲时补
     var rest=collectKeys().filter(function(k){return basicKeys.indexOf(k)<0 && (curTier==="basic"||collectKeys([curTier]).indexOf(k)<0);});
