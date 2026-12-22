@@ -41,14 +41,14 @@
   .hero h1 span{color:var(--blue)}
   .hero .sub{color:var(--ink-soft);font-size:14px;margin:8px 0 0}
 
-  /* 分层切换（图片按钮） */
-  .tiers{display:flex;gap:12px;margin:0;flex-wrap:nowrap;align-items:center}
-  .tier-tab{flex:0 0 auto;display:block;padding:0;border:none;background:none;cursor:pointer;line-height:0;
-    border-radius:16px;opacity:.68;transition:transform .15s,opacity .15s}
-  .tier-tab img{display:block;height:52px;width:auto;border-radius:16px}
-  .tier-tab:hover{opacity:.85;transform:translateY(-2px)}
-  .tier-tab.on{opacity:1;transform:translateY(-2px)}
-  .tier-tab.on img{filter:drop-shadow(0 5px 12px rgba(47,59,101,.22))}
+  /* 分层切换（图片按钮 · 分段选择器） */
+  .tiers{display:flex;align-items:center;gap:4px;margin:0;padding:4px;border-radius:100px;flex:0 0 auto;
+    background:#efecdf;box-shadow:inset 0 1px 3px rgba(47,59,101,.10)}
+  .tier-tab{flex:0 0 auto;display:block;padding:2px;border:none;background:transparent;cursor:pointer;line-height:0;
+    border-radius:100px;opacity:.66;transition:opacity .15s,transform .15s,box-shadow .15s,background .15s}
+  .tier-tab img{display:block;height:42px;width:auto;border-radius:100px}
+  .tier-tab:hover{opacity:.9}
+  .tier-tab.on{opacity:1;background:#fff;box-shadow:0 2px 9px rgba(47,59,101,.18)}
 
   /* 练习区块 */
   .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
@@ -93,19 +93,21 @@
   .chant-side .note{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:14px;cursor:pointer}
   .chant-side .lbl{font-size:12px;color:var(--ink-soft);font-weight:700;text-align:center}
 
-  .talk-scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .talk-scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
   .talk-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fbfbfd}
-  .talk-card img{width:100%;object-fit:contain;background:#fff;display:block;aspect-ratio:16/9}
-  .talk-card .body{padding:12px 14px}
-  .talk-card .dlg{font-family:var(--en);font-size:14px;font-weight:700;line-height:2.1}
-  .talk-card .dlg .line{white-space:nowrap;overflow-x:auto}
-  .talk-card .dlg b{color:var(--blue)}
-  .talk-card .dlg .blank{display:inline-block;min-width:62px;border-bottom:2px solid var(--blue);
+  .talk-card img{width:100%;object-fit:contain;background:#fff;display:block;aspect-ratio:16/10}
+  .talk-card .playrow{display:flex;align-items:center;gap:8px;padding:8px 10px;justify-content:center}
+  .talk-card .playrow span{font-size:11px;color:var(--ink-soft);font-weight:700}
+  .say-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .say-box{background:#fffdf6;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .say-hd{font-size:12px;font-weight:800;color:var(--ink-soft);display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .say-tbl{width:100%;border-collapse:collapse;font-family:var(--en);font-weight:700;font-size:14px;line-height:1.45}
+  .say-tbl th,.say-tbl td{border:1px solid #c9c3b5;padding:7px 9px;text-align:left;background:#fff;vertical-align:middle}
+  .say-tbl th{width:96px;color:var(--blue);white-space:nowrap}
+  .blank{display:inline-block;min-width:56px;border-bottom:2px solid var(--blue);
     color:transparent;cursor:pointer;text-align:center;line-height:1.1;vertical-align:baseline;font-weight:800;
     user-select:none;transition:color .12s}
-  .talk-card .dlg .blank.filled{color:var(--blue);background:#eef1ff;border-radius:4px 4px 0 0}
-  .talk-card .playrow{display:flex;align-items:center;gap:10px;margin-top:10px}
-  .talk-card .playrow span{font-size:12px;color:var(--ink-soft);font-weight:700}
+  .blank.filled{color:var(--blue);background:#eef1ff;border-radius:4px 4px 0 0}
 
   .placeholder{display:grid;place-items:center;min-height:420px;text-align:center}
   .placeholder .big{font-size:54px}
@@ -121,12 +123,13 @@
     .brand small{display:none}
     .unit-select select{padding:7px 28px 7px 12px;font-size:12px}
     .home-link{padding:7px 11px;font-size:11px}
-    .hero{flex-wrap:nowrap;align-items:center;gap:8px}
-    .hero-txt{min-width:0}
-    .hero h1{font-size:22px}
-    .hero .sub{font-size:11px;margin:4px 0 0}
-    .tiers{gap:4px;flex:0 0 auto}
-    .tier-tab img{height:30px;border-radius:10px}
+    .hero{flex-wrap:wrap;align-items:center;gap:8px}
+    .hero-txt{display:contents}
+    .hero h1{order:1;font-size:20px;flex:0 0 auto}
+    .hero .sub{order:3;flex:1 0 100%;font-size:12px;margin:0;line-height:1.5}
+    .tiers{order:2;margin-left:auto;padding:2px;gap:2px}
+    .tier-tab{padding:1px}
+    .tier-tab img{height:30px}
     .tier-tab:hover,.tier-tab.on{transform:none}
     .panel{padding:16px}
     .pic-grid{grid-template-columns:1fr;gap:12px}
@@ -135,8 +138,15 @@
     .chip .zh{margin-left:auto;text-align:right;white-space:nowrap}
     .sent{flex-wrap:wrap;row-gap:4px;padding:10px 12px}.sent .en{font-size:15px;white-space:nowrap}
     .sent .zh{flex:1 0 100%;padding-left:88px;margin-top:-2px}
-    .chant-text{font-size:16px;padding:14px}
-    .talk-scenes{grid-template-columns:1fr}
+    .chant-box{gap:12px}
+    .chant-text{flex:1 0 100%;min-width:0;width:100%;font-size:16px;padding:14px}
+    .chant-side{width:100%;flex-direction:row;justify-content:center;flex-wrap:wrap;gap:10px}
+    .chant-side .lbl{flex:1 0 100%}
+    .talk-scenes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .say-wrap{grid-template-columns:1fr}
+    .say-tbl{font-size:13px}
+    .say-tbl th{width:82px;font-size:12px;padding:6px 7px}
+    .say-tbl td{padding:6px 7px}
   }
   @media print{.speak,.tier-tab,.home-link,.unit-select{display:none!important}.panel{break-inside:avoid}}
 </style>
@@ -179,7 +189,7 @@
     {id:"u9",label:"Unit 9",title:""},
     {id:"u10",label:"Unit 10",title:""}
   ];
-  var A="assets/u1/audio/", I="assets/u1/img/", AV="?v=44";
+  var A="assets/u1/audio/", I="assets/u1/img/", AV="?v=45";
   var params=new URLSearchParams(location.search);
   var unit=params.get("unit")||"u1";
 
@@ -224,11 +234,11 @@
         keys:[{k:"chant",label:"朗读儿歌"},{k:"chant-beat",label:"跟读伴奏"}]}
     ],
     challenge:[
-      {no:"V",title:"Try to say",zh:"看图补全对话，再模仿打招呼（点下划线看答案）",type:"talk",items:[
-        {img:"talk-1",key:"talk-1",dlg:"[[Ms Yu]]: Good [[morning]], Shenshen.<br>Shenshen: Good [[morning]], [[Ms Yu]].<br>[[Ms Yu]]: How are you?<br>Shenshen: I'm [[fine]]. Thank you."},
-        {img:"talk-2",key:"talk-2",dlg:"[[Ms Li]]: Good [[afternoon]], Shenshen.<br>Shenshen: Good [[afternoon]], [[Ms Li]].<br>[[Ms Li]]: How are you?<br>Shenshen: I'm [[good]]. Thank you."},
-        {img:"talk-3",key:"talk-3",dlg:"[[Ms Yu]]: [[Goodbye]], Shenshen.<br>[[Ms Yu]]: [[Goodbye]], Mingming.<br>[[Ms Yu]]: How are you?<br>Shenshen: I'm [[great]]. Thank you."},
-        {img:"talk-4",key:"talk-4",dlg:"[[Dad]]: Good [[evening]], Shenshen.<br>Shenshen: Good [[evening]], [[Dad]].<br>[[Dad]]: How are you?<br>Shenshen: I'm [[very well]]. Thank you."}
+      {no:"V",title:"Try to say",zh:"看图补全对话，再模仿打招呼（点下划线隐藏答案）",type:"talk",items:[
+        {img:"talk-1",key:"talk-1",label:"听场景1"},
+        {img:"talk-2",key:"talk-2",label:"听场景2"},
+        {img:"talk-3",key:"talk-3",label:"听场景3"},
+        {img:"talk-4",key:"talk-4",label:"听场景4"}
       ]}
     ]
   };
@@ -240,24 +250,29 @@
   ];
   var curTier="basic";
 
-  // 音频预热：把当前单元所有发音预加载成独立 Audio 对象，首次点击零延迟
+  // 音频预热：立即预加载基础型与当前分层的小音频（首次点击零延迟），大文件最后补
   var audioCache={};
-  function collectKeys(){
+  var LARGE_KEYS=["chant-beat"];
+  function collectKeys(tierIds){
     var keys={};
     if(unit==="u1"){
-      DATA_U1.basic.concat(DATA_U1.extend,DATA_U1.challenge).forEach(function(p){
-        (p.items||[]).forEach(function(it){if(it.key)keys[it.key]=1;});
-        (p.groups||[]).forEach(function(g){(g.items||[]).forEach(function(it){if(it.key)keys[it.key]=1;});});
-        (p.keys||[]).forEach(function(k){if(k.k)keys[k.k]=1;});
+      (tierIds||["basic","extend","challenge"]).forEach(function(tid){
+        (DATA_U1[tid]||[]).forEach(function(p){
+          (p.items||[]).forEach(function(it){if(it.key)keys[it.key]=1;});
+          (p.groups||[]).forEach(function(g){(g.items||[]).forEach(function(it){if(it.key)keys[it.key]=1;});});
+          (p.keys||[]).forEach(function(k){if(k.k)keys[k.k]=1;});
+        });
       });
     }
     return Object.keys(keys);
   }
-  function warmAudio(){
-    collectKeys().forEach(function(k){
-      if(!audioCache[k]){
-        var a=new Audio(A+k+".mp3"+AV);a.preload="auto";a.load();audioCache[k]=a;
-      }
+  function ensureAudio(k){
+    if(audioCache[k])return;
+    var a=new Audio(A+k+".mp3"+AV);a.preload="auto";audioCache[k]=a;a.load();
+  }
+  function warmAudio(keys){
+    keys.forEach(function(k){
+      if(LARGE_KEYS.indexOf(k)<0)ensureAudio(k);
     });
   }
   function warmImages(){
@@ -269,9 +284,18 @@
     Object.keys(set).forEach(function(n){var im=new Image();im.src=I+n+".webp";});
   }
   function scheduleWarm(){
-    warmImages();
-    if("requestIdleCallback" in window)requestIdleCallback(warmAudio,{timeout:1500});
-    else setTimeout(warmAudio,500);
+    if(unit!=="u1")return;
+    var basicKeys=collectKeys(["basic"]);
+    // 立即：基础型全部（默认页） + 当前分层
+    warmAudio(basicKeys);
+    if(curTier!=="basic")warmAudio(collectKeys([curTier]));
+    // 其余分层的音频、其他图片：空闲时补
+    var rest=collectKeys().filter(function(k){return basicKeys.indexOf(k)<0 && (curTier==="basic"||collectKeys([curTier]).indexOf(k)<0);});
+    var doRest=function(){warmAudio(rest);warmImages();};
+    if("requestIdleCallback" in window)requestIdleCallback(doRest,{timeout:600});
+    else setTimeout(doRest,250);
+    // 大文件（儿歌伴奏 1.1MB）最后再拉
+    setTimeout(function(){warmAudio(LARGE_KEYS);},3000);
   }
 
   function buildSelect(){
@@ -307,15 +331,23 @@
         }).join("")+'<div class="lbl">点音符，跟着节拍读一读</div></div></div>';
     }else if(p.type==="talk"){
       h+='<div class="talk-scenes">'+p.items.map(function(it){
-        var dlg=it.dlg.split("<br>").map(function(line){
-          var filled=line.replace(/\[\[(.+?)\]\]/g,function(m,w){
-            return '<span class="blank" data-ans="'+w+'" title="点击显示/隐藏答案">'+w+'</span>';
-          });
-          return '<div class="line">'+filled+'</div>';
-        }).join("");
         return '<div class="talk-card"><img src="'+I+it.img+'.webp" alt="对话场景" decoding="async" fetchpriority="high">'+
-          '<div class="body"><div class="dlg">'+dlg+'</div><div class="playrow">'+spkBtn(it.key)+'<span>听对话发音</span></div></div></div>';
+          '<div class="playrow">'+spkBtn(it.key)+'<span>'+(it.label||"听对话")+'</span></div></div>';
       }).join("")+'</div>';
+      var rowsFull=[["Ms Yu:","Good morning, Shenshen."],["Shenshen:","Good morning, Ms Yu."],["Ms Yu:","How are you?"],["Shenshen:","I'm fine. Thank you."]];
+      var bk=function(w){return '<span class="blank filled" data-ans="'+w+'" title="点击隐藏/显示答案">'+w+'</span>';};
+      var rowsBlank=[
+        [bk("Ms Yu")+":","Good "+bk("morning")+", Shenshen."],
+        ["Shenshen:","Good "+bk("morning")+", "+bk("Ms Yu")+"."],
+        [bk("Ms Yu")+":","How are you?"],
+        ["Shenshen:","I'm "+bk("fine")+". Thank you."]
+      ];
+      h+='<div class="say-wrap">'+
+        '<div class="say-box"><div class="say-hd">示范对话 '+spkBtn("talk-1")+'</div><table class="say-tbl">'+
+          rowsFull.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>';}).join("")+'</table></div>'+
+        '<div class="say-box"><div class="say-hd">挖空练习（点下划线可隐藏答案）</div><table class="say-tbl">'+
+          rowsBlank.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>';}).join("")+'</table></div>'+
+        '</div>';
     }
     return h+'</section>';
   }
@@ -338,7 +370,7 @@
     tabsWrap.querySelectorAll(".tier-tab").forEach(function(b){
       b.addEventListener("click",function(){curTier=b.dataset.tier;render();});
     });
-    wrap.querySelectorAll(".talk-card .dlg .blank").forEach(function(b){
+    wrap.querySelectorAll(".blank").forEach(function(b){
       b.addEventListener("click",function(){b.classList.toggle("filled");});
     });
     bindSpeak(wrap);
