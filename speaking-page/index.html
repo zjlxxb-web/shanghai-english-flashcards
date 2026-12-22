@@ -68,6 +68,14 @@
   .pic-card .pic{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;display:block;cursor:pointer}
   .pic-card .cap{padding:10px 8px 12px;font-family:var(--en);font-weight:800;font-size:15px;color:var(--ink);
     display:flex;align-items:center;justify-content:center;gap:8px}
+  /* Look and read：一行一张，左右滑动切换（同 Try to say / 整理卷单卡） */
+  .pic-deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;padding:2px 0 6px;overscroll-behavior-x:contain}
+  .pic-deck::-webkit-scrollbar{display:none}
+  .pic-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;justify-content:center}
+  .pic-slide .pic-card{width:100%;max-width:720px}
+  .pic-slide .pic-card .pic{height:clamp(190px,28vw,340px);aspect-ratio:auto}
+  .pic-bar{display:grid;grid-template-columns:46px 1fr 46px;gap:10px;align-items:center;margin:2px auto 0;max-width:420px}
   .speak{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;
     background:var(--blue-soft);color:var(--blue);flex:0 0 auto;transition:transform .12s,background .12s}
   .speak svg{width:17px;height:17px;fill:currentColor}
@@ -155,6 +163,7 @@
     .tier-tab{font-size:12px;padding:6px 8px;white-space:nowrap}
     .panel{padding:16px}
     .pic-grid{grid-template-columns:1fr;gap:12px}
+    .pic-slide .pic-card .pic{height:220px}
     .chips{flex-direction:column;gap:8px}
     .chip{display:flex;width:100%;border-radius:12px;padding:9px 12px;font-size:14px}
     .chip .zh{margin-left:auto;text-align:right;white-space:nowrap}
@@ -374,10 +383,14 @@
   function panelHTML(p){
     var h='<section class="panel"><h2><span class="num">'+p.no+'</span>'+p.title+'</h2><p class="hint">'+p.zh+'</p>';
     if(p.type==="pics"){
-      h+='<div class="pic-grid">'+p.items.map(function(it){
-        return '<div class="pic-card"><img class="pic" src="'+I+it.img+'.webp" alt="'+it.en+'" decoding="async" data-key="'+it.key+'">'+
-          '<div class="cap">'+spkBtn(it.key)+'<span>'+it.en+'</span></div></div>';
-      }).join("")+'</div>';
+      h+='<div class="pic-deck" id="picDeck">'+p.items.map(function(it){
+        return '<div class="pic-slide"><div class="pic-card"><img class="pic" src="'+I+it.img+'.webp" alt="'+it.en+'" decoding="async" data-key="'+it.key+'">'+
+          '<div class="cap">'+spkBtn(it.key)+'<span>'+it.en+'</span></div></div></div>';
+      }).join("")+'</div>'+
+      '<div class="deck-bar pic-bar"><button type="button" class="deck-nav" data-dir="-1" aria-label="上一张">‹</button>'+
+      '<div class="deck-center"><div class="deck-counter" id="picCounter">1 / '+p.items.length+'</div>'+
+      '<div class="deck-hint">左右滑动切换图片</div></div>'+
+      '<button type="button" class="deck-nav" data-dir="1" aria-label="下一张">›</button></div>';
     }else if(p.type==="chips"){
       var groups=p.groups?p.groups:[{name:"",items:p.items}];
       h+=groups.map(function(g){
@@ -429,7 +442,7 @@
       return '<button class="tier-tab'+(t.id===curTier?' on':'')+'" data-tier="'+t.id+'" aria-label="'+t.name+'" title="'+t.name+'：'+t.desc+'">'+t.name+'</button>';
     }).join("");
     var panels=d[curTier].map(panelHTML).join("");
-    if(window.__talkRO){try{window.__talkRO.disconnect();}catch(e){}window.__talkRO=null;}
+    ["__talkRO","__picRO"].forEach(function(k){if(window[k]){try{window[k].disconnect();}catch(e){}window[k]=null;}});
     wrap.innerHTML=panels;
     tabsWrap.querySelectorAll(".tier-tab").forEach(function(b){
       b.addEventListener("click",function(){curTier=b.dataset.tier;render();});
@@ -440,6 +453,50 @@
     });
     bindSpeak(wrap);
     bindTalk(wrap);
+    bindPics(wrap);
+  }
+  function bindPics(scope){
+    var deck=scope.querySelector(".pic-deck");
+    if(!deck)return;
+    var slides=deck.querySelectorAll(".pic-slide");
+    var total=slides.length;
+    if(!total)return;
+    var counter=scope.querySelector("#picCounter");
+    var bar=scope.querySelector(".pic-bar");
+    var navs=bar?bar.querySelectorAll(".deck-nav"):[];
+    var base=slides[0].offsetLeft;
+    var cur=0,st=null,lastW=deck.clientWidth;
+    function slideLeft(i){return slides[i].offsetLeft-base;}
+    function nearest(){
+      var sl=deck.scrollLeft,best=0,bd=1e9;
+      for(var j=0;j<total;j++){var d=Math.abs(slideLeft(j)-sl);if(d<bd){bd=d;best=j;}}
+      return best;
+    }
+    function fill(i,scroll){
+      i=Math.max(0,Math.min(total-1,i));
+      if(i!==cur)stopAudio();
+      cur=i;
+      var cap=slides[i].querySelector(".cap span");
+      if(counter)counter.textContent=(i+1)+" / "+total+(cap?" · "+cap.textContent:"");
+      if(navs.length){navs[0].disabled=(i===0);navs[1].disabled=(i===total-1);}
+      if(scroll){var left=slideLeft(i);try{deck.scrollTo({left:left,behavior:"smooth"});}catch(e){deck.scrollLeft=left;}}
+    }
+    if(window.ResizeObserver){
+      if(window.__picRO){try{window.__picRO.disconnect();}catch(e){}}
+      window.__picRO=new ResizeObserver(function(){
+        var w=deck.clientWidth;
+        if(w&&Math.abs(w-lastW)>1){lastW=w;deck.scrollLeft=slideLeft(cur);}
+      });
+      window.__picRO.observe(deck);
+    }
+    navs.forEach(function(btn){
+      btn.addEventListener("click",function(){fill(cur+parseInt(btn.dataset.dir,10),true);});
+    });
+    deck.addEventListener("scroll",function(){
+      clearTimeout(st);
+      st=setTimeout(function(){var i=nearest();if(i!==cur)fill(i,false);},100);
+    },{passive:true});
+    fill(0,false);
   }
   function bindTalk(scope){
     var deck=scope.querySelector(".talk-deck");
