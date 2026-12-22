@@ -1,6 +1,6 @@
 // Service Worker for 沪教英语闪卡
 // 策略：核心资源预缓存；图片等运行时用 stale-while-revalidate
-const CACHE = "shanghai-flashcards-v47";
+const CACHE = "shanghai-flashcards-v48";
 // U1 口语发音（小文件）首次安装即预缓存，保证首次点击秒播
 const AUDIO_VER = "?v=45";
 const AUDIO = ["morning","afternoon","evening","good-morning","good-afternoon","good-evening","hello","fine","goodbye","thank-you","the-first-day","how-are-you","good-evening-dad","good-afternoon-class","im-fine-thank-you"]
@@ -15,14 +15,30 @@ const CORE = [
   "./credits.html"
 ];
 
+// 逐个缓存（支持失败重试），不让单个网络失败拖垮整批
+function cacheOneByOne(cache, urls, concurrency) {
+  const queue = urls.slice();
+  const next = () => {
+    if (!queue.length) return Promise.resolve();
+    const u = queue.shift();
+    return fetch(u, { cache: "reload" })
+      .then(res => (res && res.ok ? cache.put(u, res) : null))
+      .catch(() => null)
+      .then(next);
+  };
+  const lanes = [];
+  for (let i = 0; i < concurrency; i++) lanes.push(next());
+  return Promise.all(lanes);
+}
+
 self.addEventListener("install", e => {
-  // 同一 Cache 上的 addAll 批量操作需串行，避免并发批次冲突导致音频未入缓存
   e.waitUntil(
-    caches.open(CACHE)
-      .then(c => c.addAll(CORE).catch(() => {}))
-      .then(() => caches.open(CACHE))
-      .then(c => c.addAll(AUDIO).catch(() => {}))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE).then(c =>
+      c.addAll(CORE).catch(() => {})
+        .then(() => cacheOneByOne(c, AUDIO, 4))
+        // 音频二次补漏（首次有失败时再试一轮）
+        .then(() => cacheOneByOne(c, AUDIO, 2))
+    ).then(() => self.skipWaiting())
   );
 });
 
