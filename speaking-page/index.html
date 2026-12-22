@@ -359,7 +359,9 @@
     DATA_U1.basic.concat(DATA_U1.extend,DATA_U1.challenge).forEach(function(p){
       (p.items||[]).forEach(function(it){if(it.img)set[it.img]=1;});
     });
-    Object.keys(set).forEach(function(n){var im=new Image();im.src=I+n+".webp";});
+    Object.keys(set).forEach(function(n){
+      var im=new Image();im.src=I+n+".webp"+(n.indexOf("talk-")===0?"?v=2":"");
+    });
   }
   function scheduleWarm(){
     if(unit!=="u1")return;
