@@ -124,7 +124,7 @@
   .deck-center{display:grid;gap:2px;text-align:center}
   .deck-counter{font-family:var(--en);font-size:15px;font-weight:800;color:var(--ink)}
   .deck-hint{color:var(--ink-soft);font-size:11px}
-  .say-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .say-wrap{display:block;margin-top:14px}
   .say-box{background:#fffdf6;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
   .say-hd{font-size:12px;font-weight:800;color:var(--ink-soft);display:flex;align-items:center;gap:8px;margin-bottom:8px}
   .say-tip{margin-left:auto;font-weight:700;font-size:11px;color:#a39880}
@@ -176,7 +176,7 @@
     .talk-deck{gap:10px}
     .talk-card img{height:200px}
     .deck-nav{height:40px}
-    .say-wrap{grid-template-columns:1fr;gap:10px}
+    .say-wrap{margin-top:10px}
     .say-tbl{font-size:13px}
     .say-tbl th{width:82px;font-size:12px;padding:6px 7px}
     .say-tbl td{padding:6px 7px}
@@ -420,8 +420,6 @@
         '<div class="deck-hint">左右滑动切换场景</div></div>'+
         '<button type="button" class="deck-nav" data-dir="1" aria-label="下一个场景">›</button></div>'+
       '<div class="say-wrap">'+
-        '<div class="say-box"><div class="say-hd">示范对话<span class="say-tip">下划线为关键词</span></div>'+
-          '<table class="say-tbl" id="talkDemo"></table></div>'+
         '<div class="say-box"><div class="say-hd">挖空练习<button type="button" class="say-clear" id="talkClear">一键清空</button></div>'+
           '<table class="say-tbl" id="talkBlank"></table></div>'+
       '</div>';
@@ -501,9 +499,10 @@
   function bindTalk(scope){
     var deck=scope.querySelector(".talk-deck");
     if(!deck)return;
-    var demo=scope.querySelector("#talkDemo"),blank=scope.querySelector("#talkBlank");
+    var blank=scope.querySelector("#talkBlank");
     var counter=scope.querySelector("#talkCounter");
-    var navs=scope.querySelectorAll(".deck-nav");
+    var tbar=deck.nextElementSibling;
+    var navs=tbar&&tbar.classList.contains("deck-bar")?tbar.querySelectorAll(".deck-nav"):[];
     var clearBtn=scope.querySelector("#talkClear");
     var cur=-1,st=null;
     // 视口尺寸变化（横竖屏/窗口缩放）时把滚动位置对齐到当前场景
@@ -531,7 +530,6 @@
       if(i!==cur)stopAudio();
       cur=i;
       var sc=TALK_SCENES[i];
-      demo.innerHTML=talkTableHTML(sc,false);
       blank.innerHTML=talkTableHTML(sc,true);
       counter.textContent=(i+1)+" / "+TALK_SCENES.length+" · "+sc.label;
       navs[0].disabled=(i===0);navs[1].disabled=(i===TALK_SCENES.length-1);
