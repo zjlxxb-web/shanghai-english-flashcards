@@ -1,6 +1,6 @@
 // Service Worker for 沪教英语闪卡
 // 策略：核心资源预缓存；图片等运行时用 stale-while-revalidate
-const CACHE = "shanghai-flashcards-v46";
+const CACHE = "shanghai-flashcards-v47";
 // U1 口语发音（小文件）首次安装即预缓存，保证首次点击秒播
 const AUDIO_VER = "?v=45";
 const AUDIO = ["morning","afternoon","evening","good-morning","good-afternoon","good-evening","hello","fine","goodbye","thank-you","the-first-day","how-are-you","good-evening-dad","good-afternoon-class","im-fine-thank-you"]
@@ -16,13 +16,13 @@ const CORE = [
 ];
 
 self.addEventListener("install", e => {
+  // 同一 Cache 上的 addAll 批量操作需串行，避免并发批次冲突导致音频未入缓存
   e.waitUntil(
-    caches.open(CACHE).then(c =>
-      Promise.all([
-        c.addAll(CORE).catch(() => {}),
-        c.addAll(AUDIO).catch(() => {})
-      ])
-    ).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then(c => c.addAll(CORE).catch(() => {}))
+      .then(() => caches.open(CACHE))
+      .then(c => c.addAll(AUDIO).catch(() => {}))
+      .then(() => self.skipWaiting())
   );
 });
 
