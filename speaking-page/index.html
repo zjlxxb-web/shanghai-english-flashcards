@@ -412,7 +412,7 @@
     }else if(p.type==="talk"){
       h+='<div class="talk-deck" id="talkDeck">'+TALK_SCENES.map(function(sc,i){
         return '<div class="talk-slide" data-scene="'+i+'"><div class="talk-card">'+
-          '<img src="'+I+sc.key+'.webp" alt="'+sc.label+'" decoding="async" fetchpriority="high">'+
+          '<img src="'+I+sc.key+'.webp?v=2" alt="'+sc.label+'" decoding="async" fetchpriority="high">'+
           '<div class="playrow">'+spkBtn(sc.key)+'<span>场景'+(i+1)+' · '+sc.label+'</span></div></div></div>';
       }).join("")+'</div>'+
       '<div class="deck-bar"><button type="button" class="deck-nav" data-dir="-1" aria-label="上一个场景">‹</button>'+
