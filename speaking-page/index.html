@@ -93,14 +93,31 @@
   .chant-side .note{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:14px;cursor:pointer}
   .chant-side .lbl{font-size:12px;color:var(--ink-soft);font-weight:700;text-align:center}
 
-  .talk-scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-  .talk-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fbfbfd}
-  .talk-card img{width:100%;object-fit:contain;background:#fff;display:block;aspect-ratio:16/10}
+  /* Try to say：一行一个场景，左右滑动切换（同整理卷单卡样式） */
+  .talk-deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;padding:2px 0 6px;overscroll-behavior-x:contain}
+  .talk-deck::-webkit-scrollbar{display:none}
+  .talk-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;justify-content:center}
+  .talk-card{width:100%;max-width:720px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fbfbfd}
+  .talk-card img{width:100%;height:clamp(160px,24vw,320px);object-fit:contain;background:#fff;display:block}
   .talk-card .playrow{display:flex;align-items:center;gap:8px;padding:8px 10px;justify-content:center}
-  .talk-card .playrow span{font-size:11px;color:var(--ink-soft);font-weight:700}
-  .say-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .talk-card .playrow span{font-size:12px;color:var(--ink-soft);font-weight:700}
+  .deck-bar{display:grid;grid-template-columns:46px 1fr 46px;gap:10px;align-items:center;margin:2px auto 0;max-width:420px}
+  .deck-nav{width:46px;height:42px;border-radius:13px;font-size:26px;line-height:1;display:grid;place-items:center;
+    padding:0;color:var(--blue);background:#fff;border:1px solid #c4cdf0;cursor:pointer;font-family:var(--en);font-weight:800}
+  .deck-nav:not(:disabled):hover{background:#dbe4fd;border-color:#a7b4e3}
+  .deck-nav:disabled{opacity:.35;cursor:default}
+  .deck-center{display:grid;gap:2px;text-align:center}
+  .deck-counter{font-family:var(--en);font-size:15px;font-weight:800;color:var(--ink)}
+  .deck-hint{color:var(--ink-soft);font-size:11px}
+  .say-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
   .say-box{background:#fffdf6;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
   .say-hd{font-size:12px;font-weight:800;color:var(--ink-soft);display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .say-tip{margin-left:auto;font-weight:700;font-size:11px;color:#a39880}
+  .say-clear{margin-left:auto;height:28px;padding:0 10px;border-radius:9px;border:1px solid #d8cfb8;background:#fffdf8;
+    color:var(--ink);font-family:var(--sans);font-size:11px;font-weight:800;cursor:pointer}
+  .say-clear:hover{border-color:#c3d27b;background:#f0f7c1}
+  .uline{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px}
   .say-tbl{width:100%;border-collapse:collapse;font-family:var(--en);font-weight:700;font-size:14px;line-height:1.45}
   .say-tbl th,.say-tbl td{border:1px solid #c9c3b5;padding:7px 9px;text-align:left;background:#fff;vertical-align:middle}
   .say-tbl th{width:96px;color:var(--blue);white-space:nowrap}
@@ -142,8 +159,10 @@
     .chant-text{flex:1 0 100%;min-width:0;width:100%;font-size:16px;padding:14px}
     .chant-side{width:100%;flex-direction:row;justify-content:center;flex-wrap:wrap;gap:10px}
     .chant-side .lbl{flex:1 0 100%}
-    .talk-scenes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .say-wrap{grid-template-columns:1fr}
+    .talk-deck{gap:10px}
+    .talk-card img{height:200px}
+    .deck-nav{height:40px}
+    .say-wrap{grid-template-columns:1fr;gap:10px}
     .say-tbl{font-size:13px}
     .say-tbl th{width:82px;font-size:12px;padding:6px 7px}
     .say-tbl td{padding:6px 7px}
@@ -234,7 +253,7 @@
         keys:[{k:"chant",label:"朗读儿歌"},{k:"chant-beat",label:"跟读伴奏"}]}
     ],
     challenge:[
-      {no:"V",title:"Try to say",zh:"看图补全对话，再模仿打招呼（点下划线隐藏答案）",type:"talk",items:[
+      {no:"V",title:"Try to say",zh:"看图补全对话，再模仿打招呼（左右滑动切换场景，点下划线可隐藏答案）",type:"talk",items:[
         {img:"talk-1",key:"talk-1",label:"听场景1"},
         {img:"talk-2",key:"talk-2",label:"听场景2"},
         {img:"talk-3",key:"talk-3",label:"听场景3"},
@@ -242,6 +261,43 @@
       ]}
     ]
   };
+
+  // Try to say 四个场景的示范对话（与 PPT 内嵌音频一一对应；spu 表示说话人名称也加下划线）
+  var TALK_SCENES=[
+    {key:"talk-1",label:"早晨校门口",rows:[
+      {sp:"Ms Yu",spu:1,parts:["Good ",["morning"],", Shenshen."]},
+      {sp:"Shenshen",parts:["Good ",["morning"],", ",["Ms Yu"],"."]},
+      {sp:"Ms Yu",spu:1,parts:["How are you?"]},
+      {sp:"Shenshen",parts:["I'm ",["fine."]," Thank you."]}
+    ]},
+    {key:"talk-2",label:"下午课堂",rows:[
+      {sp:"Miss Li",spu:1,parts:["Good ",["afternoon"],", Shenshen."]},
+      {sp:"Shenshen",parts:["Good ",["afternoon"],", ",["Miss Li"],". How are you?"]},
+      {sp:"Miss Li",spu:1,parts:["I'm ",["good"],". Thank you."]}
+    ]},
+    {key:"talk-3",label:"放学道别",rows:[
+      {sp:"Minmin",parts:["Goodbye, ",["Shenshen"],"."]},
+      {sp:"Shenshen",parts:["Goodbye, ",["Minmin"],". How are you?"]},
+      {sp:"Minmin",parts:["I'm ",["great"],". Thank you."]}
+    ]},
+    {key:"talk-4",label:"晚上回家",rows:[
+      {sp:"Dad",spu:1,parts:["Good ",["evening"],", Shenshen."]},
+      {sp:"Shenshen",parts:["Good ",["evening"],", ",["Dad"],"."]},
+      {sp:"Dad",spu:1,parts:["How are you?"]},
+      {sp:"Shenshen",parts:["I'm ",["very well"],", thank you."]}
+    ]}
+  ];
+  function talkRowHTML(r,blank){
+    var mark=blank
+      ?function(w){return '<span class="blank filled" data-ans="'+w+'" title="点击隐藏/显示答案">'+w+'</span>';}
+      :function(w){return '<span class="uline">'+w+'</span>';};
+    var sp=r.spu?mark(r.sp):r.sp;
+    var body=r.parts.map(function(p){return typeof p==="string"?p:mark(p[0]);}).join("");
+    return '<tr><th>'+sp+':</th><td>'+body+'</td></tr>';
+  }
+  function talkTableHTML(sc,blank){
+    return sc.rows.map(function(r){return talkRowHTML(r,blank);}).join("");
+  }
 
   var TIERS=[
     {id:"basic",name:"基础型",desc:"看图认读 · 单词词组",ic:"A"},
@@ -330,24 +386,21 @@
           return '<button class="speak big" data-key="'+k.k+'" style="width:auto;border-radius:14px;padding:10px 14px;font-weight:800;color:var(--blue)">'+SPK+' '+k.label+'</button>';
         }).join("")+'<div class="lbl">点音符，跟着节拍读一读</div></div></div>';
     }else if(p.type==="talk"){
-      h+='<div class="talk-scenes">'+p.items.map(function(it){
-        return '<div class="talk-card"><img src="'+I+it.img+'.webp" alt="对话场景" decoding="async" fetchpriority="high">'+
-          '<div class="playrow">'+spkBtn(it.key)+'<span>'+(it.label||"听对话")+'</span></div></div>';
-      }).join("")+'</div>';
-      var rowsFull=[["Ms Yu:","Good morning, Shenshen."],["Shenshen:","Good morning, Ms Yu."],["Ms Yu:","How are you?"],["Shenshen:","I'm fine. Thank you."]];
-      var bk=function(w){return '<span class="blank filled" data-ans="'+w+'" title="点击隐藏/显示答案">'+w+'</span>';};
-      var rowsBlank=[
-        [bk("Ms Yu")+":","Good "+bk("morning")+", Shenshen."],
-        ["Shenshen:","Good "+bk("morning")+", "+bk("Ms Yu")+"."],
-        [bk("Ms Yu")+":","How are you?"],
-        ["Shenshen:","I'm "+bk("fine")+". Thank you."]
-      ];
-      h+='<div class="say-wrap">'+
-        '<div class="say-box"><div class="say-hd">示范对话 '+spkBtn("talk-1")+'</div><table class="say-tbl">'+
-          rowsFull.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>';}).join("")+'</table></div>'+
-        '<div class="say-box"><div class="say-hd">挖空练习（点下划线可隐藏答案）</div><table class="say-tbl">'+
-          rowsBlank.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>';}).join("")+'</table></div>'+
-        '</div>';
+      h+='<div class="talk-deck" id="talkDeck">'+TALK_SCENES.map(function(sc,i){
+        return '<div class="talk-slide" data-scene="'+i+'"><div class="talk-card">'+
+          '<img src="'+I+sc.key+'.webp" alt="'+sc.label+'" decoding="async" fetchpriority="high">'+
+          '<div class="playrow">'+spkBtn(sc.key)+'<span>场景'+(i+1)+' · '+sc.label+'</span></div></div></div>';
+      }).join("")+'</div>'+
+      '<div class="deck-bar"><button type="button" class="deck-nav" data-dir="-1" aria-label="上一个场景">‹</button>'+
+        '<div class="deck-center"><div class="deck-counter" id="talkCounter">1 / '+TALK_SCENES.length+'</div>'+
+        '<div class="deck-hint">左右滑动切换场景</div></div>'+
+        '<button type="button" class="deck-nav" data-dir="1" aria-label="下一个场景">›</button></div>'+
+      '<div class="say-wrap">'+
+        '<div class="say-box"><div class="say-hd">示范对话<span class="say-tip">下划线为关键词</span></div>'+
+          '<table class="say-tbl" id="talkDemo"></table></div>'+
+        '<div class="say-box"><div class="say-hd">挖空练习<button type="button" class="say-clear" id="talkClear">一键清空</button></div>'+
+          '<table class="say-tbl" id="talkBlank"></table></div>'+
+      '</div>';
     }
     return h+'</section>';
   }
@@ -366,30 +419,110 @@
         '<img src="assets/tier-'+t.id+'.webp" alt="'+t.name+'"></button>';
     }).join("");
     var panels=d[curTier].map(panelHTML).join("");
+    if(window.__talkRO){try{window.__talkRO.disconnect();}catch(e){}window.__talkRO=null;}
     wrap.innerHTML=panels;
     tabsWrap.querySelectorAll(".tier-tab").forEach(function(b){
       b.addEventListener("click",function(){curTier=b.dataset.tier;render();});
     });
     wrap.querySelectorAll(".blank").forEach(function(b){
+      if(b.closest("#talkBlank"))return; // 挖空练习的下划线由场景切换统一刷新
       b.addEventListener("click",function(){b.classList.toggle("filled");});
     });
     bindSpeak(wrap);
+    bindTalk(wrap);
+  }
+  function bindTalk(scope){
+    var deck=scope.querySelector(".talk-deck");
+    if(!deck)return;
+    var demo=scope.querySelector("#talkDemo"),blank=scope.querySelector("#talkBlank");
+    var counter=scope.querySelector("#talkCounter");
+    var navs=scope.querySelectorAll(".deck-nav");
+    var clearBtn=scope.querySelector("#talkClear");
+    var cur=-1,st=null;
+    // 视口尺寸变化（横竖屏/窗口缩放）时把滚动位置对齐到当前场景
+    var lastW=deck.clientWidth;
+    var slides=deck.querySelectorAll(".talk-slide");
+    function slideLeft(i){return slides[i].offsetLeft-slides[0].offsetLeft;}
+    function nearest(){
+      var sl=deck.scrollLeft,best=0,bd=1e9;
+      for(var j=0;j<slides.length;j++){var d=Math.abs(slideLeft(j)-sl);if(d<bd){bd=d;best=j;}}
+      return best;
+    }
+    if(window.ResizeObserver){
+      if(window.__talkRO){try{window.__talkRO.disconnect();}catch(e){}}
+      window.__talkRO=new ResizeObserver(function(){
+        var w=deck.clientWidth;
+        if(w&&Math.abs(w-lastW)>1){
+          lastW=w;
+          if(cur>=0)deck.scrollLeft=slideLeft(cur);
+        }
+      });
+      window.__talkRO.observe(deck);
+    }
+    function fill(i,scroll){
+      i=Math.max(0,Math.min(TALK_SCENES.length-1,i));
+      if(i!==cur)stopAudio();
+      cur=i;
+      var sc=TALK_SCENES[i];
+      demo.innerHTML=talkTableHTML(sc,false);
+      blank.innerHTML=talkTableHTML(sc,true);
+      counter.textContent=(i+1)+" / "+TALK_SCENES.length+" · "+sc.label;
+      navs[0].disabled=(i===0);navs[1].disabled=(i===TALK_SCENES.length-1);
+      if(scroll){
+        var left=slideLeft(i);
+        try{deck.scrollTo({left:left,behavior:"smooth"});}catch(e){deck.scrollLeft=left;}
+      }
+    }
+    blank.addEventListener("click",function(e){
+      var b=e.target.closest?e.target.closest(".blank"):null;
+      if(b)b.classList.toggle("filled");
+    });
+    if(clearBtn)clearBtn.addEventListener("click",function(){
+      blank.querySelectorAll(".blank").forEach(function(b){b.classList.remove("filled");});
+    });
+    navs.forEach(function(btn){
+      btn.addEventListener("click",function(){fill(cur+parseInt(btn.dataset.dir,10),true);});
+    });
+    deck.addEventListener("scroll",function(){
+      clearTimeout(st);
+      st=setTimeout(function(){
+        var i=nearest();
+        if(i!==cur)fill(i,false);
+      },100);
+    },{passive:true});
+    fill(0,false);
   }
   function bindSpeak(scope){
     scope.querySelectorAll("[data-key]").forEach(function(el){
       el.addEventListener("click",function(){play(el.dataset.key,el);});
     });
   }
+  var curAudio=null,curEl=null,curEnd=null;
+  function stopAudio(){
+    if(!curAudio)return;
+    var a=curAudio,el=curEl,fn=curEnd;
+    curAudio=null;curEl=null;curEnd=null;
+    if(fn){try{a.removeEventListener("ended",fn);}catch(e){}}
+    try{a.pause();a.currentTime=0;}catch(e){}
+    if(el)el.classList.remove("playing");
+  }
   function play(key,el){
     if(!key)return;
+    stopAudio();
     var a=audioCache[key];
     if(!a){a=new Audio(A+key+".mp3"+AV);a.preload="auto";audioCache[key]=a;}
     document.querySelectorAll(".speak.playing").forEach(function(b){b.classList.remove("playing");});
     try{a.pause();a.currentTime=0;}catch(e){}
     if(el&&el.classList.contains("speak"))el.classList.add("playing");
-    var onend=function(){if(el)el.classList.remove("playing");a.removeEventListener("ended",onend);};
+    curAudio=a;curEl=el;
+    var onend=function(){
+      if(curAudio===a){curAudio=null;curEl=null;curEnd=null;}
+      if(el)el.classList.remove("playing");
+      a.removeEventListener("ended",onend);
+    };
+    curEnd=onend;
     a.addEventListener("ended",onend);
-    var p=a.play();if(p&&p.catch)p.catch(function(){if(el)el.classList.remove("playing");});
+    var p=a.play();if(p&&p.catch)p.catch(function(){if(curAudio===a){if(el)el.classList.remove("playing");}});
   }
   document.getElementById("unitSelect").addEventListener("change",function(e){
     unit=e.target.value;
