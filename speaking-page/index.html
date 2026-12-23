@@ -62,8 +62,8 @@
   .tier-tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
 
   /* 练习区块 */
-  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
-    padding:20px 22px;margin:0 0 18px}
+  .panel{background:transparent;border:0;border-radius:0;box-shadow:none;
+    padding:0;margin:0 0 26px}
   .panel h2{margin:0 0 4px;font-size:19px;font-weight:900;display:flex;align-items:center;gap:10px}
   .panel h2 .num{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--blue-soft);color:var(--blue);font-size:14px}
   .panel .hint{color:var(--ink-soft);font-size:13px;margin:0 0 16px}
@@ -247,7 +247,7 @@
     .nav-tools{flex:0 0 auto;min-width:0}
     .tiers{flex-wrap:nowrap;gap:5px}
     .tier-tab{font-size:12px;padding:6px 8px;white-space:nowrap}
-    .panel{padding:16px}
+    .panel{padding:0;margin:0 0 20px}
     .pic-grid{grid-template-columns:1fr;gap:12px}
     .pic-slide .pic-card .pic{height:220px}
     .face-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}

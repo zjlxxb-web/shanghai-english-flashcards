@@ -517,9 +517,8 @@
   #sections[hidden], #deckView[hidden] { display: none; }
   .deck-stage {
     position: relative; max-width: 620px; margin: 0 auto;
-    padding: 14px; border: 1px solid #d8ddf4; border-radius: 23px;
-    background: radial-gradient(ellipse at 50% 36%, #fbfbff, #e9edfc);
-    box-shadow: 0 5px 18px rgba(47,59,101,0.14);
+    padding: 0; border: 0; border-radius: 0;
+    background: transparent; box-shadow: none;
   }
   .deck {
     display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
@@ -609,7 +608,7 @@
     body.single-mode nav { padding: 6px 0; gap: 6px; margin-bottom: 10px; }
     body.single-mode nav a, body.single-mode nav button { font-size: 11px; padding: 6px 9px; }
 
-    .deck-stage { padding: 10px; border-radius: 18px; }
+    .deck-stage { padding: 0; border-radius: 0; }
     .deck { gap: 10px; padding: 2px 0 6px; }
     .slide { flex: 0 0 100%; }
     .single-card {
@@ -629,7 +628,7 @@
     .single-copy.wrapped .single-text { justify-content: flex-start; }
     .single-copy.wrapped .single-meta { flex: 0 1 auto; }
     .single-text .tiles { justify-content: flex-start; align-items: stretch; gap: 6px; }
-    .single-copy .en { font-size: clamp(26px, 8vw, 38px); }
+    .single-copy .en { font-size: clamp(22px, 6.2vw, 38px); white-space: nowrap; letter-spacing: -0.03em; }
     .single-copy .ipa { font-size: 13px; }
     .single-copy .zh { font-size: 16px; margin-top: 1px; }
     .single-copy .tile {
