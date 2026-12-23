@@ -192,6 +192,35 @@
           "label": "听场景1"
         }
       ]
+    },
+    {
+      "no": "VI",
+      "title": "Try to say",
+      "zh": "选一选，说一说，用英语向你的家人表达你的爱吧！",
+      "type": "choices",
+      "img": "love-heart",
+      "groups": [
+        {
+          "tone": "cool",
+          "items": [
+            "I am in your heart.",
+            "I am in your eyes.",
+            "I am in your arms."
+          ]
+        },
+        {
+          "tone": "warm",
+          "items": [
+            "You are in my eyes.",
+            "You are in my heart."
+          ]
+        }
+      ],
+      "frame": [
+        "____________________",
+        "____________________",
+        "________, ________, I love you!"
+      ]
     }
   ],
   "talk": [

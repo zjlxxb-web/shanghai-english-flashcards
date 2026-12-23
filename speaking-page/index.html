@@ -116,6 +116,17 @@
   .chant-line>span{flex:1;min-width:0}
   .chant-line .speak{width:32px;height:32px;flex:0 0 auto}
   .chant-line .speak svg{width:16px;height:16px}
+  /* 选一选，说一说（Try to say 表达） */
+  .choice-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:stretch}
+  .choice-opts{display:flex;flex-direction:column;gap:10px;justify-content:center}
+  .choice-item{padding:11px 16px;border-radius:14px;font-family:var(--en);font-weight:800;font-size:18px;line-height:1.35;
+    background:#fff;border:3px solid #b9d7f7;color:#1d2b4f}
+  .choice-item.warm{border-color:#f3c3ae}
+  .choice-main{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center}
+  .choice-img{width:auto;max-width:230px;max-height:180px;object-fit:contain}
+  .choice-frame{width:100%;background:#fff6f2;border:3px solid #e53935;border-radius:22px;padding:14px 18px;
+    font-family:var(--en);font-weight:800;font-size:18px;line-height:1.9;color:#1d2b4f}
+  .frame-line{white-space:nowrap;overflow:hidden;text-overflow:clip}
   /* 多图场景（Act it out） */
   .scene-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
   .scene-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
@@ -198,6 +209,10 @@
     .chant-box{gap:12px}
     .chant-text{flex:1 0 100%;min-width:0;width:100%;font-size:16px;padding:14px}
     .chant-side{width:100%;flex-direction:row;justify-content:center;flex-wrap:wrap;gap:10px}
+    .choice-wrap{grid-template-columns:1fr;gap:12px}
+    .choice-item{font-size:15px;padding:9px 12px;border-width:2px}
+    .choice-img{max-height:130px}
+    .choice-frame{font-size:15px;padding:12px 14px}
     .scene-grid{grid-template-columns:1fr;gap:8px}
     .scene-card img{height:150px}
     .steps-grid{grid-template-columns:1fr;gap:10px}
@@ -484,6 +499,13 @@
         (side.length?'<div class="chant-side">'+side.map(function(k){
           return '<button class="speak big chant-btn" data-key="'+k.k+'">'+SPK+'<span>'+k.label+'</span></button>';
         }).join("")+'</div>':'')+'</div>';
+    }else if(p.type==="choices"){
+      h+='<div class="choice-wrap"><div class="choice-opts">'+(p.groups||[]).map(function(g){
+        return g.items.map(function(t){return '<div class="choice-item '+(g.tone||'')+'">'+t+'</div>';}).join("");
+      }).join("")+'</div><div class="choice-main">'+
+        (p.img?'<img class="choice-img" src="'+I+p.img+'.webp'+IV+'" alt="配图" decoding="async">':'')+
+        (p.frame&&p.frame.length?'<div class="choice-frame">'+p.frame.map(function(l){return '<div class="frame-line">'+l+'</div>';}).join("")+'</div>':'')+
+      '</div></div>';
     }else if(p.type==="talk"){
       var scs=talkScenes();
       if(p.scenes&&p.scenes.length){
