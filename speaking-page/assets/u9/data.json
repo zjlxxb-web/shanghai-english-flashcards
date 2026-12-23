@@ -235,12 +235,12 @@
       "zh": "观察下面的四格漫画，试着把对话补全吧（点下划线可隐藏答案）",
       "type": "talk",
       "scenes": [
-        "talk-2-3"
+        "talk-2-3b"
       ],
       "items": [
         {
           "img": "talk-2-3",
-          "key": "talk-2-3",
+          "key": "talk-2-3b",
           "label": "听场景"
         }
       ]
@@ -282,7 +282,7 @@
   ],
   "talk": [
     {
-      "key": "talk-2-3",
+      "key": "talk-2-3b",
       "label": "四格漫画",
       "img": "talk-2-3",
       "rows": [
