@@ -665,7 +665,7 @@
     (CUR[curTier]||[]).forEach(function(p){
       panelImageNames(p).forEach(function(n){primary[n]=1;});
     });
-    ["challenge","extend","basic"].forEach(function(t){
+    ["extend","challenge","basic"].forEach(function(t){
       if(t===curTier)return;
       (CUR[t]||[]).forEach(function(p){
         panelImageNames(p).forEach(function(n){if(!primary[n])others[n]=1;});
@@ -1019,6 +1019,9 @@
         curTier=b.dataset.tier;
         pauseBg(2400);
         pauseAudio(2400);
+        /* 旧分层未传完的图片不再需要，清空 src 让浏览器取消请求，把带宽让给新分层 */
+        var oldImgs=document.getElementById("content").querySelectorAll("img");
+        for(var oi=0;oi<oldImgs.length;oi++){try{oldImgs[oi].removeAttribute("src");}catch(e){}}
         render();
         warmTierImages(curTier);
         warmAudio(collectKeys([curTier]),true);
