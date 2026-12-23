@@ -100,7 +100,7 @@
   .sent{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--line);border-radius:13px;background:#fbfbfd}
   .sent .no{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--blue-soft);color:var(--blue);
     font-weight:900;font-size:13px;flex:0 0 auto}
-  .sent .en{font-family:var(--en);font-weight:800;font-size:17px;flex:1}
+  .sent .en{font-family:var(--en);font-weight:800;font-size:17px;flex:1;min-width:0}
   .sent .zh{font-size:12px;color:var(--ink-soft);font-weight:600}
 
   .chant-box{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
@@ -174,8 +174,8 @@
     .chip{display:flex;width:100%;border-radius:12px;padding:9px 12px;font-size:14px}
     .chip .zh{margin-left:auto;text-align:right;white-space:nowrap}
     .sent-scene img{max-height:230px}
-    .sent{flex-wrap:wrap;row-gap:4px;padding:10px 12px}.sent .en{font-size:15px;white-space:nowrap}
-    .sent .zh{flex:1 0 100%;padding-left:48px;margin-top:-2px}
+    .sent{flex-wrap:wrap;row-gap:4px;padding:10px 12px}.sent .en{font-size:15px;white-space:nowrap;min-width:0}
+    .sent .zh{flex:1 0 100%;padding-left:48px;margin-top:-2px;font-size:11px}
     .chant-box{gap:12px}
     .chant-text{flex:1 0 100%;min-width:0;width:100%;font-size:16px;padding:14px}
     .chant-side{width:100%;flex-direction:row;justify-content:center;flex-wrap:wrap;gap:10px}
@@ -485,7 +485,27 @@
     bindSpeak(wrap);
     bindTalk(wrap);
     bindPics(wrap);
+    fitSentText(wrap);
   }
+  // 长句子在窄屏自动略缩字号，保证“喇叭 + 英文”同一行、英文不换行
+  function fitSentText(scope){
+    var wrap=scope||document.getElementById("content");
+    if(!wrap)return;
+    wrap.querySelectorAll(".sent .en").forEach(function(en){
+      en.style.fontSize="";
+      if(getComputedStyle(en).whiteSpace!=="nowrap")return; // 桌面端空间足够，不缩
+      var avail=en.clientWidth;
+      if(avail>0&&en.scrollWidth>avail+1){
+        var fs=parseFloat(getComputedStyle(en).fontSize)||15;
+        var n=Math.floor(fs*avail/en.scrollWidth*10)/10;
+        en.style.fontSize=Math.max(9.5,n)+"px";
+      }
+    });
+  }
+  var __fitT=null;
+  function fitLater(){clearTimeout(__fitT);__fitT=setTimeout(function(){fitSentText();},120);}
+  window.addEventListener("resize",fitLater);
+  if(document.fonts&&document.fonts.ready){try{document.fonts.ready.then(function(){fitLater();});}catch(e){}}
   function bindPics(scope){
     var deck=scope.querySelector(".pic-deck");
     if(!deck)return;
