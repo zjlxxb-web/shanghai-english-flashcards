@@ -221,7 +221,45 @@
         "song-cats",
         "song-chicks"
       ],
-      "titleFirst": true
+      "titleFirst": true,
+      "names": {
+        "song-dogs": [
+          {
+            "t": "Coco",
+            "x": 41,
+            "y": 32.5
+          },
+          {
+            "t": "Lulu",
+            "x": 64,
+            "y": 32.5
+          }
+        ],
+        "song-cats": [
+          {
+            "t": "Mimi",
+            "x": 39,
+            "y": 27
+          },
+          {
+            "t": "Nini",
+            "x": 62,
+            "y": 27
+          }
+        ],
+        "song-chicks": [
+          {
+            "t": "Lala",
+            "x": 41.5,
+            "y": 45
+          },
+          {
+            "t": "Yoyo",
+            "x": 58.5,
+            "y": 45
+          }
+        ]
+      }
     },
     {
       "no": "VII",

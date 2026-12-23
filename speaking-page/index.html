@@ -102,8 +102,11 @@
   .sent-scene img{display:block;width:100%;max-width:640px;max-height:360px;object-fit:contain;background:#fff;
     border:1px solid var(--line);border-radius:14px}
   .sent-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px;align-items:start}
-  .gallery-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+  .gallery-card{position:relative;container-type:inline-size;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
   .gallery-card img{display:block;width:100%;height:auto;object-fit:contain}
+  .pet-name{position:absolute;transform:translate(-50%,-100%);font-family:var(--en);font-weight:900;font-size:4.2cqw;line-height:1;
+    color:#1b2440;white-space:nowrap;letter-spacing:.01em;pointer-events:none;
+    text-shadow:0 0 2px #fff,0 0 5px rgba(255,255,255,.95),0 1px 3px rgba(255,255,255,.9)}
   .sent-list{display:flex;flex-direction:column;gap:10px}
   .sent{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--line);border-radius:13px;background:#fbfbfd}
   .sent .no{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--blue-soft);color:var(--blue);
@@ -248,6 +251,7 @@
     .chip .zh{margin-left:auto;text-align:right;white-space:nowrap}
     .sent-scene img{max-height:230px}
     .sent-gallery{gap:8px}
+    .sent-gallery.named{grid-template-columns:1fr;max-width:340px;margin-left:auto;margin-right:auto}
     .gallery-card{border-radius:10px}
     .talk-layout{grid-template-columns:1fr;gap:12px}
     .wordbank{padding:10px}
@@ -594,8 +598,12 @@
         return true;
       });
       if(p.imgs&&p.imgs.length){
-        h+='<div class="sent-gallery">'+p.imgs.map(function(im){
-          return '<div class="gallery-card"><img src="'+I+im+'.webp'+IV+'" alt="配图" decoding="async"></div>';
+        h+='<div class="sent-gallery'+(p.names?' named':'')+'">'+p.imgs.map(function(im){
+          var ns=p.names&&p.names[im]||[];
+          return '<div class="gallery-card"><img src="'+I+im+'.webp'+IV+'" alt="配图" decoding="async">'+
+            (ns.length?'<div class="name-layer">'+ns.map(function(n){
+              return '<span class="pet-name" style="left:'+n.x+'%;top:'+n.y+'%">'+n.t+'</span>';
+            }).join("")+'</div>':'')+'</div>';
         }).join("")+'</div>';
       }else if(p.img){
         h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="配图" decoding="async"></div>';
