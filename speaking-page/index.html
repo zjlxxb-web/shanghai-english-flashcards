@@ -116,6 +116,21 @@
   .chant-line>span{flex:1;min-width:0}
   .chant-line .speak{width:32px;height:32px;flex:0 0 auto}
   .chant-line .speak svg{width:16px;height:16px}
+  /* 多图场景（Act it out） */
+  .scene-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
+  .scene-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+  .scene-card img{display:block;width:100%;height:clamp(110px,17vw,200px);object-fit:contain;background:#fff}
+  .scene-cap{padding:7px 10px;font-family:var(--en);font-weight:800;font-size:14px;color:var(--blue);text-align:center;background:#fbfbfd;border-top:1px solid var(--line)}
+  /* 三步表达（Think and say） */
+  .steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .step-card{border:1px solid var(--line);border-radius:16px;background:#fbfbfd;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .step-pic{border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+  .step-pic img{display:block;width:100%;height:150px;object-fit:contain;background:#fff}
+  .step-tag{align-self:flex-start;padding:3px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:900;letter-spacing:.3px}
+  .step-head{font-family:var(--en);font-weight:900;font-size:16px;color:#1d2b4f}
+  .step-lines{font-family:var(--en);font-weight:800;font-size:15px;line-height:1.6;color:var(--ink)}
+  .step-words{margin-top:auto;background:#fff6d9;border:1px dashed #e6c56b;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.5;color:#6b5a1e}
+  .step-words b{display:block;color:#a4770a;font-weight:900;margin-bottom:2px}
 
   /* Try to say：一行一个场景，左右滑动切换（同整理卷单卡样式） */
   .talk-deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
@@ -183,6 +198,10 @@
     .chant-box{gap:12px}
     .chant-text{flex:1 0 100%;min-width:0;width:100%;font-size:16px;padding:14px}
     .chant-side{width:100%;flex-direction:row;justify-content:center;flex-wrap:wrap;gap:10px}
+    .scene-grid{grid-template-columns:1fr;gap:8px}
+    .scene-card img{height:150px}
+    .steps-grid{grid-template-columns:1fr;gap:10px}
+    .step-pic img{height:160px}
     .chant-side .lbl{flex:1 0 100%}
     .talk-deck{gap:10px}
     .talk-card img{height:200px}
@@ -421,6 +440,11 @@
       '<div class="deck-hint">左右滑动切换图片</div></div>'+
       '<button type="button" class="deck-nav" data-dir="1" aria-label="下一张">›</button></div>';
     }else if(p.type==="chips"){
+      if(p.imgs&&p.imgs.length){
+        h+='<div class="scene-grid">'+p.imgs.map(function(im){
+          return '<div class="scene-card"><img src="'+I+im.img+'.webp'+IV+'" alt="场景图" decoding="async"><div class="scene-cap">'+im.text+'</div></div>';
+        }).join("")+'</div>';
+      }
       var groups=p.groups?p.groups:[{name:"",items:p.items}];
       h+=groups.map(function(g){
         var head=g.name?'<div class="g-title">'+g.name+'</div>':'';
@@ -428,6 +452,16 @@
           return '<span class="chip">'+spkBtn(it.key)+'<span>'+it.en+'</span><span class="zh">'+it.zh+'</span></span>';
         }).join("")+'</div></div>';
       }).join("");
+    }else if(p.type==="steps"){
+      h+='<div class="steps-grid">'+p.items.map(function(it){
+        return '<div class="step-card">'+
+          (it.img?'<div class="step-pic"><img src="'+I+it.img+'.webp'+IV+'" alt="" decoding="async"></div>':'')+
+          (it.tag?'<div class="step-tag">'+it.tag+'</div>':'')+
+          (it.heading?'<div class="step-head">'+it.heading+'</div>':'')+
+          (it.lines&&it.lines.length?'<div class="step-lines">'+it.lines.map(function(l){return '<div>'+l+'</div>';}).join("")+'</div>':'')+
+          (it.words?'<div class="step-words"><b>Word bank 词库</b><span>'+it.words+'</span></div>':'')+
+        '</div>';
+      }).join("")+'</div>';
     }else if(p.type==="sents"){
       if(p.img)h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="情景图" decoding="async"></div>';
       h+='<div class="sent-list">'+p.items.map(function(it,i){
@@ -457,18 +491,18 @@
         var sub=scs.filter(function(sc){return pick.indexOf(sc.key)>=0;});
         if(sub.length)scs=sub;
       }
-      h+='<div class="talk-deck" id="talkDeck" data-scenes="'+scs.map(function(sc){return sc.key;}).join(",")+'">'+scs.map(function(sc,i){
+      h+='<div class="talk-deck" data-scenes="'+scs.map(function(sc){return sc.key;}).join(",")+'">'+scs.map(function(sc,i){
         return '<div class="talk-slide" data-scene="'+i+'"><div class="talk-card">'+
           '<img src="'+I+sc.key+'.webp'+IV+'" alt="'+sc.label+'" decoding="async" fetchpriority="high">'+
           '<div class="playrow">'+spkBtn(sc.key)+'<span>场景'+(i+1)+' · '+sc.label+'</span></div></div></div>';
       }).join("")+'</div>'+
       '<div class="deck-bar"><button type="button" class="deck-nav" data-dir="-1" aria-label="上一个场景">‹</button>'+
-        '<div class="deck-center"><div class="deck-counter" id="talkCounter">1 / '+scs.length+'</div>'+
+        '<div class="deck-center"><div class="deck-counter talk-counter">1 / '+scs.length+'</div>'+
         '<div class="deck-hint">左右滑动切换场景</div></div>'+
         '<button type="button" class="deck-nav" data-dir="1" aria-label="下一个场景">›</button></div>'+
       '<div class="say-wrap">'+
-        '<div class="say-box"><div class="say-hd">挖空练习<button type="button" class="say-clear" id="talkToggle">隐藏</button></div>'+
-          '<table class="say-tbl" id="talkBlank"></table></div>'+
+        '<div class="say-box"><div class="say-hd">挖空练习<button type="button" class="say-clear talk-toggle">隐藏</button></div>'+
+          '<table class="say-tbl talk-blank"></table></div>'+
       '</div>';
     }
     return h+'</section>';
@@ -495,11 +529,11 @@
       b.addEventListener("click",function(){curTier=b.dataset.tier;render();});
     });
     wrap.querySelectorAll(".blank").forEach(function(b){
-      if(b.closest("#talkBlank"))return; // 挖空练习的下划线由场景切换统一刷新
+      if(b.closest(".say-tbl"))return; // 挖空练习的下划线由场景切换统一刷新
       b.addEventListener("click",function(){b.classList.toggle("filled");});
     });
     bindSpeak(wrap);
-    bindTalk(wrap);
+    wrap.querySelectorAll(".talk-deck").forEach(bindTalk);
     bindPics(wrap);
     fitSentText(wrap);
   }
@@ -565,18 +599,18 @@
     },{passive:true});
     fill(0,false);
   }
-  function bindTalk(scope){
-    var deck=scope.querySelector(".talk-deck");
+  function bindTalk(deck){
     if(!deck)return;
+    var scope=deck.closest?deck.closest(".panel"):document;
     var scenes=talkScenes();
     var only=(deck.getAttribute("data-scenes")||"").split(",").filter(Boolean);
     if(only.length)scenes=scenes.filter(function(sc){return only.indexOf(sc.key)>=0;});
     if(!scenes.length)return;
-    var blank=scope.querySelector("#talkBlank");
-    var counter=scope.querySelector("#talkCounter");
+    var blank=scope.querySelector(".talk-blank");
+    var counter=scope.querySelector(".talk-counter");
     var tbar=deck.nextElementSibling;
     var navs=tbar&&tbar.classList.contains("deck-bar")?tbar.querySelectorAll(".deck-nav"):[];
-    var toggleBtn=scope.querySelector("#talkToggle");
+    var toggleBtn=scope.querySelector(".talk-toggle");
     function syncToggle(){
       if(!toggleBtn)return;
       var hidden=blank.querySelectorAll(".blank:not(.filled)").length>0;

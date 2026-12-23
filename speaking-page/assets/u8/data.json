@@ -171,9 +171,7 @@
           "key": "i-can-do-it"
         }
       ]
-    }
-  ],
-  "extend": [
+    },
     {
       "no": "IV",
       "title": "Sing the song",
@@ -186,7 +184,9 @@
           "label": "听歌曲"
         }
       ]
-    },
+    }
+  ],
+  "extend": [
     {
       "no": "V",
       "title": "Try to make a new song",
@@ -199,7 +199,9 @@
           "label": "跟读伴奏"
         }
       ]
-    },
+    }
+  ],
+  "challenge": [
     {
       "no": "VI",
       "title": "Try to make a new song",
@@ -212,9 +214,7 @@
           "label": "跟读伴奏"
         }
       ]
-    }
-  ],
-  "challenge": [
+    },
     {
       "no": "VII",
       "title": "Say and act",
@@ -241,7 +241,7 @@
     {
       "no": "VIII",
       "title": "Act it out",
-      "zh": "选一个场景，选择合适的鼓励语言，演一演（三个场景提示：Oh, no! ／ Oh, no! I can't swim. ／ Oh, my! It's too high!）",
+      "zh": "选一个场景，选择合适的鼓励语言，演一演",
       "type": "chips",
       "groups": [
         {
@@ -278,6 +278,20 @@
               "key": "you-can-do-it"
             }
           ]
+        }
+      ],
+      "imgs": [
+        {
+          "img": "act-bike",
+          "text": "Oh, no!"
+        },
+        {
+          "img": "act-swim",
+          "text": "Oh, no! I can't swim."
+        },
+        {
+          "img": "act-climb",
+          "text": "Oh, my! It's too high!"
         }
       ]
     }

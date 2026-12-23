@@ -166,20 +166,31 @@
           "label": "朗读儿歌"
         }
       ]
+    },
+    {
+      "no": "VI",
+      "title": "Ask and answer",
+      "zh": "说一说你能为宠物做些什么（左右滑动切换场景，点下划线可隐藏答案）",
+      "type": "talk",
+      "scenes": [
+        "talk-1"
+      ],
+      "items": [
+        {
+          "img": "talk-1",
+          "key": "talk-1",
+          "label": "听场景1"
+        }
+      ]
     }
   ],
   "challenge": [
     {
       "no": "VI",
       "title": "Say and act",
-      "zh": "看图补全对话，演一演（左右滑动切换场景，点下划线可隐藏答案）",
+      "zh": "看图补全对话，演一演：Mira 来我家（① 发现 → ② 收留 → ③ 安家）（左右滑动切换场景，点下划线可隐藏答案）",
       "type": "talk",
       "items": [
-        {
-          "img": "talk-1",
-          "key": "talk-1",
-          "label": "听场景1"
-        },
         {
           "img": "talk-2",
           "key": "talk-2",
@@ -194,6 +205,49 @@
           "img": "talk-4",
           "key": "talk-4",
           "label": "听场景4"
+        }
+      ],
+      "scenes": [
+        "talk-2",
+        "talk-3",
+        "talk-4"
+      ]
+    },
+    {
+      "no": "VII",
+      "title": "Think and say",
+      "zh": "Helpful Animals, Happy Homes：① 挑个动物 → ② 搭个新家 → ③ 讲讲用处（想一想，说一说）",
+      "type": "steps",
+      "items": [
+        {
+          "img": "think-1",
+          "tag": "Step 1",
+          "heading": "Choose 1 animal",
+          "lines": [
+            "My animal is a ______.",
+            "It is ______."
+          ],
+          "words": "big　small　cute　soft..."
+        },
+        {
+          "img": "think-2",
+          "tag": "Step 2",
+          "heading": "Make a new home",
+          "lines": [
+            "I have a house for it.",
+            "It is ______."
+          ],
+          "words": "warm　cozy　big　clean..."
+        },
+        {
+          "img": "think-3",
+          "tag": "Step 3",
+          "heading": "How it helps",
+          "lines": [
+            "It can ______.",
+            "Do you like my ______?"
+          ],
+          "words": "lay eggs　make honey　take us for rides　stay with us　love us..."
         }
       ]
     }

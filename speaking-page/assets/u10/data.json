@@ -9,12 +9,36 @@
       "zh": "看图，快速大声地说出单词",
       "type": "pics",
       "items": [
-        { "img": "look-one", "en": "one", "key": "one" },
-        { "img": "look-two", "en": "two", "key": "two" },
-        { "img": "look-three", "en": "three", "key": "three" },
-        { "img": "look-four", "en": "four", "key": "four" },
-        { "img": "look-five", "en": "five", "key": "five" },
-        { "img": "look-six", "en": "six", "key": "six" }
+        {
+          "img": "look-one",
+          "en": "one",
+          "key": "one"
+        },
+        {
+          "img": "look-two",
+          "en": "two",
+          "key": "two"
+        },
+        {
+          "img": "look-three",
+          "en": "three",
+          "key": "three"
+        },
+        {
+          "img": "look-four",
+          "en": "four",
+          "key": "four"
+        },
+        {
+          "img": "look-five",
+          "en": "five",
+          "key": "five"
+        },
+        {
+          "img": "look-six",
+          "en": "six",
+          "key": "six"
+        }
       ]
     },
     {
@@ -26,29 +50,101 @@
         {
           "name": "Words（单词）",
           "items": [
-            { "en": "one", "zh": "一", "key": "one" },
-            { "en": "two", "zh": "二", "key": "two" },
-            { "en": "three", "zh": "三", "key": "three" },
-            { "en": "four", "zh": "四", "key": "four" },
-            { "en": "five", "zh": "五", "key": "five" },
-            { "en": "six", "zh": "六", "key": "six" },
-            { "en": "number", "zh": "数字", "key": "number" },
-            { "en": "little", "zh": "小的", "key": "little" },
-            { "en": "flag", "zh": "旗子", "key": "flag" },
-            { "en": "key", "zh": "钥匙", "key": "key" },
-            { "en": "whistle", "zh": "哨子", "key": "whistle" },
-            { "en": "skip", "zh": "跳绳", "key": "skip" },
-            { "en": "fun", "zh": "有趣的", "key": "fun" },
-            { "en": "watch", "zh": "观看", "key": "watch" }
+            {
+              "en": "one",
+              "zh": "一",
+              "key": "one"
+            },
+            {
+              "en": "two",
+              "zh": "二",
+              "key": "two"
+            },
+            {
+              "en": "three",
+              "zh": "三",
+              "key": "three"
+            },
+            {
+              "en": "four",
+              "zh": "四",
+              "key": "four"
+            },
+            {
+              "en": "five",
+              "zh": "五",
+              "key": "five"
+            },
+            {
+              "en": "six",
+              "zh": "六",
+              "key": "six"
+            },
+            {
+              "en": "number",
+              "zh": "数字",
+              "key": "number"
+            },
+            {
+              "en": "little",
+              "zh": "小的",
+              "key": "little"
+            },
+            {
+              "en": "flag",
+              "zh": "旗子",
+              "key": "flag"
+            },
+            {
+              "en": "key",
+              "zh": "钥匙",
+              "key": "key"
+            },
+            {
+              "en": "whistle",
+              "zh": "哨子",
+              "key": "whistle"
+            },
+            {
+              "en": "skip",
+              "zh": "跳绳",
+              "key": "skip"
+            },
+            {
+              "en": "fun",
+              "zh": "有趣的",
+              "key": "fun"
+            },
+            {
+              "en": "watch",
+              "zh": "观看",
+              "key": "watch"
+            }
           ]
         },
         {
           "name": "Phrases（词组）",
           "items": [
-            { "en": "on the sports field", "zh": "在运动场上", "key": "on-the-sports-field" },
-            { "en": "play the hula hoop", "zh": "转呼啦圈", "key": "play-the-hula-hoop" },
-            { "en": "well done", "zh": "做得好", "key": "well-done" },
-            { "en": "fun numbers", "zh": "有趣的数字", "key": "fun-numbers" }
+            {
+              "en": "on the sports field",
+              "zh": "在运动场上",
+              "key": "on-the-sports-field"
+            },
+            {
+              "en": "play the hula hoop",
+              "zh": "转呼啦圈",
+              "key": "play-the-hula-hoop"
+            },
+            {
+              "en": "well done",
+              "zh": "做得好",
+              "key": "well-done"
+            },
+            {
+              "en": "fun numbers",
+              "zh": "有趣的数字",
+              "key": "fun-numbers"
+            }
           ]
         }
       ]
@@ -59,13 +155,41 @@
       "zh": "大声朗读下列句子",
       "type": "sents",
       "items": [
-        { "en": "We can skip.", "zh": "我们会跳绳。", "key": "we-can-skip" },
-        { "en": "Watch me play the hula hoop.", "zh": "看我转呼啦圈。", "key": "watch-me-play-the-hula-hoop" },
-        { "en": "Three is a little ear.", "zh": "三是一只小耳朵。", "key": "three-is-a-little-ear" },
-        { "en": "Come and play.", "zh": "来一起玩吧。", "key": "come-and-play" },
-        { "en": "It's fun.", "zh": "真有趣。", "key": "its-fun" },
-        { "en": "I can see one.", "zh": "我能看到一个。", "key": "i-can-see-one" },
-        { "en": "It can walk.", "zh": "它会走路。", "key": "it-can-walk" }
+        {
+          "en": "We can skip.",
+          "zh": "我们会跳绳。",
+          "key": "we-can-skip"
+        },
+        {
+          "en": "Watch me play the hula hoop.",
+          "zh": "看我转呼啦圈。",
+          "key": "watch-me-play-the-hula-hoop"
+        },
+        {
+          "en": "Three is a little ear.",
+          "zh": "三是一只小耳朵。",
+          "key": "three-is-a-little-ear"
+        },
+        {
+          "en": "Come and play.",
+          "zh": "来一起玩吧。",
+          "key": "come-and-play"
+        },
+        {
+          "en": "It's fun.",
+          "zh": "真有趣。",
+          "key": "its-fun"
+        },
+        {
+          "en": "I can see one.",
+          "zh": "我能看到一个。",
+          "key": "i-can-see-one"
+        },
+        {
+          "en": "It can walk.",
+          "zh": "它会走路。",
+          "key": "it-can-walk"
+        }
       ]
     }
   ],
@@ -77,8 +201,14 @@
       "type": "chant",
       "lines": "One is a pencil.\nTwo is a duck.\nThree is a little ear.\nFour is a flag.\nFive is a key.\nSix is a whistle.\nOh, it's fun.",
       "keys": [
-        { "k": "chant", "label": "朗读儿歌" },
-        { "k": "chant-beat", "label": "跟读伴奏" }
+        {
+          "k": "chant",
+          "label": "朗读儿歌"
+        },
+        {
+          "k": "chant-beat",
+          "label": "跟读伴奏"
+        }
       ]
     },
     {
@@ -87,7 +217,27 @@
       "zh": "观察图片，你能找到哪些数字呢？",
       "type": "pics",
       "items": [
-        { "img": "look-numbers", "en": "I can see one.", "key": "i-can-see-one-2" }
+        {
+          "img": "look-numbers",
+          "en": "I can see one.",
+          "key": "i-can-see-one-2"
+        }
+      ]
+    },
+    {
+      "no": "VI",
+      "title": "Say and act",
+      "zh": "你能帮助 Minmin 一起整理书包吗？两人一组演一演（左右滑动切换场景，点下划线可隐藏答案）",
+      "type": "talk",
+      "scenes": [
+        "talk-1"
+      ],
+      "items": [
+        {
+          "img": "talk-1",
+          "key": "talk-1",
+          "label": "听场景1"
+        }
       ]
     }
   ],
@@ -98,8 +248,14 @@
       "zh": "申申可以和同伴一起做什么运动项目呢？数一数，说一说，演一演（左右滑动切换场景，点下划线可隐藏答案）",
       "type": "talk",
       "items": [
-        { "img": "talk-1", "key": "talk-1", "label": "听场景1" },
-        { "img": "talk-2", "key": "talk-2", "label": "听场景2" }
+        {
+          "img": "talk-2",
+          "key": "talk-2",
+          "label": "听场景1"
+        }
+      ],
+      "scenes": [
+        "talk-2"
       ]
     }
   ],
@@ -108,18 +264,94 @@
       "key": "talk-1",
       "label": "整理书包",
       "rows": [
-        { "sp": "Minmin", "parts": ["I can pack ", ["two rulers"], ". I can do it ", ["by myself"], "!"] },
-        { "sp": "Mum", "spu": 1, "parts": [["Good job"], " / ", ["Well done"], ", Minmin."] }
+        {
+          "sp": "Minmin",
+          "parts": [
+            "I can pack ",
+            [
+              "two rulers"
+            ],
+            ". I can do it ",
+            [
+              "by myself"
+            ],
+            "!"
+          ]
+        },
+        {
+          "sp": "Mum",
+          "spu": 1,
+          "parts": [
+            [
+              "Good job"
+            ],
+            " / ",
+            [
+              "Well done"
+            ],
+            ", Minmin."
+          ]
+        }
       ]
     },
     {
       "key": "talk-2",
       "label": "一起跳绳",
       "rows": [
-        { "sp": "Shenshen", "parts": [["Come and play"], ". It's ", ["fun"], "."] },
-        { "sp": "Lily", "spu": 1, "parts": [["OK"], "."] },
-        { "sp": "Shenshen", "parts": [["Look"], "! I can ", ["skip"], "."] },
-        { "sp": "Lily", "spu": 1, "parts": [["One, two, three"], ". ", ["Well done"], "! ", ["Let me try"], "!"] }
+        {
+          "sp": "Shenshen",
+          "parts": [
+            [
+              "Come and play"
+            ],
+            ". It's ",
+            [
+              "fun"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "Lily",
+          "spu": 1,
+          "parts": [
+            [
+              "OK"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "Shenshen",
+          "parts": [
+            [
+              "Look"
+            ],
+            "! I can ",
+            [
+              "skip"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "Lily",
+          "spu": 1,
+          "parts": [
+            [
+              "One, two, three"
+            ],
+            ". ",
+            [
+              "Well done"
+            ],
+            "! ",
+            [
+              "Let me try"
+            ],
+            "!"
+          ]
+        }
       ]
     }
   ]
