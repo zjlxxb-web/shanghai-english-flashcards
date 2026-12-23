@@ -264,8 +264,11 @@
     .pic-slide .pic-card .pic{height:220px}
     .face-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     .face-grid .pic-card .pic{height:118px}
-    .chips{flex-direction:column;gap:8px}
-    .chip{display:flex;width:100%;border-radius:12px;padding:10px 12px;font-size:16px;gap:8px}
+    /* 单词一行尽量排两个；单个词条内容放不下半宽时独占一行（.chip-full） */
+    .chips{flex-direction:row;flex-wrap:wrap;gap:8px}
+    .chip{display:flex;flex:1 1 calc(50% - 4px);min-width:0;width:auto;border-radius:12px;padding:10px 10px;font-size:16px;gap:6px}
+    .chips.measuring .chip{flex:0 0 auto}
+    .chip.chip-full{flex:1 0 100%}
     .chip .zh{margin-left:auto;text-align:right;white-space:nowrap;font-size:14px;flex:0 0 auto}
     .sent-scene img{max-height:230px}
     .sent-gallery{gap:8px}
@@ -802,6 +805,26 @@
     bindGallery(wrap);
     wrap.querySelectorAll(".steps-deck").forEach(function(dk){bindSteps(dk.closest?dk.closest(".panel"):wrap);});
     fitSentText(wrap);
+    fitChips(wrap);
+  }
+  /* 单词/词组双列：量出每个词条的自然宽度，超过半行就单独占一行 */
+  function fitChips(scope){
+    var wrap=scope||document.getElementById("content");
+    if(!wrap)return;
+    wrap.querySelectorAll(".chips").forEach(function(box){
+      var kids=[].slice.call(box.children);
+      if(!kids.length)return;
+      var avail=box.clientWidth;
+      if(!avail)return;
+      var gap=parseFloat(getComputedStyle(box).columnGap)||8;
+      box.classList.add("measuring");
+      var ws=kids.map(function(c){return c.getBoundingClientRect().width;});
+      box.classList.remove("measuring");
+      var half=(avail-gap)/2;
+      kids.forEach(function(c,i){
+        c.classList.toggle("chip-full",ws[i]>half+0.5);
+      });
+    });
   }
   // 长句子在窄屏自动略缩字号，保证“喇叭 + 英文”同一行、英文不换行
   function fitSentText(scope){
@@ -819,7 +842,7 @@
     });
   }
   var __fitT=null;
-  function fitLater(){clearTimeout(__fitT);__fitT=setTimeout(function(){fitSentText();},120);}
+  function fitLater(){clearTimeout(__fitT);__fitT=setTimeout(function(){fitSentText();fitChips();},120);}
   window.addEventListener("resize",fitLater);
   if(document.fonts&&document.fonts.ready){try{document.fonts.ready.then(function(){fitLater();});}catch(e){}}
   function bindPics(scope){
