@@ -1,6 +1,6 @@
 // Service Worker for 沪教英语闪卡
 // 策略：核心资源预缓存；图片等运行时用 stale-while-revalidate
-const CACHE = "shanghai-flashcards-v53";
+const CACHE = "shanghai-flashcards-v54";
 // U1 口语发音（小文件）首次安装即预缓存，保证首次点击秒播
 const AUDIO_VER = "?v=47";
 const AUDIO = ["morning","afternoon","evening","good-morning","good-afternoon","good-evening","hello","fine","goodbye","thank-you","the-first-day","how-are-you","good-evening-dad","good-afternoon-class","im-fine-thank-you"]
@@ -11,15 +11,23 @@ const IMG = ["look-morning","look-afternoon","look-evening","look-gm","look-ga",
   .map(k => "./speaking-page/assets/u1/img/" + k + ".webp" + IMG_VER);
 const CORE = [
   "./",
-  "./index.html",
+  "./speaking-page/",
   "./style.css?v=20",
   "./words.js?v=10",
   "./critical.js?v=5",
   "./app.js?v=48",
-  "./review/index.html",
+  "./review/",
   "./review-data.js",
   "./credits.html"
 ];
+
+// HTML 缓存键：去掉 index.html/查询参数/锚点，`/review/index.html?unit=u8` 与预缓存的 `./review/` 是同一个键
+function htmlKey(url) {
+  const u = new URL(url, self.location.href);
+  let p = u.pathname;
+  if (/\/index\.html$/.test(p)) p = p.replace(/index\.html$/, "");
+  return u.origin + p;
+}
 
 // 逐个缓存（支持失败重试），不让单个网络失败拖垮整批
 function cacheOneByOne(cache, urls, concurrency) {
@@ -43,7 +51,7 @@ function cacheOneByOne(cache, urls, concurrency) {
 self.addEventListener("install", e => {
   e.waitUntil(
     caches.open(CACHE).then(c =>
-      c.addAll(CORE).catch(() => {})
+      cacheOneByOne(c, CORE, 4)
         .then(() => cacheOneByOne(c, AUDIO, 4))
         // 音频二次补漏（首次有失败时再试一轮）
         .then(() => cacheOneByOne(c, AUDIO, 2))
@@ -86,31 +94,24 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  // HTML：网络优先，失败回退缓存（保证更新及时）
+  // HTML：缓存优先 + 后台静默刷新（首页/口语/整理复习都命中缓存秒开；新内容随 SW 版本更新或下次访问生效）
   if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
-    // 整理卷复习页：缓存优先（预缓存/上次访问/口语页预取已写入），后台静默刷新 → 口语页切过来秒开
-    if (/\/review\/(index\.html)?$/.test(url.pathname)) {
-      const KEY = new URL("./review/index.html", self.location.href).href;
-      e.respondWith(
-        caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match(KEY)).then(cached => {
-          const net = fetch(req).then(res => {
-            if (res && res.status === 200 && res.type !== "opaque") {
-              const copy = res.clone();
-              caches.open(CACHE).then(c => c.put(KEY, copy)).catch(() => {});
-            }
-            return res;
-          }).catch(() => cached);
-          return cached || net;
-        })
-      );
-      return;
-    }
+    const KEY = htmlKey(req.url);
     e.respondWith(
-      fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put("./", copy)).catch(() => {});
-        return res;
-      }).catch(() => caches.match("./").then(r => r || caches.match(req)))
+      caches.match(KEY).then(cached => {
+        const net = fetch(req).then(res => {
+          if (res && res.status === 200 && res.type !== "opaque") {
+            const copy = res.clone();
+            caches.open(CACHE).then(c => c.put(KEY, copy)).catch(() => {});
+          }
+          return res;
+        }).catch(() => null);
+        if (cached) {
+          e.waitUntil(net.catch(() => {}));
+          return cached;
+        }
+        return net.then(r => r || caches.match("./"));
+      })
     );
     return;
   }

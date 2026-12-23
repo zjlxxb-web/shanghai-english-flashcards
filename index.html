@@ -216,7 +216,7 @@
         try { var st = JSON.parse(localStorage.getItem("shanghai-flashcards-v2") || "{}"); if (Number.isInteger(st.lesson) && lessons[st.lesson]) currentIdx = st.lesson; } catch (e) {}
         lessons.forEach(function (ls, idx) {
           var words = ls[5] || [];
-          for (var i = 0; i < Math.min(2, words.length); i++) {
+          for (var i = 0; i < Math.min(1, words.length); i++) {
             var k = style + "/" + words[i][0];
             if (seen[k]) continue;
             seen[k] = 1;
@@ -237,7 +237,7 @@
       function checkAllLoaded() {
         var imgs = document.querySelectorAll("#cards img[data-image]");
         if (imgs.length > 0 && Array.from(imgs).every(function(i) { return i.complete && i.naturalWidth > 0; })) {
-          setTimeout(startPrefetch, 3000);
+          setTimeout(startPrefetch, 4500);
         } else {
           setTimeout(checkAllLoaded, 500);
         }

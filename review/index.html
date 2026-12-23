@@ -1258,12 +1258,18 @@
       prefetchUnitCovers._t = setTimeout(prefetchUnitCovers, 220);
       return;
     }
+    /* 正在滚动/触摸时不抢带宽，稍后再来 */
+    if (document.hidden || warmInteracting) {
+      clearTimeout(prefetchUnitCovers._t);
+      prefetchUnitCovers._t = setTimeout(prefetchUnitCovers, 900);
+      return;
+    }
     var idle = window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 40; } }); }, 400); };
     var urls = [];
     DATA.units.forEach(function (u) {
       if (u.id === unitId || coverPrefetched[u.id]) return;
       coverPrefetched[u.id] = 1;
-      u.groups.reduce(function (a, g) { return a.concat(g.items); }, []).slice(0, 3).forEach(function (it) {
+      u.groups.reduce(function (a, g) { return a.concat(g.items); }, []).slice(0, 1).forEach(function (it) {
         urls.push(DATA.imageBase + "webp/" + it.id + ".webp");
       });
     });
@@ -1272,6 +1278,10 @@
     var i = 0;
     function step() {
       if (coverStopped || i >= urls.length) { coverRunning = false; return; }
+      if (document.hidden || warmInteracting) {
+        setTimeout(function () { idle(step, { timeout: 900 }); }, 900);
+        return;
+      }
       var url = urls[i++];
       var im = new Image();
       im.decoding = "async";
@@ -1281,7 +1291,7 @@
       function fin() {
         if (done) return; done = true;
         var k = coverImgs.indexOf(im); if (k >= 0) coverImgs.splice(k, 1);
-        setTimeout(function () { idle(step, { timeout: 900 }); }, 70);
+        setTimeout(function () { idle(step, { timeout: 900 }); }, 160);
       }
       im.onload = fin;
       im.onerror = fin;
