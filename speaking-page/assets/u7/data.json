@@ -165,7 +165,8 @@
           "k": "chant",
           "label": "朗读儿歌"
         }
-      ]
+      ],
+      "titleFirst": true
     },
     {
       "no": "V",

@@ -189,7 +189,8 @@
           "k": "chant-beat",
           "label": "跟读伴奏"
         }
-      ]
+      ],
+      "titleFirst": true
     },
     {
       "no": "V",

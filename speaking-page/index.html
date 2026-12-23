@@ -121,6 +121,7 @@
   .chant-line .speak{width:32px;height:32px;flex:0 0 auto}
   .chant-line .speak svg{width:16px;height:16px}
   .chant-row>.chant-logo{height:28px;width:auto;max-width:56px;object-fit:contain;flex:0 0 auto}
+  .chant-row.chant-title{color:var(--blue);font-weight:900;font-size:21px;margin-bottom:2px}
   /* 看图挖空（Look and say） */
   .fill-box{display:flex;align-items:center;justify-content:center;gap:14px;background:#fff8f0;border:2px solid #ffcf9e;
     border-radius:18px;padding:16px 20px;max-width:640px;margin:0 auto}
@@ -239,6 +240,7 @@
     .chant-text{flex:1 0 100%;min-width:0;width:100%;font-size:16px;padding:14px}
     .chant-side{width:100%;flex-direction:row;justify-content:center;flex-wrap:wrap;gap:10px}
     .chant-row>.chant-logo{height:24px;max-width:46px}
+    .chant-row.chant-title{font-size:18px}
     .fill-box{gap:10px;padding:12px 14px}
     .fill-en{font-size:20px}
     .fill-en .blank{min-width:72px;font-size:20px}
@@ -552,7 +554,7 @@
       h+='<div class="chant-box"><div class="chant-text">'+lines.map(function(l,i){
         if(!l)return '<br>';
         var lk=lineKey[i+1], li=limgs[i];
-        var cls='chant-row'+(lk?' chant-line':'')+(li?' has-logo':'');
+        var cls='chant-row'+(lk?' chant-line':'')+(li?' has-logo':'')+(i===0&&p.titleFirst?' chant-title':'');
         return '<div class="'+cls+'">'+(lk?spkBtn(lk.k):'')+'<span>'+l+'</span>'+(li?'<img class="chant-logo" src="'+I+li+'.webp'+IV+'" alt="" decoding="async">':'')+'</div>';
       }).join("")+'</div>'+
         (side.length?'<div class="chant-side">'+side.map(function(k){
