@@ -788,11 +788,9 @@
     var base = DATA.imageBase;
     /* 多卡网格用 320px 缩略图（卡片仅 ~286px，解码面积省 84%）；单卡滑动用 720px 大图 */
     var webp = (thumb ? "thumb/" : "webp/") + item.id + ".webp";
-    return '<picture>' +
-      '<source type="image/webp" srcset="' + base + webp + '" />' +
-      '<img src="' + base + (thumb ? webp : item.id + ".png") + '" alt="' + esc(item.en) + '" loading="' +
-        (eager ? 'eager' : 'lazy') + '" decoding="async" />' +
-      '</picture>';
+    /* 只保留 webp（modern browsers 全支持），不再输出 png 兜底 */
+    return '<img src="' + base + webp + '" alt="' + esc(item.en) + '" loading="' +
+      (eager ? 'eager' : 'lazy') + '" decoding="async" />';
   }
   function tileClass(text, i) {
     if (i === 0) return text.length === 1 ? "t-orange" : "t-yellow";
