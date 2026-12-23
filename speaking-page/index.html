@@ -27,8 +27,12 @@
   .brand-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;
     font-size:15px;font-weight:900;letter-spacing:-.04em;transform:rotate(-7deg)}
   .brand small{display:block;font-size:10px;font-weight:700;color:var(--ink-soft);letter-spacing:.06em}
-  .home-link{margin-left:auto;padding:8px 14px;border:1px solid #c7d0ff;border-radius:100px;background:#e7edff;color:var(--blue);
-    text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
+  .top-links{margin-left:auto;display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .home-link{padding:8px 14px;border:1px solid #c7d0ff;border-radius:100px;background:#e7edff;color:var(--blue);
+    text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap;transition:.18s ease}
+  .home-link:hover{background:#dbe4fd;border-color:#a9b8f2}
+  .home-link.rev-link{background:#eef1ff;color:#29429c;border-color:#c7d0ff}
+  .home-link.rev-link:hover{background:#dfe5ff;border-color:#8fa4ee}
 
   .hero{margin:14px 0 12px}
   .hero h1{display:inline;margin:0;font-size:30px;line-height:1.15;font-weight:900;letter-spacing:-.02em}
@@ -222,6 +226,8 @@
     .brand{font-size:14px}.brand-icon{width:30px;height:30px}
     .brand small{display:none}
     .home-link{padding:7px 11px;font-size:11px}
+    .top-links{gap:6px}
+    .top-links .home-link{padding:6px 9px;font-size:11px}
     .hero{margin:10px 0 10px}
     .hero h1{font-size:22px}
     .hero .sub{font-size:11px;margin-left:8px;line-height:1.5}
@@ -281,7 +287,10 @@
 <header>
   <div class="header-inner">
     <a class="brand" href="../index.html"><span class="brand-icon">Aa</span><span>单词放学啦！<small>WORD CLUB</small></span></a>
-    <a class="home-link" href="../index.html">闪卡首页</a>
+    <div class="top-links">
+      <a class="home-link" href="../index.html">闪卡首页</a>
+      <a class="home-link rev-link" id="reviewLink" href="../u8-page/index.html">整理卷复习</a>
+    </div>
   </div>
 </header>
 
@@ -485,6 +494,10 @@
     setTimeout(function(){warmAudio(LARGE_KEYS);},3000);
   }
 
+  function syncReviewLink(){
+    var a=document.getElementById("reviewLink");
+    if(a)a.href="../u8-page/index.html?unit="+encodeURIComponent(unit);
+  }
   function buildSelect(){
     var s=document.getElementById("unitSelect");
     s.innerHTML=UNITS.map(function(u){
@@ -899,10 +912,12 @@
   document.getElementById("unitSelect").addEventListener("change",function(e){
     unit=e.target.value;
     var url=new URL(location.href);url.searchParams.set("unit",unit);history.replaceState(null,"",url);
+    syncReviewLink();
     curTier="basic";audioCache={};stopAudio();
     loadUnit(unit,function(){render();scheduleWarm();});
   });
   buildSelect();
+  syncReviewLink();
   loadUnit(unit,function(){render();scheduleWarm();});
   // 注册 Service Worker（预缓存核心资源与 U1 发音，首次点击也能快速播放）
   if("serviceWorker" in navigator){

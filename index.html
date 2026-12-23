@@ -225,5 +225,32 @@
       setTimeout(checkAllLoaded, 2000);
     });
   </script>
+  <script>
+    // 顶部/入口按钮带上当前所在单元：口语练习、整理卷复习互相跳转时保持同一单元
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('a[href^="speaking-page/index.html"], a[href^="u8-page/index.html"]'));
+      if (!links.length) return;
+      function currentUnit() {
+        try {
+          var st = JSON.parse(localStorage.getItem("shanghai-flashcards-v2") || "{}");
+          var n = st.lesson;
+          if (Number.isInteger(n) && n >= 1 && n <= 10) return "u" + n;
+        } catch (e) {}
+        return "";
+      }
+      function sync() {
+        var u = currentUnit();
+        links.forEach(function (a) {
+          var base = a.getAttribute("data-base");
+          if (!base) { base = a.getAttribute("href").split("?")[0]; a.setAttribute("data-base", base); }
+          a.setAttribute("href", base + (u ? "?unit=" + u : ""));
+        });
+      }
+      sync();
+      document.addEventListener("click", sync);
+      document.addEventListener("focusin", sync);
+      window.addEventListener("pageshow", sync);
+    })();
+  </script>
 </body>
 </html>

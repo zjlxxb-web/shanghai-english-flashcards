@@ -91,6 +91,9 @@
   }
   .home-link:hover { background: #dbe4fd; transform: translateY(-1px); }
   .home-link span { font-size: 17px; line-height: 1; }
+  .top-links { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; margin-left: auto; }
+  .speak-link { background: #e1f5ea; color: #1c6b45; }
+  .speak-link:hover { background: #d0efdf; }
 
   /* ---------- Nav ---------- */
   nav {
@@ -428,6 +431,8 @@
     .brand-icon { width: 30px; height: 30px; border-radius: 9px; font-size: 17px; }
     .home-link { padding: 6px 12px; font-size: 12px; }
     .home-link span { font-size: 16px; }
+    .top-links { gap: 6px; }
+    .top-links .home-link { padding: 6px 9px; font-size: 11px; }
     .unit-switcher select { font-size: 12px; padding: 6px 26px 6px 10px; }
     nav { padding: 8px 0; gap: 8px; margin-bottom: 14px; }
     nav a, nav button { font-size: 12px; padding: 6px 10px; }
@@ -649,7 +654,10 @@
     </div>
     <h1 class="sr-only" id="pageTitle"><span class="unit" id="unitLabel">Unit 8</span> 整理卷</h1>
     <p class="sr-only" id="unitSubtitle">看图认读 · 听音跟读 · 快乐复习</p>
-    <a class="home-link" href="../index.html">闪卡首页 <span aria-hidden="true">›</span></a>
+    <div class="top-links">
+      <a class="home-link" href="../index.html">闪卡首页 <span aria-hidden="true">›</span></a>
+      <a class="home-link speak-link" id="speakLink" href="../speaking-page/index.html">口语练习 <span aria-hidden="true">›</span></a>
+    </div>
   </div>
 </header>
 
@@ -717,6 +725,7 @@
     if (fcState && Number.isInteger(fcState.lesson)) {
       var id = "u" + fcState.lesson;
       if (DATA.units.some(function (u) { return u.id === id; })) return id;
+      if (fcState.lesson === 0 && DATA.units.some(function (u) { return u.id === "u1"; })) return "u1";
     }
     return "u8";
   }
@@ -733,7 +742,12 @@
       return '<a href="#' + g.key + '" data-group="' + g.key + '">' + (cnNo[i] || (i + 1)) + '、' + g.title + '</a>';
     }).join("");
   }
+  function syncSpeakLink() {
+    var link = document.getElementById("speakLink");
+    if (link) link.href = "../speaking-page/index.html?unit=" + encodeURIComponent(unit.id);
+  }
   applyUnitMeta();
+  syncSpeakLink();
 
   var unitSwitcher = document.getElementById("unitSwitcher");
   unitSwitcher.innerHTML = '<select id="unitSelect" aria-label="选择单元">' +
@@ -1175,6 +1189,7 @@
     unit = next;
     unitId = next.id;
     applyUnitMeta();
+    syncSpeakLink();
     var sel = document.getElementById("unitSelect");
     if (sel) sel.value = next.id;
     rebuildFlat();
