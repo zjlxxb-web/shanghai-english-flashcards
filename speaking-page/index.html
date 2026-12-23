@@ -194,6 +194,7 @@
   .uline{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px}
   .say-tbl{width:100%;border-collapse:collapse;font-family:var(--en);font-weight:700;font-size:14px;line-height:1.45}
   .say-tbl th,.say-tbl td{border:1px solid #c9c3b5;padding:7px 9px;text-align:left;background:#fff;vertical-align:middle}
+  .say-tbl.loose td{line-height:1.95;padding-top:10px;padding-bottom:10px}
   .say-tbl th{width:96px;color:var(--blue);white-space:nowrap}
   .blank{display:inline-block;min-width:56px;border-bottom:2px solid var(--blue);
     color:transparent;cursor:pointer;text-align:center;line-height:1.1;vertical-align:baseline;font-weight:800;
@@ -586,7 +587,7 @@
       (function(){
         var sayHTML='<div class="say-wrap">'+
           '<div class="say-box"><div class="say-hd">挖空练习<button type="button" class="say-clear talk-toggle">隐藏</button></div>'+
-            '<table class="say-tbl talk-blank"></table></div>'+
+            '<table class="say-tbl talk-blank'+(p.loose?' loose':'')+'"></table></div>'+
         '</div>';
         if(p.wordbank){
           h+='<div class="talk-layout">'+sayHTML+'<aside class="wordbank">'+

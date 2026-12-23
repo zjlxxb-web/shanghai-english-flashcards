@@ -277,7 +277,8 @@
           "key": "talk-1",
           "label": "听场景1"
         }
-      ]
+      ],
+      "loose": true
     }
   ],
   "talk": [
@@ -345,7 +346,11 @@
             [
               "pack my pencil case"
             ],
-            ".\nI can ",
+            ".\n",
+            [
+              "I can do it by myself"
+            ],
+            "!\nI can ",
             [
               "wash my lunch box"
             ],
