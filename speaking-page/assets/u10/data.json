@@ -437,7 +437,7 @@
     },
     {
       "key": "talk-4",
-      "label": "跑步",
+      "label": "踢毽子",
       "img": "talk-4",
       "noaudio": true,
       "rows": [
@@ -472,7 +472,7 @@
             ],
             "! I can ",
             [
-              "run"
+              "kick the shuttlecock"
             ],
             "."
           ]
