@@ -183,17 +183,20 @@
         {
           "en": "Let me clean the desk.",
           "zh": "让我来擦课桌吧。",
-          "key": "let-me-clean-the-desk"
+          "key": "let-me-clean-the-desk",
+          "blank": "clean the desk"
         },
         {
           "en": "Let me clean the floor.",
           "zh": "让我来打扫地板吧。",
-          "key": "let-me-clean-the-floor"
+          "key": "let-me-clean-the-floor",
+          "blank": "clean the floor"
         },
         {
           "en": "Let me put the books back.",
           "zh": "让我把书放回原处吧。",
-          "key": "let-me-put-the-books-back"
+          "key": "let-me-put-the-books-back",
+          "blank": "put the books back"
         }
       ],
       "img": "say-act"
