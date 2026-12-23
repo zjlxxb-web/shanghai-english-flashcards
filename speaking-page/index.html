@@ -93,6 +93,9 @@
     background:#fbfbfd;font-family:var(--en);font-weight:800;font-size:16px}
   .chip .zh{font-family:var(--sans);font-weight:600;font-size:12px;color:var(--ink-soft)}
 
+  .sent-scene{display:flex;justify-content:center;margin:0 0 14px}
+  .sent-scene img{display:block;width:100%;max-width:640px;max-height:360px;object-fit:contain;background:#fff;
+    border:1px solid var(--line);border-radius:14px}
   .sent-list{display:flex;flex-direction:column;gap:10px}
   .sent{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--line);border-radius:13px;background:#fbfbfd}
   .sent .no{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--blue-soft);color:var(--blue);
@@ -167,6 +170,7 @@
     .chips{flex-direction:column;gap:8px}
     .chip{display:flex;width:100%;border-radius:12px;padding:9px 12px;font-size:14px}
     .chip .zh{margin-left:auto;text-align:right;white-space:nowrap}
+    .sent-scene img{max-height:230px}
     .sent{flex-wrap:wrap;row-gap:4px;padding:10px 12px}.sent .en{font-size:15px;white-space:nowrap}
     .sent .zh{flex:1 0 100%;padding-left:88px;margin-top:-2px}
     .chant-box{gap:12px}
@@ -363,6 +367,7 @@
     var set={};
     ["basic","extend","challenge"].forEach(function(t){
       (CUR[t]||[]).forEach(function(p){
+        if(p.img)set[p.img]=1;
         (p.items||[]).forEach(function(it){if(it.img)set[it.img]=1;});
       });
     });
@@ -416,6 +421,7 @@
         }).join("")+'</div></div>';
       }).join("");
     }else if(p.type==="sents"){
+      if(p.img)h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="情景图" decoding="async"></div>';
       h+='<div class="sent-list">'+p.items.map(function(it,i){
         return '<div class="sent"><span class="no">'+(i+1)+'</span>'+spkBtn(it.key)+
           '<span class="en">'+it.en+'</span><span class="zh">'+it.zh+'</span></div>';
@@ -635,7 +641,7 @@
       loading=false;cb();return;
     }
     loading=true;CUR=null;render();
-    fetch("assets/"+u+"/data.json?v=2",{cache:"no-cache"}).then(function(r){
+    fetch("assets/"+u+"/data.json?v=3",{cache:"no-cache"}).then(function(r){
       if(!r.ok)throw 0;return r.json();
     }).then(function(d){
       if(!d||!d.basic||!d.basic.length)throw 0;
