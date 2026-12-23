@@ -400,7 +400,7 @@
       ?function(w){return '<span class="blank filled" data-ans="'+w+'" title="点击隐藏/显示答案">'+w+'</span>';}
       :function(w){return '<span class="uline">'+w+'</span>';};
     var sp=r.spu?mark(r.sp):r.sp;
-    var body=r.parts.map(function(p){return typeof p==="string"?p:mark(p[0]);}).join("");
+    var body=r.parts.map(function(p){return typeof p==="string"?p:mark(p[0]);}).join("").replace(/\n/g,"<br>");
     return '<tr><th>'+sp+':</th><td>'+body+'</td></tr>';
   }
   function talkTableHTML(sc,blank){

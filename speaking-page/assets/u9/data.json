@@ -306,9 +306,9 @@
           ]
         },
         {
-          "sp": "Girl",
+          "sp": "Mum",
           "parts": [
-            "Mum, can you ",
+            "Can you ",
             [
               "find my bag"
             ],
@@ -316,10 +316,14 @@
           ]
         },
         {
-          "sp": "Mum",
+          "sp": "Girl",
           "parts": [
             [
-              "Yes, here it is"
+              "Yes, I can"
+            ],
+            ". ",
+            [
+              "Here it is"
             ],
             "!"
           ]
@@ -337,11 +341,15 @@
             [
               "clean my desk"
             ],
-            ". I can ",
+            ".\nI can ",
             [
               "pack my pencil case"
             ],
-            ". ",
+            ".\nI can ",
+            [
+              "wash my lunch box"
+            ],
+            ".\n",
             [
               "I can do it by myself"
             ],
@@ -351,15 +359,15 @@
         {
           "sp": "B",
           "parts": [
-            "I can ",
+            "Can you …?\n",
             [
-              "wash my lunch box"
+              "Yes, I can"
             ],
-            ". ",
+            ". / ",
             [
-              "I can do it by myself"
+              "No, I can’t"
             ],
-            "!"
+            "."
           ]
         }
       ]
@@ -381,7 +389,6 @@
         {
           "sp": "Girl",
           "parts": [
-            "Oh, I'm sorry. ",
             [
               "No, I can't"
             ],
