@@ -168,7 +168,7 @@
       ]
     },
     {
-      "no": "VI",
+      "no": "V",
       "title": "Ask and answer",
       "zh": "说一说你能为宠物做些什么（点下划线可隐藏答案）",
       "type": "talk",
@@ -181,7 +181,39 @@
           "key": "talk-1",
           "label": "听场景1"
         }
-      ]
+      ],
+      "wordbank": {
+        "title": "Word bank 词库",
+        "groups": [
+          {
+            "tone": "yellow",
+            "words": [
+              "cat",
+              "dog",
+              "hen",
+              "fish"
+            ]
+          },
+          {
+            "tone": "blue",
+            "words": [
+              "house",
+              "ball"
+            ]
+          },
+          {
+            "tone": "pink",
+            "words": [
+              "warm",
+              "cozy",
+              "round",
+              "soft",
+              "clean",
+              "cute"
+            ]
+          }
+        ]
+      }
     }
   ],
   "challenge": [

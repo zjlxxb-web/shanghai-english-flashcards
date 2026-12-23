@@ -213,6 +213,11 @@
           "k": "chant-beat",
           "label": "跟读伴奏"
         }
+      ],
+      "imgs": [
+        "song-dogs",
+        "song-cats",
+        "song-chicks"
       ]
     },
     {

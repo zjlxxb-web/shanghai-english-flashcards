@@ -173,6 +173,17 @@
   .deck-counter{font-family:var(--en);font-size:15px;font-weight:800;color:var(--ink)}
   .deck-hint{color:var(--ink-soft);font-size:11px}
   .say-wrap{display:block;margin-top:14px}
+  .talk-layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start;margin-top:14px}
+  .talk-layout .say-wrap{margin-top:0}
+  .wordbank{background:#fffdf7;border:1px solid var(--line);border-radius:14px;padding:12px 12px 14px}
+  .wordbank .wb-title{font-family:var(--en);font-weight:900;font-size:18px;color:#b07a08;text-align:center;
+    margin:0 0 10px;text-decoration:underline;text-decoration-color:#e2b658;text-underline-offset:4px}
+  .wb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .wb-word{display:flex;align-items:center;justify-content:center;padding:7px 4px;border-radius:12px;
+    border:2px solid #f0d48a;background:#fffaea;font-family:var(--en);font-weight:800;font-size:16px;color:#2a2a2a;
+    white-space:nowrap}
+  .wb-word.blue{border-color:#a5d8e6;background:#e6f7fb}
+  .wb-word.pink{border-color:#f3bcc9;background:#fdeef3}
   .say-box{background:#fffdf6;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
   .say-hd{font-size:12px;font-weight:800;color:var(--ink-soft);display:flex;align-items:center;gap:8px;margin-bottom:8px}
   .say-tip{margin-left:auto;font-weight:700;font-size:11px;color:#a39880}
@@ -218,6 +229,10 @@
     .sent-scene img{max-height:230px}
     .sent-gallery{gap:8px}
     .gallery-card{border-radius:10px}
+    .talk-layout{grid-template-columns:1fr;gap:12px}
+    .wordbank{padding:10px}
+    .wordbank .wb-title{font-size:15px;margin-bottom:8px}
+    .wb-word{font-size:13px;padding:6px 3px;border-radius:10px}
     .sent{flex-wrap:wrap;row-gap:4px;padding:10px 12px}.sent .en{font-size:15px;white-space:nowrap;min-width:0}
     .sent .zh{flex:1 0 100%;padding-left:48px;margin-top:-2px;font-size:11px}
     .chant-box{gap:12px}
@@ -292,7 +307,7 @@
   ];
   var A="assets/u1/audio/", I="assets/u1/img/", AV="?v=46", IV="?v=2";
   var CUR=null, loading=false; // 当前单元数据（u1 内联；其它单元读 assets/uN/data.json）
-  var UNIT_IV={u3:"?v=5",u5:"?v=2",u9:"?v=2",u10:"?v=6"}; // 个别单元图片更新时的版本参数
+  var UNIT_IV={u3:"?v=5",u5:"?v=2",u8:"?v=2",u9:"?v=2",u10:"?v=6"}; // 个别单元图片更新时的版本参数
   function setPaths(u){
     A="assets/"+u+"/audio/"; I="assets/"+u+"/img/";
     if(u==="u1"){AV="?v=46";IV="?v=2";}else{AV="";IV=UNIT_IV[u]||"";}
@@ -526,7 +541,13 @@
         if(m&&lines[+m[1]-1]!==undefined){lineKey[+m[1]]=k;return false;}
         return true;
       });
-      if(p.img)h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="配图" decoding="async"></div>';
+      if(p.imgs&&p.imgs.length){
+        h+='<div class="sent-gallery">'+p.imgs.map(function(im){
+          return '<div class="gallery-card"><img src="'+I+im+'.webp'+IV+'" alt="配图" decoding="async"></div>';
+        }).join("")+'</div>';
+      }else if(p.img){
+        h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="配图" decoding="async"></div>';
+      }
       var limgs=p.lineImgs||[];
       h+='<div class="chant-box"><div class="chant-text">'+lines.map(function(l,i){
         if(!l)return '<br>';
@@ -559,11 +580,24 @@
       (scs.length>1?'<div class="deck-bar"><button type="button" class="deck-nav" data-dir="-1" aria-label="上一个场景">‹</button>'+
         '<div class="deck-center"><div class="deck-counter talk-counter">1 / '+scs.length+'</div>'+
         '<div class="deck-hint">左右滑动切换场景</div></div>'+
-        '<button type="button" class="deck-nav" data-dir="1" aria-label="下一个场景">›</button></div>':'')+
-      '<div class="say-wrap">'+
-        '<div class="say-box"><div class="say-hd">挖空练习<button type="button" class="say-clear talk-toggle">隐藏</button></div>'+
-          '<table class="say-tbl talk-blank"></table></div>'+
-      '</div>';
+        '<button type="button" class="deck-nav" data-dir="1" aria-label="下一个场景">›</button></div>':'');
+      (function(){
+        var sayHTML='<div class="say-wrap">'+
+          '<div class="say-box"><div class="say-hd">挖空练习<button type="button" class="say-clear talk-toggle">隐藏</button></div>'+
+            '<table class="say-tbl talk-blank"></table></div>'+
+        '</div>';
+        if(p.wordbank){
+          h+='<div class="talk-layout">'+sayHTML+'<aside class="wordbank">'+
+            '<div class="wb-title">'+(p.wordbank.title||'Word bank 词库')+'</div>'+
+            '<div class="wb-grid">'+(p.wordbank.groups||[]).map(function(g){
+              return (g.words||[]).map(function(w){
+                return '<span class="wb-word '+(g.tone||'')+'">'+w+'</span>';
+              }).join("");
+            }).join("")+'</div></aside></div>';
+        }else{
+          h+=sayHTML;
+        }
+      })();
     }
     return h+'</section>';
   }
