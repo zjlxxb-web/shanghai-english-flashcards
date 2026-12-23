@@ -1,6 +1,6 @@
 // Service Worker for 沪教英语闪卡
 // 策略：核心资源预缓存；图片等运行时用 stale-while-revalidate
-const CACHE = "shanghai-flashcards-v50";
+const CACHE = "shanghai-flashcards-v51";
 // U1 口语发音（小文件）首次安装即预缓存，保证首次点击秒播
 const AUDIO_VER = "?v=47";
 const AUDIO = ["morning","afternoon","evening","good-morning","good-afternoon","good-evening","hello","fine","goodbye","thank-you","the-first-day","how-are-you","good-evening-dad","good-afternoon-class","im-fine-thank-you"]
@@ -96,7 +96,24 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  // 其他资源：stale-while-revalidate（缓存优先，后台更新）
+  // 图片/音频：缓存优先，不再每次后台重复拉取（URL 带版本号，更新时换版本即可失效）
+  if (/\.(webp|png|jpe?g|gif|svg|mp3|m4a|wav|ogg)$/i.test(url.pathname)) {
+    e.respondWith(
+      caches.match(req).then(cached => {
+        if (cached) return cached;
+        return fetch(req).then(res => {
+          if (res && res.status === 200 && res.type !== "opaque") {
+            const copy = res.clone();
+            caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        });
+      })
+    );
+    return;
+  }
+
+  // 其他资源（CSS/JS 等）：stale-while-revalidate（缓存优先，后台更新）
   e.respondWith(
     caches.match(req).then(cached => {
       const network = fetch(req).then(res => {

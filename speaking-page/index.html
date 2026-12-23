@@ -504,28 +504,65 @@
     });
   }
   var imgWarmed={};
+  /* 提取一个面板会用到的全部图片名（含横向滑动/切换里的图） */
+  function panelImageNames(p){
+    var out=[];
+    if(typeof p.img==="string"&&p.img)out.push(p.img);
+    (p.items||[]).forEach(function(it){if(it&&it.img)out.push(it.img);});
+    (p.imgs||[]).forEach(function(im){
+      if(typeof im==="string"){if(im)out.push(im);}
+      else if(im&&im.img)out.push(im.img);
+    });
+    (p.lineImgs||[]).forEach(function(x){if(typeof x==="string"&&x)out.push(x);});
+    return out;
+  }
+  function warmImgUrl(url){
+    if(imgWarmed[url])return;imgWarmed[url]=1;
+    var im=new Image();im.decoding="async";im.src=url;
+  }
   function warmImages(){
     if(!CUR)return;
     var set={};
     ["basic","extend","challenge"].forEach(function(t){
       (CUR[t]||[]).forEach(function(p){
-        if(typeof p.img==="string")set[p.img]=1;
-        (p.items||[]).forEach(function(it){if(it.img)set[it.img]=1;});
-        (p.imgs||[]).forEach(function(im){if(typeof im==="string")set[im]=1;});
+        panelImageNames(p).forEach(function(n){set[n]=1;});
       });
     });
-    Object.keys(set).forEach(function(n){
-      var url=I+n+".webp"+IV;
-      if(imgWarmed[url])return;imgWarmed[url]=1;
-      var im=new Image();im.decoding="async";im.src=url;
-    });
+    Object.keys(set).forEach(function(n){warmImgUrl(I+n+".webp"+IV);});
   }
   function warmTalkImages(){
     if(!CUR)return;
     (CUR.talk||[]).forEach(function(sc){
-      var url=I+(sc.img||sc.key)+".webp"+IV;
+      warmImgUrl(I+(sc.img||sc.key)+".webp"+IV);
+    });
+  }
+  /* 其它单元基础型图片后台预取（切单元时首屏图片直接命中缓存）；慢网/省流跳过 */
+  var unitImgsPrefetched={};
+  function unitImageNames(d){
+    var set={};
+    ((d&&d.basic)||[]).forEach(function(p){
+      panelImageNames(p).forEach(function(n){if(n)set[n]=1;});
+    });
+    ((d&&d.talk)||[]).forEach(function(sc){
+      var n=sc&&(sc.img||sc.key);
+      if(n)set[n]=1;
+    });
+    return Object.keys(set);
+  }
+  function warmUnitImages(id,d){
+    if(unitImgsPrefetched[id])return;unitImgsPrefetched[id]=1;
+    var conn=navigator.connection;
+    if(conn&&(conn.saveData||/2g/.test(conn.effectiveType||"")||conn.effectiveType==="3g"))return;
+    var base=id==="u1"?"assets/u1/img/":"assets/"+id+"/img/";
+    var ver=id==="u1"?"?v=2":(UNIT_IV[id]||"");
+    unitImageNames(d).forEach(function(n){
+      var url=base+n+".webp"+ver;
+      // 当前单元已经由页面本身加载/预热，跳过避免重复
+      if(id===unit)return;
       if(imgWarmed[url])return;imgWarmed[url]=1;
-      var im=new Image();im.decoding="async";im.src=url;
+      var im=new Image();im.decoding="async";
+      try{im.fetchPriority="low";}catch(e){}
+      im.src=url;
     });
   }
   /* 等首屏关键图片就绪后再做后台预热，避免音频/远处图片抢占首屏带宽 */
@@ -566,7 +603,7 @@
     function step(){
       if(i>=queue.length)return;
       var id=queue[i++];
-      fetchUnitData(id).catch(function(){}).then(function(){idle(step,{timeout:1200});});
+      fetchUnitData(id).then(function(d){warmUnitImages(id,d);}).catch(function(){}).then(function(){idle(step,{timeout:1200});});
     }
     idle(step,{timeout:1200});
   }
@@ -617,7 +654,7 @@
     if(p.type==="frame"){
       if(p.items&&p.items.length){
         h+='<div class="face-grid">'+p.items.map(function(it){
-          return '<div class="pic-card"><img class="pic" src="'+I+it.img+'.webp'+IV+'" alt="'+it.en+'" decoding="async" loading="lazy">'+
+          return '<div class="pic-card"><img class="pic" src="'+I+it.img+'.webp'+IV+'" alt="'+it.en+'" decoding="async">'+
             '<div class="cap">'+spkBtn(it.key)+'<span>'+it.en+'</span></div></div>';
         }).join("")+'</div>';
       }
@@ -632,7 +669,7 @@
         }).join("")+'</table></div></div>';
     }else if(p.type==="pics"){
       h+='<div class="pic-deck" id="picDeck">'+p.items.map(function(it){
-        return '<div class="pic-slide"><div class="pic-card"><img class="pic" src="'+I+it.img+'.webp'+IV+'" alt="'+it.en+'" decoding="async" loading="lazy" data-key="'+it.key+'">'+
+        return '<div class="pic-slide"><div class="pic-card"><img class="pic" src="'+I+it.img+'.webp'+IV+'" alt="'+it.en+'" decoding="async" data-key="'+it.key+'">'+
           '<div class="cap">'+spkBtn(it.key)+'<span>'+it.en+'</span></div></div></div>';
       }).join("")+'</div>'+
       (p.items.length>1?'<div class="deck-bar pic-bar"><button type="button" class="deck-nav" data-dir="-1" aria-label="上一张">‹</button>'+
@@ -642,11 +679,11 @@
     }else if(p.type==="chips"){
       if(p.imgs&&p.imgs.length>1){
         h+=galleryDeck(p.imgs.map(function(im){
-          return '<div class="gallery-slide"><div class="scene-card"><img src="'+I+im.img+'.webp'+IV+'" alt="场景图" decoding="async" loading="lazy"><div class="scene-cap">'+im.text+'</div></div></div>';
+          return '<div class="gallery-slide"><div class="scene-card"><img src="'+I+im.img+'.webp'+IV+'" alt="场景图" decoding="async"><div class="scene-cap">'+im.text+'</div></div></div>';
         }).join(""),p.imgs.length);
       }else if(p.imgs&&p.imgs.length){
         h+='<div class="scene-grid">'+p.imgs.map(function(im){
-          return '<div class="scene-card"><img src="'+I+im.img+'.webp'+IV+'" alt="场景图" decoding="async" loading="lazy"><div class="scene-cap">'+im.text+'</div></div>';
+          return '<div class="scene-card"><img src="'+I+im.img+'.webp'+IV+'" alt="场景图" decoding="async"><div class="scene-cap">'+im.text+'</div></div>';
         }).join("")+'</div>';
       }
       var groups=p.groups?p.groups:[{name:"",items:p.items}];
@@ -657,7 +694,7 @@
         }).join("")+'</div></div>';
       }).join("");
     }else if(p.type==="fill"){
-      if(p.img)h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="情景图" decoding="async" loading="lazy"></div>';
+      if(p.img)h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="情景图" decoding="async"></div>';
       var fAns=p.underline
         ?'<span class="ans-ul">'+p.answer+'</span>'
         :'<span class="blank'+(p.show?' filled':'')+'" data-ans="'+p.answer+'" title="点击隐藏/显示答案">'+p.answer+'</span>';
@@ -666,7 +703,7 @@
     }else if(p.type==="steps"){
       h+='<div class="steps-deck">'+p.items.map(function(it){
         return '<div class="step-slide"><div class="step-card">'+
-          (it.img?'<div class="step-pic"><img src="'+I+it.img+'.webp'+IV+'" alt="" decoding="async" loading="lazy"></div>':'')+
+          (it.img?'<div class="step-pic"><img src="'+I+it.img+'.webp'+IV+'" alt="" decoding="async"></div>':'')+
           '<div class="step-info">'+
             (it.tag?'<div class="step-tag">'+it.tag+'</div>':'')+
             (it.heading?'<div class="step-head">'+it.heading+'</div>':'')+
@@ -682,10 +719,10 @@
     }else if(p.type==="sents"){
       if(p.imgs&&p.imgs.length){
         h+='<div class="sent-gallery">'+p.imgs.map(function(im){
-          return '<div class="gallery-card"><img src="'+I+im+'.webp'+IV+'" alt="场景图" decoding="async" loading="lazy"></div>';
+          return '<div class="gallery-card"><img src="'+I+im+'.webp'+IV+'" alt="场景图" decoding="async"></div>';
         }).join("")+'</div>';
       }else if(p.img){
-        h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="情景图" decoding="async" loading="lazy"></div>';
+        h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="情景图" decoding="async"></div>';
       }
       h+='<div class="sent-list">'+p.items.map(function(it,i){
         var en=it.en;
@@ -706,7 +743,7 @@
       if(p.imgs&&p.imgs.length>1){
         h+=galleryDeck(p.imgs.map(function(im){
           var ns=p.names&&p.names[im]||[];
-          return '<div class="gallery-slide"><div class="gallery-card"><img src="'+I+im+'.webp'+IV+'" alt="配图" decoding="async" loading="lazy">'+
+          return '<div class="gallery-slide"><div class="gallery-card"><img src="'+I+im+'.webp'+IV+'" alt="配图" decoding="async">'+
             (ns.length?'<div class="name-layer">'+ns.map(function(n){
               return '<span class="pet-name" style="left:'+n.x+'%;top:'+n.y+'%">'+n.t+'</span>';
             }).join("")+'</div>':'')+'</div></div>';
@@ -714,20 +751,20 @@
       }else if(p.imgs&&p.imgs.length){
         h+='<div class="sent-gallery'+(p.names?' named':'')+'">'+p.imgs.map(function(im){
           var ns=p.names&&p.names[im]||[];
-          return '<div class="gallery-card"><img src="'+I+im+'.webp'+IV+'" alt="配图" decoding="async" loading="lazy">'+
+          return '<div class="gallery-card"><img src="'+I+im+'.webp'+IV+'" alt="配图" decoding="async">'+
             (ns.length?'<div class="name-layer">'+ns.map(function(n){
               return '<span class="pet-name" style="left:'+n.x+'%;top:'+n.y+'%">'+n.t+'</span>';
             }).join("")+'</div>':'')+'</div>';
         }).join("")+'</div>';
       }else if(p.img){
-        h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="配图" decoding="async" loading="lazy"></div>';
+        h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="配图" decoding="async"></div>';
       }
       var limgs=p.lineImgs||[];
       h+='<div class="chant-box"><div class="chant-text">'+lines.map(function(l,i){
         if(!l)return '<br>';
         var lk=lineKey[i+1], li=limgs[i];
         var cls='chant-row'+(lk?' chant-line':'')+(li?' has-logo':'')+(i===0&&p.titleFirst?' chant-title':'');
-        return '<div class="'+cls+'">'+(lk?spkBtn(lk.k):'')+'<span>'+l+'</span>'+(li?'<img class="chant-logo" src="'+I+li+'.webp'+IV+'" alt="" decoding="async" loading="lazy">':'')+'</div>';
+        return '<div class="'+cls+'">'+(lk?spkBtn(lk.k):'')+'<span>'+l+'</span>'+(li?'<img class="chant-logo" src="'+I+li+'.webp'+IV+'" alt="" decoding="async">':'')+'</div>';
       }).join("")+'</div>'+
         (side.length?'<div class="chant-side">'+side.map(function(k){
           return '<button class="speak big chant-btn" data-key="'+k.k+'">'+SPK+'<span>'+k.label+'</span></button>';
@@ -736,7 +773,7 @@
       h+='<div class="choice-wrap"><div class="choice-opts">'+(p.groups||[]).map(function(g){
         return g.items.map(function(t){return '<div class="choice-item '+(g.tone||'')+'">'+t+'</div>';}).join("");
       }).join("")+'</div><div class="choice-main">'+
-        (p.img?'<img class="choice-img" src="'+I+p.img+'.webp'+IV+'" alt="配图" decoding="async" loading="lazy">':'')+
+        (p.img?'<img class="choice-img" src="'+I+p.img+'.webp'+IV+'" alt="配图" decoding="async">':'')+
         (p.frame&&p.frame.length?'<div class="choice-frame">'+p.frame.map(function(l){return '<div class="frame-line">'+l+'</div>';}).join("")+'</div>':'')+
       '</div></div>';
     }else if(p.type==="talk"){
