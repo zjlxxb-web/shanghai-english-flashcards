@@ -641,7 +641,7 @@
       loading=false;cb();return;
     }
     loading=true;CUR=null;render();
-    fetch("assets/"+u+"/data.json?v=3",{cache:"no-cache"}).then(function(r){
+    fetch("assets/"+u+"/data.json?v=4",{cache:"no-cache"}).then(function(r){
       if(!r.ok)throw 0;return r.json();
     }).then(function(d){
       if(!d||!d.basic||!d.basic.length)throw 0;
