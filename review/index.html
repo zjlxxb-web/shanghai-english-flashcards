@@ -189,6 +189,19 @@
   /* ---------- Word cards (phonics style) ---------- */
   .words .grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
 
+  /* 多张视图：视口外卡片跳过布局/绘制，切单元或滚动时不再一次渲染几十张卡
+     占位高度按各宽度下实测值估算，减少滚动条/锚点跳转偏差 */
+  .words .grid > .word-card,
+  .phrases .grid > .card,
+  .sentences .grid > .card {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 500px;
+  }
+  .phrases .grid > .card { contain-intrinsic-block-size: auto 460px; }
+  .sentences .grid > .card { contain-intrinsic-block-size: auto 200px; }
+
+
+
   .word-card {
     background: #fff;
     border: 1px solid #dfded7;
@@ -313,7 +326,6 @@
     overflow: hidden;
     box-shadow: var(--shadow);
     transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-    content-visibility: auto; contain-intrinsic-size: auto 360px;
   }
 
   .card:hover {
@@ -479,6 +491,9 @@
     .word-panel-top { flex-direction: column; align-items: stretch; gap: 8px; }
     .word-meta .en { overflow-wrap: break-word; }
     .sentences .card { grid-template-columns: 1fr; }
+    .words .grid > .word-card { contain-intrinsic-block-size: auto 410px; }
+    .phrases .grid > .card { contain-intrinsic-block-size: auto 335px; }
+    .sentences .grid > .card { contain-intrinsic-block-size: auto 350px; }
     .sentences .pic { aspect-ratio: 1 / 1; height: auto; min-height: 0; }
     .sentences .body { padding: 12px 14px; }
     .word-actions button, .actions button { min-height: 40px; }
@@ -1260,9 +1275,24 @@
 
   document.getElementById("groupNav").addEventListener("click", function (e) {
     var link = e.target.closest("a[data-group]");
-    if (link && view === "single") {
+    if (!link) return;
+    if (view === "single") {
       e.preventDefault();
       goTo(groupStart[link.dataset.group] || 0, true);
+      return;
+    }
+    if (view === "grid") {
+      var target = document.getElementById(link.dataset.group);
+      if (!target) return;
+      e.preventDefault();
+      /* 卡片为 content-visibility 延迟渲染，锚点落地后布局尺寸会修正，稳定后再对齐一次 */
+      target.scrollIntoView({ block: "start" });
+      var align = function () {
+        var top = target.getBoundingClientRect().top;
+        if (top < -4 || top > 14) target.scrollIntoView({ block: "start" });
+      };
+      requestAnimationFrame(function () { requestAnimationFrame(align); });
+      setTimeout(align, 200);
     }
   });
 
