@@ -447,7 +447,9 @@
       flex-wrap: wrap; width: 100%; gap: 8px 6px;
       justify-content: flex-start;
     }
-    nav .group-nav { flex-wrap: wrap; gap: 6px; }
+    /* 一、二、三 保持同一行，不跨行 */
+    nav .group-nav { flex-wrap: nowrap; gap: 6px; }
+    nav .group-nav a { white-space: nowrap; }
     /* 工具行放不下时换行，而不是被屏幕右缘裁掉 */
     nav .nav-tools {
       width: 100%; margin-left: 0; flex-wrap: wrap;
