@@ -179,7 +179,7 @@
       "title": "Read the chant",
       "zh": "大声朗读下列儿歌，点音符跟着节拍读一读",
       "type": "chant",
-      "lines": "I can pack my pencil case.\nI can pack my schoolbag.\nI can wash my spoon.\nI can wash my lunch box.\nI can do it by myself!",
+      "lines": "Do it by myself\nI can pack my pencil case.\nI can pack my schoolbag.\nI can wash my spoon.\nI can wash my lunch box.\nI can do it by myself!",
       "keys": [
         {
           "k": "chant",
@@ -194,31 +194,39 @@
     {
       "no": "V",
       "title": "Make a new chant",
-      "zh": "先听示例，再选一个场景，用 I can … I can … I can … I can do it by myself! 编首新儿歌",
+      "zh": "先听示例，再选一个场景，用 I can … I can … I can … I can do it by myself! 编首新儿歌（点下划线可隐藏答案）",
       "type": "sents",
       "items": [
         {
           "en": "I can clean the desk.",
           "zh": "我能擦课桌。",
-          "key": "i-can-clean-the-desk"
+          "key": "i-can-clean-the-desk",
+          "blank": "clean the desk"
         },
         {
           "en": "I can pack my schoolbag.",
           "zh": "我能整理我的书包。",
-          "key": "i-can-pack-my-schoolbag"
+          "key": "i-can-pack-my-schoolbag",
+          "blank": "pack my schoolbag"
         },
         {
           "en": "I can put the books back.",
           "zh": "我能把书放回原处。",
-          "key": "i-can-put-the-books-back"
+          "key": "i-can-put-the-books-back",
+          "blank": "put the books back"
         },
         {
           "en": "I can do it by myself!",
           "zh": "我能自己做到！",
-          "key": "i-can-do-it-by-myself-2"
+          "key": "i-can-do-it-by-myself-2",
+          "blank": "do it by myself"
         }
       ],
-      "img": "make-chant"
+      "imgs": [
+        "make-chant-1",
+        "make-chant-2",
+        "make-chant-3"
+      ]
     },
     {
       "no": "VII",

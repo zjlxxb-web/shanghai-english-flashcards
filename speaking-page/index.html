@@ -96,6 +96,9 @@
   .sent-scene{display:flex;justify-content:center;margin:0 0 14px}
   .sent-scene img{display:block;width:100%;max-width:640px;max-height:360px;object-fit:contain;background:#fff;
     border:1px solid var(--line);border-radius:14px}
+  .sent-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px;align-items:start}
+  .gallery-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+  .gallery-card img{display:block;width:100%;height:auto;object-fit:contain}
   .sent-list{display:flex;flex-direction:column;gap:10px}
   .sent{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--line);border-radius:13px;background:#fbfbfd}
   .sent .no{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--blue-soft);color:var(--blue);
@@ -213,6 +216,8 @@
     .chip{display:flex;width:100%;border-radius:12px;padding:9px 12px;font-size:14px}
     .chip .zh{margin-left:auto;text-align:right;white-space:nowrap}
     .sent-scene img{max-height:230px}
+    .sent-gallery{gap:8px}
+    .gallery-card{border-radius:10px}
     .sent{flex-wrap:wrap;row-gap:4px;padding:10px 12px}.sent .en{font-size:15px;white-space:nowrap;min-width:0}
     .sent .zh{flex:1 0 100%;padding-left:48px;margin-top:-2px;font-size:11px}
     .chant-box{gap:12px}
@@ -287,7 +292,7 @@
   ];
   var A="assets/u1/audio/", I="assets/u1/img/", AV="?v=46", IV="?v=2";
   var CUR=null, loading=false; // 当前单元数据（u1 内联；其它单元读 assets/uN/data.json）
-  var UNIT_IV={u3:"?v=5",u5:"?v=2",u10:"?v=6"}; // 个别单元图片更新时的版本参数
+  var UNIT_IV={u3:"?v=5",u5:"?v=2",u9:"?v=2",u10:"?v=6"}; // 个别单元图片更新时的版本参数
   function setPaths(u){
     A="assets/"+u+"/audio/"; I="assets/"+u+"/img/";
     if(u==="u1"){AV="?v=46";IV="?v=2";}else{AV="";IV=UNIT_IV[u]||"";}
@@ -498,10 +503,21 @@
         '</div>';
       }).join("")+'</div>';
     }else if(p.type==="sents"){
-      if(p.img)h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="情景图" decoding="async"></div>';
+      if(p.imgs&&p.imgs.length){
+        h+='<div class="sent-gallery">'+p.imgs.map(function(im){
+          return '<div class="gallery-card"><img src="'+I+im+'.webp'+IV+'" alt="场景图" decoding="async"></div>';
+        }).join("")+'</div>';
+      }else if(p.img){
+        h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="情景图" decoding="async"></div>';
+      }
       h+='<div class="sent-list">'+p.items.map(function(it,i){
+        var en=it.en;
+        if(it.blank){
+          var bi=it.en.indexOf(it.blank);
+          if(bi>=0)en=it.en.slice(0,bi)+'<span class="blank filled" data-ans="'+it.blank+'" title="点击隐藏/显示答案">'+it.blank+'</span>'+it.en.slice(bi+it.blank.length);
+        }
         return '<div class="sent">'+spkBtn(it.key)+
-          '<span class="en">'+it.en+'</span><span class="zh">'+it.zh+'</span></div>';
+          '<span class="en">'+en+'</span><span class="zh">'+it.zh+'</span></div>';
       }).join("")+'</div>';
     }else if(p.type==="chant"){
       var lines=p.lines.split("\n"), lineKey={};
