@@ -113,9 +113,16 @@
     padding:13px 20px;border-radius:15px;font-family:var(--sans);font-size:16px;font-weight:800;color:var(--blue);white-space:nowrap}
   .chant-side .chant-btn svg{width:24px;height:24px;flex:0 0 auto}
   .chant-line{display:flex;align-items:center;gap:10px}
+  .chant-row{display:flex;align-items:center;gap:10px}
   .chant-line>span{flex:1;min-width:0}
   .chant-line .speak{width:32px;height:32px;flex:0 0 auto}
   .chant-line .speak svg{width:16px;height:16px}
+  .chant-row>.chant-logo{height:28px;width:auto;max-width:56px;object-fit:contain;flex:0 0 auto}
+  /* 看图挖空（Look and say） */
+  .fill-box{display:flex;align-items:center;justify-content:center;gap:14px;background:#fff8f0;border:2px solid #ffcf9e;
+    border-radius:18px;padding:16px 20px;max-width:640px;margin:0 auto}
+  .fill-en{font-family:var(--en);font-weight:900;font-size:24px;color:#1d2b4f;line-height:1.4}
+  .fill-en .blank{min-width:96px;font-size:24px;border-bottom-width:3px}
   /* 选一选，说一说（Try to say 表达） */
   .choice-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:stretch}
   .choice-opts{display:flex;flex-direction:column;gap:10px;justify-content:center}
@@ -209,6 +216,10 @@
     .chant-box{gap:12px}
     .chant-text{flex:1 0 100%;min-width:0;width:100%;font-size:16px;padding:14px}
     .chant-side{width:100%;flex-direction:row;justify-content:center;flex-wrap:wrap;gap:10px}
+    .chant-row>.chant-logo{height:24px;max-width:46px}
+    .fill-box{gap:10px;padding:12px 14px}
+    .fill-en{font-size:20px}
+    .fill-en .blank{min-width:72px;font-size:20px}
     .choice-wrap{grid-template-columns:1fr;gap:12px}
     .choice-item{font-size:15px;padding:9px 12px;border-width:2px}
     .choice-img{max-height:130px}
@@ -274,7 +285,7 @@
   ];
   var A="assets/u1/audio/", I="assets/u1/img/", AV="?v=46", IV="?v=2";
   var CUR=null, loading=false; // 当前单元数据（u1 内联；其它单元读 assets/uN/data.json）
-  var UNIT_IV={u3:"?v=5",u5:"?v=2"}; // 个别单元图片更新时的版本参数
+  var UNIT_IV={u3:"?v=5",u5:"?v=2",u10:"?v=2"}; // 个别单元图片更新时的版本参数
   function setPaths(u){
     A="assets/"+u+"/audio/"; I="assets/"+u+"/img/";
     if(u==="u1"){AV="?v=46";IV="?v=2";}else{AV="";IV=UNIT_IV[u]||"";}
@@ -387,10 +398,10 @@
     if(!CUR)return [];
     (tierIds||["basic","extend","challenge"]).forEach(function(tid){
       (CUR[tid]||[]).forEach(function(p){
-        (p.items||[]).forEach(function(it){if(it.key)keys[it.key]=1;});
+        (p.items||[]).forEach(function(it){if(it.key&&p.type!=="talk")keys[it.key]=1;});
         (p.groups||[]).forEach(function(g){(g.items||[]).forEach(function(it){if(it.key)keys[it.key]=1;});});
         (p.keys||[]).forEach(function(k){if(k.k)keys[k.k]=1;});
-        if(p.type==="talk"){(CUR.talk||[]).forEach(function(sc){if(sc.key)keys[sc.key]=1;});}
+        if(p.type==="talk"){(CUR.talk||[]).forEach(function(sc){if(sc.key&&!sc.noaudio)keys[sc.key]=1;});}
       });
     });
     return Object.keys(keys);
@@ -419,7 +430,7 @@
   }
   function warmTalkImages(){
     if(!CUR)return;
-    (CUR.talk||[]).forEach(function(sc){var im=new Image();im.src=I+sc.key+".webp"+IV;});
+    (CUR.talk||[]).forEach(function(sc){var im=new Image();im.src=I+(sc.img||sc.key)+".webp"+IV;});
   }
   function scheduleWarm(){
     if(!CUR)return;
@@ -450,10 +461,10 @@
         return '<div class="pic-slide"><div class="pic-card"><img class="pic" src="'+I+it.img+'.webp'+IV+'" alt="'+it.en+'" decoding="async" data-key="'+it.key+'">'+
           '<div class="cap">'+spkBtn(it.key)+'<span>'+it.en+'</span></div></div></div>';
       }).join("")+'</div>'+
-      '<div class="deck-bar pic-bar"><button type="button" class="deck-nav" data-dir="-1" aria-label="上一张">‹</button>'+
+      (p.items.length>1?'<div class="deck-bar pic-bar"><button type="button" class="deck-nav" data-dir="-1" aria-label="上一张">‹</button>'+
       '<div class="deck-center"><div class="deck-counter" id="picCounter">1 / '+p.items.length+'</div>'+
       '<div class="deck-hint">左右滑动切换图片</div></div>'+
-      '<button type="button" class="deck-nav" data-dir="1" aria-label="下一张">›</button></div>';
+      '<button type="button" class="deck-nav" data-dir="1" aria-label="下一张">›</button></div>':'');
     }else if(p.type==="chips"){
       if(p.imgs&&p.imgs.length){
         h+='<div class="scene-grid">'+p.imgs.map(function(im){
@@ -467,6 +478,10 @@
           return '<span class="chip">'+spkBtn(it.key)+'<span>'+it.en+'</span><span class="zh">'+it.zh+'</span></span>';
         }).join("")+'</div></div>';
       }).join("");
+    }else if(p.type==="fill"){
+      if(p.img)h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="情景图" decoding="async"></div>';
+      h+='<div class="fill-box">'+spkBtn(p.key)+
+        '<span class="fill-en">'+(p.before||'')+'<span class="blank'+(p.show?' filled':'')+'" data-ans="'+p.answer+'" title="点击隐藏/显示答案">'+p.answer+'</span>'+(p.after||'')+'</span></div>';
     }else if(p.type==="steps"){
       h+='<div class="steps-grid">'+p.items.map(function(it){
         return '<div class="step-card">'+
@@ -491,10 +506,12 @@
         return true;
       });
       if(p.img)h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="配图" decoding="async"></div>';
+      var limgs=p.lineImgs||[];
       h+='<div class="chant-box"><div class="chant-text">'+lines.map(function(l,i){
         if(!l)return '<br>';
-        var lk=lineKey[i+1];
-        return '<div'+(lk?' class="chant-line"':'')+'>'+(lk?spkBtn(lk.k):'')+'<span>'+l+'</span></div>';
+        var lk=lineKey[i+1], li=limgs[i];
+        var cls='chant-row'+(lk?' chant-line':'')+(li?' has-logo':'');
+        return '<div class="'+cls+'">'+(lk?spkBtn(lk.k):'')+'<span>'+l+'</span>'+(li?'<img class="chant-logo" src="'+I+li+'.webp'+IV+'" alt="" decoding="async">':'')+'</div>';
       }).join("")+'</div>'+
         (side.length?'<div class="chant-side">'+side.map(function(k){
           return '<button class="speak big chant-btn" data-key="'+k.k+'">'+SPK+'<span>'+k.label+'</span></button>';
@@ -515,13 +532,13 @@
       }
       h+='<div class="talk-deck" data-scenes="'+scs.map(function(sc){return sc.key;}).join(",")+'">'+scs.map(function(sc,i){
         return '<div class="talk-slide" data-scene="'+i+'"><div class="talk-card">'+
-          '<img src="'+I+sc.key+'.webp'+IV+'" alt="'+sc.label+'" decoding="async" fetchpriority="high">'+
-          '<div class="playrow">'+spkBtn(sc.key)+'<span>场景'+(i+1)+' · '+sc.label+'</span></div></div></div>';
+          '<img src="'+I+(sc.img||sc.key)+'.webp'+IV+'" alt="'+sc.label+'" decoding="async" fetchpriority="high">'+
+          '<div class="playrow">'+(sc.noaudio?'':spkBtn(sc.aud||sc.key))+'<span>场景'+(i+1)+' · '+sc.label+'</span></div></div></div>';
       }).join("")+'</div>'+
-      '<div class="deck-bar"><button type="button" class="deck-nav" data-dir="-1" aria-label="上一个场景">‹</button>'+
+      (scs.length>1?'<div class="deck-bar"><button type="button" class="deck-nav" data-dir="-1" aria-label="上一个场景">‹</button>'+
         '<div class="deck-center"><div class="deck-counter talk-counter">1 / '+scs.length+'</div>'+
         '<div class="deck-hint">左右滑动切换场景</div></div>'+
-        '<button type="button" class="deck-nav" data-dir="1" aria-label="下一个场景">›</button></div>'+
+        '<button type="button" class="deck-nav" data-dir="1" aria-label="下一个场景">›</button></div>':'')+
       '<div class="say-wrap">'+
         '<div class="say-box"><div class="say-hd">挖空练习<button type="button" class="say-clear talk-toggle">隐藏</button></div>'+
           '<table class="say-tbl talk-blank"></table></div>'+
@@ -666,8 +683,8 @@
       var sc=scenes[i];
       blank.innerHTML=talkTableHTML(sc,true);
       syncToggle();
-      counter.textContent=(i+1)+" / "+scenes.length+" · "+sc.label;
-      navs[0].disabled=(i===0);navs[1].disabled=(i===scenes.length-1);
+      if(counter)counter.textContent=(i+1)+" / "+scenes.length+" · "+sc.label;
+      if(navs.length){navs[0].disabled=(i===0);navs[1].disabled=(i===scenes.length-1);}
       if(scroll){
         var left=slideLeft(i);
         try{deck.scrollTo({left:left,behavior:"smooth"});}catch(e){deck.scrollLeft=left;}

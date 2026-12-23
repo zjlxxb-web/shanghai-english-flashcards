@@ -191,9 +191,7 @@
           "key": "it-can-walk"
         }
       ]
-    }
-  ],
-  "extend": [
+    },
     {
       "no": "IV",
       "title": "Read the chant",
@@ -209,25 +207,34 @@
           "k": "chant-beat",
           "label": "跟读伴奏"
         }
+      ],
+      "lineImgs": [
+        "chant-pencil",
+        "chant-duck",
+        "chant-ear",
+        "chant-flag",
+        "chant-key",
+        "chant-whistle",
+        ""
       ]
-    },
+    }
+  ],
+  "extend": [
     {
       "no": "V",
       "title": "Look and say",
-      "zh": "观察图片，你能找到哪些数字呢？",
-      "type": "pics",
-      "items": [
-        {
-          "img": "look-numbers",
-          "en": "I can see one.",
-          "key": "i-can-see-one-2"
-        }
-      ]
+      "zh": "观察图片，你能找到哪些数字呢？点横线显示答案",
+      "type": "fill",
+      "img": "look-numbers",
+      "key": "i-can-see-one-2",
+      "before": "I can see ",
+      "answer": "one",
+      "after": "."
     },
     {
       "no": "VI",
       "title": "Say and act",
-      "zh": "你能帮助 Minmin 一起整理书包吗？两人一组演一演（左右滑动切换场景，点下划线可隐藏答案）",
+      "zh": "你能帮助 Minmin 一起整理书包吗？两人一组演一演（点下划线可隐藏答案）",
       "type": "talk",
       "scenes": [
         "talk-1"
@@ -245,17 +252,29 @@
     {
       "no": "VII",
       "title": "Try to say",
-      "zh": "申申可以和同伴一起做什么运动项目呢？数一数，说一说，演一演（左右滑动切换场景，点下划线可隐藏答案）",
+      "zh": "申申可以和同伴一起做什么运动项目呢？数一数，说一说，演一演（点下划线可隐藏答案）",
       "type": "talk",
       "items": [
         {
           "img": "talk-2",
           "key": "talk-2",
-          "label": "听场景1"
+          "label": "听场景"
+        },
+        {
+          "img": "talk-3",
+          "key": "talk-3",
+          "label": "听场景"
+        },
+        {
+          "img": "talk-4",
+          "key": "talk-4",
+          "label": "听场景"
         }
       ],
       "scenes": [
-        "talk-2"
+        "talk-2",
+        "talk-3",
+        "talk-4"
       ]
     }
   ],
@@ -342,6 +361,130 @@
               "One, two, three"
             ],
             ". ",
+            [
+              "Well done"
+            ],
+            "! ",
+            [
+              "Let me try"
+            ],
+            "!"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "talk-3",
+      "label": "转呼啦圈",
+      "img": "talk-3",
+      "noaudio": true,
+      "rows": [
+        {
+          "sp": "Shenshen",
+          "parts": [
+            [
+              "Come and play"
+            ],
+            ". It's ",
+            [
+              "fun"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "Lily",
+          "spu": 1,
+          "parts": [
+            [
+              "OK"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "Shenshen",
+          "parts": [
+            [
+              "Look"
+            ],
+            "! I can ",
+            [
+              "play the hula hoop"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "Lily",
+          "spu": 1,
+          "parts": [
+            [
+              "One, two, three"
+            ],
+            "... ",
+            [
+              "Well done"
+            ],
+            "! ",
+            [
+              "Let me try"
+            ],
+            "!"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "talk-4",
+      "label": "跑步",
+      "img": "talk-4",
+      "noaudio": true,
+      "rows": [
+        {
+          "sp": "Shenshen",
+          "parts": [
+            [
+              "Come and play"
+            ],
+            ". It's ",
+            [
+              "fun"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "Lily",
+          "spu": 1,
+          "parts": [
+            [
+              "OK"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "Shenshen",
+          "parts": [
+            [
+              "Look"
+            ],
+            "! I can ",
+            [
+              "run"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "Lily",
+          "spu": 1,
+          "parts": [
+            [
+              "One, two, three"
+            ],
+            "... ",
             [
               "Well done"
             ],
