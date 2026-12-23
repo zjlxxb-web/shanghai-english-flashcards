@@ -146,10 +146,15 @@
   .scene-card img{display:block;width:100%;height:clamp(110px,17vw,200px);object-fit:contain;background:#fff}
   .scene-cap{padding:7px 10px;font-family:var(--en);font-weight:800;font-size:14px;color:var(--blue);text-align:center;background:#fbfbfd;border-top:1px solid var(--line)}
   /* 三步表达（Think and say） */
-  .steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  .step-card{border:1px solid var(--line);border-radius:16px;background:#fbfbfd;padding:14px;display:flex;flex-direction:column;gap:8px}
-  .step-pic{border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line)}
-  .step-pic img{display:block;width:100%;height:150px;object-fit:contain;background:#fff}
+  .steps-deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;padding:2px 0 6px;overscroll-behavior-x:contain}
+  .steps-deck::-webkit-scrollbar{display:none}
+  .step-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;justify-content:center}
+  .step-card{width:100%;max-width:760px;border:1px solid var(--line);border-radius:18px;background:#fbfbfd;padding:18px;
+    display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:stretch}
+  .step-pic{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+  .step-pic img{display:block;width:100%;height:100%;min-height:220px;max-height:320px;object-fit:contain;background:#fff}
+  .step-info{display:flex;flex-direction:column;gap:10px;min-width:0}
   .step-tag{align-self:flex-start;padding:3px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:900;letter-spacing:.3px}
   .step-head{font-family:var(--en);font-weight:900;font-size:16px;color:#1d2b4f}
   .step-lines{font-family:var(--en);font-weight:800;font-size:15px;line-height:1.6;color:var(--ink)}
@@ -251,8 +256,9 @@
     .choice-frame{font-size:15px;padding:12px 14px}
     .scene-grid{grid-template-columns:1fr;gap:8px}
     .scene-card img{height:150px}
-    .steps-grid{grid-template-columns:1fr;gap:10px}
-    .step-pic img{height:160px}
+    .steps-deck{gap:10px}
+    .step-card{grid-template-columns:1fr;gap:10px;padding:14px}
+    .step-pic img{height:160px;min-height:0;max-height:190px}
     .chant-side .lbl{flex:1 0 100%}
     .talk-deck{gap:10px}
     .talk-card img{height:200px}
@@ -511,15 +517,21 @@
       h+='<div class="fill-box">'+spkBtn(p.key)+
         '<span class="fill-en">'+(p.before||'')+fAns+(p.after||'')+'</span></div>';
     }else if(p.type==="steps"){
-      h+='<div class="steps-grid">'+p.items.map(function(it){
-        return '<div class="step-card">'+
+      h+='<div class="steps-deck">'+p.items.map(function(it){
+        return '<div class="step-slide"><div class="step-card">'+
           (it.img?'<div class="step-pic"><img src="'+I+it.img+'.webp'+IV+'" alt="" decoding="async"></div>':'')+
-          (it.tag?'<div class="step-tag">'+it.tag+'</div>':'')+
-          (it.heading?'<div class="step-head">'+it.heading+'</div>':'')+
-          (it.lines&&it.lines.length?'<div class="step-lines">'+it.lines.map(function(l){return '<div>'+l+'</div>';}).join("")+'</div>':'')+
-          (it.words?'<div class="step-words"><b>Word bank 词库</b><span>'+it.words+'</span></div>':'')+
-        '</div>';
-      }).join("")+'</div>';
+          '<div class="step-info">'+
+            (it.tag?'<div class="step-tag">'+it.tag+'</div>':'')+
+            (it.heading?'<div class="step-head">'+it.heading+'</div>':'')+
+            (it.lines&&it.lines.length?'<div class="step-lines">'+it.lines.map(function(l){return '<div>'+l+'</div>';}).join("")+'</div>':'')+
+            (it.words?'<div class="step-words"><b>Word bank 词库</b><span>'+it.words+'</span></div>':'')+
+          '</div>'+
+        '</div></div>';
+      }).join("")+'</div>'+
+      '<div class="deck-bar step-bar"><button type="button" class="deck-nav" data-dir="-1" aria-label="上一步">‹</button>'+
+        '<div class="deck-center"><div class="deck-counter step-counter">1 / '+p.items.length+'</div>'+
+        '<div class="deck-hint">左右滑动切换步骤</div></div>'+
+        '<button type="button" class="deck-nav" data-dir="1" aria-label="下一步">›</button></div>';
     }else if(p.type==="sents"){
       if(p.imgs&&p.imgs.length){
         h+='<div class="sent-gallery">'+p.imgs.map(function(im){
@@ -632,6 +644,7 @@
     bindSpeak(wrap);
     wrap.querySelectorAll(".talk-deck").forEach(bindTalk);
     bindPics(wrap);
+    wrap.querySelectorAll(".steps-deck").forEach(function(dk){bindSteps(dk.closest?dk.closest(".panel"):wrap);});
     fitSentText(wrap);
   }
   // 长句子在窄屏自动略缩字号，保证“喇叭 + 英文”同一行、英文不换行
@@ -686,6 +699,48 @@
         if(w&&Math.abs(w-lastW)>1){lastW=w;deck.scrollLeft=slideLeft(cur);}
       });
       window.__picRO.observe(deck);
+    }
+    navs.forEach(function(btn){
+      btn.addEventListener("click",function(){fill(cur+parseInt(btn.dataset.dir,10),true);});
+    });
+    deck.addEventListener("scroll",function(){
+      clearTimeout(st);
+      st=setTimeout(function(){var i=nearest();if(i!==cur)fill(i,false);},100);
+    },{passive:true});
+    fill(0,false);
+  }
+  function bindSteps(scope){
+    var deck=scope.querySelector(".steps-deck");
+    if(!deck)return;
+    var slides=deck.querySelectorAll(".step-slide");
+    var total=slides.length;
+    if(!total)return;
+    var counter=scope.querySelector(".step-counter");
+    var bar=deck.nextElementSibling;
+    var navs=bar&&bar.classList.contains("step-bar")?bar.querySelectorAll(".deck-nav"):[];
+    var base=slides[0].offsetLeft;
+    var cur=0,st=null,lastW=deck.clientWidth;
+    function slideLeft(i){return slides[i].offsetLeft-base;}
+    function nearest(){
+      var sl=deck.scrollLeft,best=0,bd=1e9;
+      for(var j=0;j<total;j++){var d=Math.abs(slideLeft(j)-sl);if(d<bd){bd=d;best=j;}}
+      return best;
+    }
+    function fill(i,scroll){
+      i=Math.max(0,Math.min(total-1,i));
+      if(i!==cur)stopAudio();
+      cur=i;
+      if(counter)counter.textContent=(i+1)+" / "+total;
+      if(navs.length){navs[0].disabled=(i===0);navs[1].disabled=(i===total-1);}
+      if(scroll){var left=slideLeft(i);try{deck.scrollTo({left:left,behavior:"smooth"});}catch(e){deck.scrollLeft=left;}}
+    }
+    if(window.ResizeObserver){
+      if(window.__stepRO){try{window.__stepRO.disconnect();}catch(e){}}
+      window.__stepRO=new ResizeObserver(function(){
+        var w=deck.clientWidth;
+        if(w&&Math.abs(w-lastW)>1){lastW=w;deck.scrollLeft=slideLeft(cur);}
+      });
+      window.__stepRO.observe(deck);
     }
     navs.forEach(function(btn){
       btn.addEventListener("click",function(){fill(cur+parseInt(btn.dataset.dir,10),true);});

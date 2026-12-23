@@ -198,7 +198,9 @@
           "k": "chant-beat",
           "label": "跟读伴奏"
         }
-      ]
+      ],
+      "img": "song-bees",
+      "titleFirst": true
     }
   ],
   "challenge": [
