@@ -440,17 +440,19 @@
     .top-links { gap: 6px; }
     .top-links .home-link { padding: 6px 9px; font-size: 11px; }
     .unit-switcher select { font-size: 12px; padding: 6px 26px 6px 10px; }
-    nav { padding: 8px 0; gap: 8px; margin-bottom: 14px; }
+    /* 按钮内缩同口语练习页：nav 自身留 10px 左右内边距，配合 .wrap 的 10px 外边距共 20px */
+    nav { padding: 8px 10px; gap: 8px; margin-bottom: 14px; }
     nav a, nav button { font-size: 12px; padding: 6px 10px; }
-    .nav-links {
-      flex-wrap: nowrap; overflow-x: auto; width: 100%;
-      justify-content: space-between;
-      padding-bottom: 2px; scrollbar-width: none;
+    nav .nav-links {
+      flex-wrap: wrap; width: 100%; gap: 8px 6px;
+      justify-content: flex-start;
     }
-    .nav-links::-webkit-scrollbar { display: none; }
-    .nav-links > * { flex: 0 0 auto; }
-    .group-nav { flex-wrap: nowrap; gap: 6px; }
-    .nav-tools { width: 100%; margin-left: 0; justify-content: space-between; }
+    nav .group-nav { flex-wrap: wrap; gap: 6px; }
+    /* 工具行放不下时换行，而不是被屏幕右缘裁掉 */
+    nav .nav-tools {
+      width: 100%; margin-left: 0; flex-wrap: wrap;
+      justify-content: space-between; gap: 6px 8px;
+    }
     section { margin-top: 26px; }
     .section-head { gap: 10px; margin-bottom: 12px; padding-bottom: 9px; }
     .section-head h2 { font-size: 20px; }
@@ -605,7 +607,7 @@
     body.single-mode .wrap { padding: 0 0 18px; }
     body.single-mode header { margin: 0 0 10px; }
     body.single-mode .header-inner { min-height: 46px; }
-    body.single-mode nav { padding: 6px 0; gap: 6px; margin-bottom: 10px; }
+    body.single-mode nav { padding: 6px 10px; gap: 6px; margin-bottom: 10px; }
     body.single-mode nav a, body.single-mode nav button { font-size: 11px; padding: 6px 9px; }
 
     .deck-stage { padding: 0; border-radius: 0; }
