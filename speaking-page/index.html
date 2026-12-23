@@ -316,7 +316,7 @@
     <a class="brand" id="brandLink" href="../index.html" aria-label="口语练习，返回闪卡首页"><span class="brand-icon">Aa</span><span>口语练习</span></a>
     <div class="top-links">
       <a class="home-link" id="homeLink" href="../index.html">闪卡首页</a>
-      <a class="home-link rev-link" id="reviewLink" href="../u8-page/index.html">整理卷复习</a>
+      <a class="home-link rev-link" id="reviewLink" href="../review/index.html">整理卷复习</a>
     </div>
   </div>
 </header>
@@ -669,7 +669,7 @@
     if(reviewPrefetched)return;reviewPrefetched=true;
     var conn=navigator.connection;
     if(conn&&(conn.saveData||/2g/.test(conn.effectiveType||"")||conn.effectiveType==="3g"))return;
-    try{bgFetch("../u8-page/index.html?unit="+encodeURIComponent(unit)).then(function(r){return r&&r.text?r.text():"";}).catch(function(){});}catch(e){}
+    try{bgFetch("../review/index.html?unit="+encodeURIComponent(unit)).then(function(r){return r&&r.text?r.text():"";}).catch(function(){});}catch(e){}
     try{
       bgFetch("../review-data.js").then(function(r){return r&&r.ok?r.text():"";}).then(function(txt){
         if(!txt||bgStopped)return;
@@ -681,7 +681,7 @@
         var block=nxt?rest.slice(0,nxt.index):rest;
         var ids=[],r2=/[WPS]\("([a-z]\d+[a-z]?)"/g,x;
         while((x=r2.exec(block))&&ids.length<3)ids.push(unit+"-"+x[1]);
-        ids.forEach(function(id){bgEnqueue("../u8-page/images/webp/"+id+".webp",true);});
+        ids.forEach(function(id){bgEnqueue("../review/images/webp/"+id+".webp",true);});
       }).catch(function(){});
     }catch(e){}
   }
@@ -712,7 +712,7 @@
 
   function syncReviewLink(){
     var a=document.getElementById("reviewLink");
-    if(a)a.href="../u8-page/index.html?unit="+encodeURIComponent(unit);
+    if(a)a.href="../review/index.html?unit="+encodeURIComponent(unit);
     var h=document.getElementById("homeLink");
     if(h)h.href="../index.html?unit="+encodeURIComponent(unit);
     var b=document.getElementById("brandLink");

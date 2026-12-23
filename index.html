@@ -82,7 +82,7 @@
       </a>
       <div class="top-right">
         <a class="review-top" href="speaking-page/index.html">口语练习</a>
-        <a class="review-top" href="u8-page/index.html">整理卷复习</a>
+        <a class="review-top" href="review/index.html">整理卷复习</a>
         <span class="grade">沪教版 · 一年级上册</span>
       </div>
     </div>
@@ -93,7 +93,7 @@
         <h1 id="page-title">我的英语<span>闪卡</span></h1>
         <p class="intro">看图认单词，点一下听发音。</p>
         <div class="entry-row">
-        <a class="review-entry" href="u8-page/index.html">
+        <a class="review-entry" href="review/index.html">
           <span class="review-entry-icon" aria-hidden="true">Aa</span>
           <span class="review-entry-text">整理卷复习<small>单词 · 词组 · 句子，看图认读</small></span>
           <span class="review-entry-arrow" aria-hidden="true">›</span>
@@ -117,7 +117,7 @@
       <aside class="rail">
         <h2 id="lessons-title">课程目录</h2>
         <nav id="lesson-list" aria-labelledby="lessons-title"></nav>
-        <a class="review-rail" href="u8-page/index.html">
+        <a class="review-rail" href="review/index.html">
           <span class="review-rail-icon" aria-hidden="true">Aa</span>
           <span>整理卷复习<small>单词 · 词组 · 句子</small></span>
           <span class="review-rail-arrow" aria-hidden="true">›</span>
@@ -249,7 +249,7 @@
     // 顶部/入口按钮带上当前所在单元：口语练习、整理卷复习、闪卡首页互相跳转都保持同一单元
     (function () {
       var KEY = "shanghai-flashcards-v2";
-      var links = Array.prototype.slice.call(document.querySelectorAll('a[href^="speaking-page/index.html"], a[href^="u8-page/index.html"], a[href^="./"], a[href="../index.html"]'));
+      var links = Array.prototype.slice.call(document.querySelectorAll('a[href^="speaking-page/index.html"], a[href^="review/index.html"], a[href^="./"], a[href="../index.html"]'));
       if (!links.length) return;
       function urlUnit() {
         var m = /[?&]unit=(u\d+)/.exec(location.search);
