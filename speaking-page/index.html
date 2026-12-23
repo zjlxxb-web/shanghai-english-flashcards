@@ -112,6 +112,10 @@
   .chant-side .chant-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;height:auto;
     padding:13px 20px;border-radius:15px;font-family:var(--sans);font-size:16px;font-weight:800;color:var(--blue);white-space:nowrap}
   .chant-side .chant-btn svg{width:24px;height:24px;flex:0 0 auto}
+  .chant-line{display:flex;align-items:center;gap:10px}
+  .chant-line>span{flex:1;min-width:0}
+  .chant-line .speak{width:32px;height:32px;flex:0 0 auto}
+  .chant-line .speak svg{width:16px;height:16px}
 
   /* Try to say：一行一个场景，左右滑动切换（同整理卷单卡样式） */
   .talk-deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
@@ -236,7 +240,7 @@
   ];
   var A="assets/u1/audio/", I="assets/u1/img/", AV="?v=46", IV="?v=2";
   var CUR=null, loading=false; // 当前单元数据（u1 内联；其它单元读 assets/uN/data.json）
-  var UNIT_IV={u3:"?v=5"}; // 个别单元图片更新时的版本参数
+  var UNIT_IV={u3:"?v=5",u5:"?v=2"}; // 个别单元图片更新时的版本参数
   function setPaths(u){
     A="assets/"+u+"/audio/"; I="assets/"+u+"/img/";
     if(u==="u1"){AV="?v=46";IV="?v=2";}else{AV="";IV=UNIT_IV[u]||"";}
@@ -431,10 +435,21 @@
           '<span class="en">'+it.en+'</span><span class="zh">'+it.zh+'</span></div>';
       }).join("")+'</div>';
     }else if(p.type==="chant"){
-      h+='<div class="chant-box"><div class="chant-text">'+p.lines.split("\n").map(function(l){return l?'<div>'+l+'</div>':'<br>';}).join("")+'</div>'+
-        '<div class="chant-side">'+p.keys.map(function(k){
+      var lines=p.lines.split("\n"), lineKey={};
+      var side=(p.keys||[]).filter(function(k){
+        var m=/^chant-line(\d+)$/.exec(k.k);
+        if(m&&lines[+m[1]-1]!==undefined){lineKey[+m[1]]=k;return false;}
+        return true;
+      });
+      if(p.img)h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="配图" decoding="async"></div>';
+      h+='<div class="chant-box"><div class="chant-text">'+lines.map(function(l,i){
+        if(!l)return '<br>';
+        var lk=lineKey[i+1];
+        return '<div'+(lk?' class="chant-line"':'')+'>'+(lk?spkBtn(lk.k):'')+'<span>'+l+'</span></div>';
+      }).join("")+'</div>'+
+        (side.length?'<div class="chant-side">'+side.map(function(k){
           return '<button class="speak big chant-btn" data-key="'+k.k+'">'+SPK+'<span>'+k.label+'</span></button>';
-        }).join("")+'</div></div>';
+        }).join("")+'</div>':'')+'</div>';
     }else if(p.type==="talk"){
       var scs=talkScenes();
       if(p.scenes&&p.scenes.length){
