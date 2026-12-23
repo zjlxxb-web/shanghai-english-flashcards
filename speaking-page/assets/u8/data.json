@@ -220,7 +220,8 @@
         "song-dogs",
         "song-cats",
         "song-chicks"
-      ]
+      ],
+      "titleFirst": true
     },
     {
       "no": "VII",
