@@ -232,21 +232,15 @@
     {
       "no": "VII",
       "title": "Try to say",
-      "zh": "观察下面的四格漫画，试着把对话补全吧（左右滑动切换场景，点下划线可隐藏答案）",
+      "zh": "观察下面的四格漫画，试着把对话补全吧（点下划线可隐藏答案）",
       "type": "talk",
       "scenes": [
-        "talk-2",
-        "talk-3"
+        "talk-2-3"
       ],
       "items": [
         {
-          "img": "talk-2",
-          "key": "talk-2",
-          "label": "听场景"
-        },
-        {
-          "img": "talk-3",
-          "key": "talk-3",
+          "img": "talk-2-3",
+          "key": "talk-2-3",
           "label": "听场景"
         }
       ]
@@ -288,6 +282,51 @@
   ],
   "talk": [
     {
+      "key": "talk-2-3",
+      "label": "四格漫画",
+      "img": "talk-2-3",
+      "rows": [
+        {
+          "sp": "Girl",
+          "parts": [
+            "Can you help me ",
+            [
+              "tie my shoelaces"
+            ],
+            ", please?"
+          ]
+        },
+        {
+          "sp": "Mum",
+          "parts": [
+            [
+              "Yes, I can"
+            ],
+            "."
+          ]
+        },
+        {
+          "sp": "Girl",
+          "parts": [
+            "Mum, can you ",
+            [
+              "find my bag"
+            ],
+            ", please?"
+          ]
+        },
+        {
+          "sp": "Mum",
+          "parts": [
+            [
+              "Yes, here it is"
+            ],
+            "!"
+          ]
+        }
+      ]
+    },
+    {
       "key": "talk-1",
       "label": "选图说一说",
       "rows": [
@@ -319,58 +358,6 @@
             ". ",
             [
               "I can do it by myself"
-            ],
-            "!"
-          ]
-        }
-      ]
-    },
-    {
-      "key": "talk-2",
-      "label": "系鞋带",
-      "rows": [
-        {
-          "sp": "Girl",
-          "spu": 1,
-          "parts": [
-            "Can you help me ",
-            [
-              "tie my shoelaces"
-            ],
-            ", please?"
-          ]
-        },
-        {
-          "sp": "Mum",
-          "parts": [
-            [
-              "Yes, I can"
-            ],
-            "."
-          ]
-        }
-      ]
-    },
-    {
-      "key": "talk-3",
-      "label": "找书包",
-      "rows": [
-        {
-          "sp": "Girl",
-          "spu": 1,
-          "parts": [
-            "Mum, can you ",
-            [
-              "find my bag"
-            ],
-            ", please?"
-          ]
-        },
-        {
-          "sp": "Mum",
-          "parts": [
-            [
-              "Yes, here it is"
             ],
             "!"
           ]
