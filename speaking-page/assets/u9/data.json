@@ -383,7 +383,6 @@
       "rows": [
         {
           "sp": "Mum",
-          "spu": 1,
           "parts": [
             "Can you ",
             [
@@ -394,21 +393,10 @@
         },
         {
           "sp": "Girl",
-          "spu": 1,
           "parts": [
+            "Oh, I'm sorry. ",
             [
-              "No, I can’t"
-            ],
-            "."
-          ]
-        },
-        {
-          "sp": "Sister",
-          "spu": 1,
-          "parts": [
-            "Come on! ",
-            [
-              "You can do it"
+              "No, I can't"
             ],
             "."
           ]
@@ -416,13 +404,28 @@
         {
           "sp": "Sister",
           "parts": [
-            "How ",
+            "Let me ",
             [
-              "nice"
+              "help you"
             ],
-            "! ",
+            "."
+          ]
+        },
+        {
+          "sp": "Sister",
+          "parts": [
+            "Say '",
             [
-              "Say ‘cheese’"
+              "cheese"
+            ],
+            "'!"
+          ]
+        },
+        {
+          "sp": "Mum",
+          "parts": [
+            [
+              "Cheese"
             ],
             "!"
           ]
@@ -430,8 +433,18 @@
         {
           "sp": "Girl",
           "parts": [
+            "How ",
             [
-              "Let me see"
+              "nice"
+            ],
+            "!"
+          ]
+        },
+        {
+          "sp": "Mum",
+          "parts": [
+            [
+              "Thank you"
             ],
             "."
           ]
