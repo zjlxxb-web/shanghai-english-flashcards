@@ -494,13 +494,31 @@
     }
     return a;
   }
-  function ensureAudio(k){
-    if(audioFor(k))return;
-    var a=new Audio(audioUrl(k));a.preload="auto";putAudio(k,a);a.load();
+  /* 音频预热限流：同时最多 3 个在拉，避免几十条一起抢带宽拖慢切分层时的图片 */
+  var audioQ=[], audioBusy=0, AUDIO_CONC=3;
+  function audioPump(){
+    while(audioBusy<AUDIO_CONC&&audioQ.length){
+      (function(k){
+        if(audioFor(k))return;
+        var a=new Audio(audioUrl(k));a.preload="auto";putAudio(k,a);
+        audioBusy++;
+        var fin=function(){if(a.__done)return;a.__done=1;audioBusy--;audioPump();};
+        a.addEventListener("loadeddata",fin,{once:true});
+        a.addEventListener("error",fin,{once:true});
+        setTimeout(fin,3000);
+        a.load();
+      })(audioQ.shift());
+    }
   }
-  function warmAudio(keys){
+  function ensureAudio(k,urgent){
+    if(audioFor(k))return;
+    if(audioQ.indexOf(k)>=0){if(urgent){audioQ.splice(audioQ.indexOf(k),1);audioQ.unshift(k);}return;}
+    if(urgent)audioQ.unshift(k);else audioQ.push(k);
+    audioPump();
+  }
+  function warmAudio(keys,urgent){
     keys.forEach(function(k){
-      if(LARGE_KEYS.indexOf(k)<0)ensureAudio(k);
+      if(LARGE_KEYS.indexOf(k)<0)ensureAudio(k,urgent);
     });
   }
   var imgWarmed={};
@@ -519,8 +537,20 @@
   /* ---------- 后台预热统一走低优先级限流队列：同一时刻最多 2 张图在传输，
      离开页面 / 点击跳转（整理卷复习、闪卡首页）时立刻中止，避免抢走新页面的带宽 ---------- */
   var bgQueue=[], bgImgs=[], bgCtrls=[], bgBusy=0, bgTimer=null, bgStopped=false, BG_MAX=2;
+  var bgPauseUntil=0;
+  function pauseBg(ms){
+    bgPauseUntil=Date.now()+ms;
+    clearTimeout(bgPauseTimer);
+    bgPauseTimer=setTimeout(function(){bgPump();},ms+30);
+  }
+  var bgPauseTimer=null;
   function bgPump(){
     if(bgStopped||bgTimer)return;
+    if(Date.now()<bgPauseUntil){
+      clearTimeout(bgPauseTimer);
+      bgPauseTimer=setTimeout(function(){bgPump();},Math.min(400,bgPauseUntil-Date.now()+20));
+      return;
+    }
     while(bgBusy<BG_MAX&&bgQueue.length){
       (function(u){
         var im=new Image();im.decoding="async";
@@ -560,6 +590,8 @@
     clearTimeout(bgTimer);bgTimer=null;
     bgImgs.forEach(function(im){try{im.onload=im.onerror=null;im.src="";}catch(e){}});
     bgImgs.length=0;bgBusy=0;
+    fgImgs.forEach(function(im){try{im.onload=im.onerror=null;im.src="";}catch(e){}});
+    fgImgs.length=0;
     bgCtrls.forEach(function(c){try{c.abort();}catch(e){}});
     bgCtrls.length=0;
   }
@@ -573,19 +605,37 @@
       el.addEventListener(evt,abortBg,{passive:true});
     });
   });
+  /* 本单元（含 basic/extend/challenge/talk）图片属于用户马上要切的内容：
+     不走后台限流队列，直接高优先级预取；离开页面时同样会中止 */
+  var fgImgs=[];
   function warmImgUrl(url){
     if(imgWarmed[url])return;imgWarmed[url]=1;
-    bgEnqueue(url);
+    if(bgStopped)return;
+    var im=new Image();im.decoding="async";
+    try{im.fetchPriority="high";}catch(e){}
+    fgImgs.push(im);
+    var fin=function(){var i=fgImgs.indexOf(im);if(i>=0)fgImgs.splice(i,1);};
+    im.onload=fin;im.onerror=fin;
+    im.src=url;
   }
   function warmImages(){
     if(!CUR)return;
     var set={};
-    ["basic","extend","challenge"].forEach(function(t){
+    [curTier,"challenge","extend","basic"].forEach(function(t){
       (CUR[t]||[]).forEach(function(p){
         panelImageNames(p).forEach(function(n){set[n]=1;});
       });
     });
     Object.keys(set).forEach(function(n){warmImgUrl(I+n+".webp"+IV);});
+  }
+  function warmTierImages(t){
+    if(!CUR)return;
+    (CUR[t]||[]).forEach(function(p){
+      panelImageNames(p).forEach(function(n){warmImgUrl(I+n+".webp"+IV);});
+    });
+    if(t==="challenge"&&CUR.talk){
+      (CUR.talk||[]).forEach(function(sc){warmImgUrl(I+(sc.img||sc.key)+".webp"+IV);});
+    }
   }
   function warmTalkImages(){
     if(!CUR)return;
@@ -691,11 +741,11 @@
     warmTalkImages();
     // 先让首屏图片拿到带宽并显示，再预热音频（当前分层先来，其余分层与图片空闲补）
     whenImgsReady(function(){
-      warmAudio(primary);
+      warmAudio(primary,true);
+      warmImages();
       var afterRest=function(){
         var rest=collectKeys().filter(function(k){return primary.indexOf(k)<0;});
         warmAudio(rest);
-        warmImages();
         prefetchUnitData();
       };
       if("requestIdleCallback" in window)requestIdleCallback(afterRest,{timeout:1500});
@@ -704,7 +754,7 @@
       setTimeout(function(){
         if("requestIdleCallback" in window)requestIdleCallback(prefetchReview,{timeout:2000});
         else setTimeout(prefetchReview,600);
-      },1200);
+      },2200);
     });
     // 大文件（儿歌伴奏 1.1MB）最后再拉
     setTimeout(function(){warmAudio(LARGE_KEYS);},4000);
@@ -914,7 +964,13 @@
     var foot=document.getElementById("foot");
     if(foot)foot.textContent="口语练习资源 · 供教师参考使用"+(d.credit?"（"+d.credit+"）":"");
     tabsWrap.querySelectorAll(".tier-tab").forEach(function(b){
-      b.addEventListener("click",function(){curTier=b.dataset.tier;render();warmAudio(collectKeys([curTier]));});
+      b.addEventListener("click",function(){
+        curTier=b.dataset.tier;
+        pauseBg(1800);
+        render();
+        warmTierImages(curTier);
+        warmAudio(collectKeys([curTier]),true);
+      });
     });
     wrap.querySelectorAll(".blank").forEach(function(b){
       if(b.closest(".say-tbl"))return; // 挖空练习的下划线由场景切换统一刷新
