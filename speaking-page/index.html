@@ -91,12 +91,12 @@
 
   .chip-group{margin-bottom:14px}
   .chip-group:last-child{margin-bottom:0}
-  .chip-group .g-title{font-size:13px;font-weight:900;color:var(--blue);margin:0 0 9px;display:flex;align-items:center;gap:7px}
+  .chip-group .g-title{font-size:15px;font-weight:900;color:var(--blue);margin:0 0 9px;display:flex;align-items:center;gap:7px;white-space:nowrap}
   .chip-group .g-title:before{content:"";width:4px;height:14px;border-radius:2px;background:var(--blue);display:inline-block}
   .chips{display:flex;flex-wrap:wrap;gap:12px}
   .chip{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);border-radius:100px;
-    background:#fbfbfd;font-family:var(--en);font-weight:800;font-size:16px}
-  .chip .zh{font-family:var(--sans);font-weight:600;font-size:12px;color:var(--ink-soft)}
+    background:#fbfbfd;font-family:var(--en);font-weight:800;font-size:17px;white-space:nowrap}
+  .chip .zh{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--ink-soft);white-space:nowrap}
 
   .sent-scene{display:flex;justify-content:center;margin:0 0 14px}
   .sent-scene img{display:block;width:100%;max-width:640px;max-height:360px;object-fit:contain;background:#fff;
@@ -111,8 +111,8 @@
   .sent{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--line);border-radius:13px;background:#fbfbfd}
   .sent .no{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--blue-soft);color:var(--blue);
     font-weight:900;font-size:13px;flex:0 0 auto}
-  .sent .en{font-family:var(--en);font-weight:800;font-size:17px;flex:1;min-width:0}
-  .sent .zh{font-size:12px;color:var(--ink-soft);font-weight:600}
+  .sent .en{font-family:var(--en);font-weight:800;font-size:19px;flex:1;min-width:0;white-space:nowrap}
+  .sent .zh{font-size:14px;color:var(--ink-soft);font-weight:600;white-space:nowrap}
 
   .chant-box{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
   .chant-text{flex:1;min-width:260px;font-family:var(--en);font-weight:800;font-size:19px;line-height:2;
@@ -241,7 +241,10 @@
     .wrap,.header-inner{width:calc(100% - 20px)}
   }
   @media(max-width:760px){
-    .header-inner{flex-wrap:wrap;padding:0;gap:8px}
+    /* 顶部留白对齐整理卷复习（单卡模式）：header 高 46px、下边距 10px */
+    .header-inner{min-height:46px;flex-wrap:wrap;padding:0;gap:8px}
+    header{margin:0 0 10px}
+    .wrap{padding:0 0 18px}
     .brand{font-size:15px;gap:8px}.brand-icon{width:30px;height:30px;border-radius:9px;font-size:17px}
     .brand small{display:none}
     .home-link{padding:7px 11px;font-size:11px}
@@ -262,8 +265,8 @@
     .face-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     .face-grid .pic-card .pic{height:118px}
     .chips{flex-direction:column;gap:8px}
-    .chip{display:flex;width:100%;border-radius:12px;padding:9px 12px;font-size:14px}
-    .chip .zh{margin-left:auto;text-align:right;white-space:nowrap}
+    .chip{display:flex;width:100%;border-radius:12px;padding:10px 12px;font-size:16px;gap:8px}
+    .chip .zh{margin-left:auto;text-align:right;white-space:nowrap;font-size:14px;flex:0 0 auto}
     .sent-scene img{max-height:230px}
     .sent-gallery{gap:8px}
     .sent-gallery.named{grid-template-columns:1fr;max-width:340px;margin-left:auto;margin-right:auto}
@@ -272,8 +275,8 @@
     .wordbank{padding:10px}
     .wordbank .wb-title{font-size:15px;margin-bottom:8px}
     .wb-word{font-size:13px;padding:6px 3px;border-radius:10px}
-    .sent{flex-wrap:wrap;row-gap:4px;padding:10px 12px}.sent .en{font-size:15px;white-space:nowrap;min-width:0}
-    .sent .zh{flex:1 0 100%;padding-left:48px;margin-top:-2px;font-size:11px}
+    .sent{flex-wrap:wrap;row-gap:4px;padding:11px 12px}.sent .en{font-size:17px;white-space:nowrap;min-width:0}
+    .sent .zh{flex:1 0 100%;padding-left:48px;margin-top:-2px;font-size:14px;white-space:nowrap}
     .chant-box{gap:12px}
     .chant-text{flex:1 0 100%;min-width:0;width:100%;font-size:16px;padding:14px}
     .chant-side{width:100%;flex-direction:row;justify-content:center;flex-wrap:wrap;gap:10px}

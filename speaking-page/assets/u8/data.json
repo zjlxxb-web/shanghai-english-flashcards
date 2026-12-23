@@ -183,7 +183,8 @@
           "k": "chant",
           "label": "听歌曲"
         }
-      ]
+      ],
+      "titleFirst": true
     }
   ],
   "extend": [
