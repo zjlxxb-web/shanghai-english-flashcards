@@ -226,17 +226,34 @@
     });
   </script>
   <script>
-    // 顶部/入口按钮带上当前所在单元：口语练习、整理卷复习互相跳转时保持同一单元
+    // 顶部/入口按钮带上当前所在单元：口语练习、整理卷复习、闪卡首页互相跳转都保持同一单元
     (function () {
-      var links = Array.prototype.slice.call(document.querySelectorAll('a[href^="speaking-page/index.html"], a[href^="u8-page/index.html"]'));
+      var KEY = "shanghai-flashcards-v2";
+      var links = Array.prototype.slice.call(document.querySelectorAll('a[href^="speaking-page/index.html"], a[href^="u8-page/index.html"], a[href^="./"], a[href="../index.html"]'));
       if (!links.length) return;
-      function currentUnit() {
+      function urlUnit() {
+        var m = /[?&]unit=(u\d+)/.exec(location.search);
+        return m ? m[1] : "";
+      }
+      function rememberedUnit() {
         try {
-          var st = JSON.parse(localStorage.getItem("shanghai-flashcards-v2") || "{}");
+          var st = JSON.parse(localStorage.getItem(KEY) || "{}");
           var n = st.lesson;
           if (Number.isInteger(n) && n >= 1 && n <= 10) return "u" + n;
         } catch (e) {}
         return "";
+      }
+      function currentUnit() { return rememberedUnit() || urlUnit(); }
+      // 带着 ?unit= 进入首页时，把单元写回闪卡状态，保证后续切换/刷新仍停在同一单元
+      var incoming = urlUnit();
+      if (incoming) {
+        var n = parseInt(incoming.slice(1), 10);
+        if (n >= 1 && n <= 10) {
+          try {
+            var st = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+            if (st.lesson !== n) { st.lesson = n; localStorage.setItem(KEY, JSON.stringify(st)); }
+          } catch (e) {}
+        }
       }
       function sync() {
         var u = currentUnit();
@@ -245,10 +262,15 @@
           if (!base) { base = a.getAttribute("href").split("?")[0]; a.setAttribute("data-base", base); }
           a.setAttribute("href", base + (u ? "?unit=" + u : ""));
         });
+        if (u) {
+          var cur = new URL(location.href);
+          if (cur.searchParams.get("unit") !== u) { cur.searchParams.set("unit", u); history.replaceState(null, "", cur); }
+        }
       }
       sync();
-      document.addEventListener("click", sync);
+      document.addEventListener("click", function () { setTimeout(sync, 0); });
       document.addEventListener("focusin", sync);
+      document.addEventListener("change", sync);
       window.addEventListener("pageshow", sync);
     })();
   </script>

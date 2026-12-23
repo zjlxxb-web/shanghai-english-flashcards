@@ -655,7 +655,7 @@
     <h1 class="sr-only" id="pageTitle"><span class="unit" id="unitLabel">Unit 8</span> 整理卷</h1>
     <p class="sr-only" id="unitSubtitle">看图认读 · 听音跟读 · 快乐复习</p>
     <div class="top-links">
-      <a class="home-link" href="../index.html">闪卡首页 <span aria-hidden="true">›</span></a>
+      <a class="home-link" id="homeLink" href="../index.html">闪卡首页 <span aria-hidden="true">›</span></a>
       <a class="home-link speak-link" id="speakLink" href="../speaking-page/index.html">口语练习 <span aria-hidden="true">›</span></a>
     </div>
   </div>
@@ -745,6 +745,8 @@
   function syncSpeakLink() {
     var link = document.getElementById("speakLink");
     if (link) link.href = "../speaking-page/index.html?unit=" + encodeURIComponent(unit.id);
+    var home = document.getElementById("homeLink");
+    if (home) home.href = "../index.html?unit=" + encodeURIComponent(unit.id);
   }
   applyUnitMeta();
   syncSpeakLink();

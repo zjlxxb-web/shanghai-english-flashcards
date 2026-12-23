@@ -287,9 +287,9 @@
 <body>
 <header>
   <div class="header-inner">
-    <a class="brand" href="../index.html" aria-label="口语练习，返回闪卡首页"><span class="brand-icon">Aa</span><span>口语练习</span></a>
+    <a class="brand" id="brandLink" href="../index.html" aria-label="口语练习，返回闪卡首页"><span class="brand-icon">Aa</span><span>口语练习</span></a>
     <div class="top-links">
-      <a class="home-link" href="../index.html">闪卡首页</a>
+      <a class="home-link" id="homeLink" href="../index.html">闪卡首页</a>
       <a class="home-link rev-link" id="reviewLink" href="../u8-page/index.html">整理卷复习</a>
     </div>
   </div>
@@ -495,6 +495,10 @@
   function syncReviewLink(){
     var a=document.getElementById("reviewLink");
     if(a)a.href="../u8-page/index.html?unit="+encodeURIComponent(unit);
+    var h=document.getElementById("homeLink");
+    if(h)h.href="../index.html?unit="+encodeURIComponent(unit);
+    var b=document.getElementById("brandLink");
+    if(b)b.href="../index.html?unit="+encodeURIComponent(unit);
   }
   function buildSelect(){
     var s=document.getElementById("unitSelect");
