@@ -217,13 +217,13 @@
         }
       ],
       "imgs": [
-        "song-dogs",
-        "song-cats",
-        "song-chicks"
+        "song-dogs2",
+        "song-cats2",
+        "song-chicks2"
       ],
       "titleFirst": true,
       "names": {
-        "song-dogs": [
+        "song-dogs2": [
           {
             "t": "Coco",
             "x": 41,
@@ -235,7 +235,7 @@
             "y": 32.5
           }
         ],
-        "song-cats": [
+        "song-cats2": [
           {
             "t": "Mimi",
             "x": 39,
@@ -247,7 +247,7 @@
             "y": 27
           }
         ],
-        "song-chicks": [
+        "song-chicks2": [
           {
             "t": "Lala",
             "x": 41.5,
