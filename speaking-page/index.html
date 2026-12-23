@@ -123,6 +123,8 @@
     border-radius:18px;padding:16px 20px;max-width:640px;margin:0 auto}
   .fill-en{font-family:var(--en);font-weight:900;font-size:24px;color:#1d2b4f;line-height:1.4}
   .fill-en .blank{min-width:96px;font-size:24px;border-bottom-width:3px}
+  .fill-en .ans-ul{padding:0 4px;text-decoration:underline;text-decoration-color:var(--blue);
+    text-decoration-thickness:3px;text-underline-offset:6px}
   /* 选一选，说一说（Try to say 表达） */
   .choice-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:stretch}
   .choice-opts{display:flex;flex-direction:column;gap:10px;justify-content:center}
@@ -285,7 +287,7 @@
   ];
   var A="assets/u1/audio/", I="assets/u1/img/", AV="?v=46", IV="?v=2";
   var CUR=null, loading=false; // 当前单元数据（u1 内联；其它单元读 assets/uN/data.json）
-  var UNIT_IV={u3:"?v=5",u5:"?v=2",u10:"?v=5"}; // 个别单元图片更新时的版本参数
+  var UNIT_IV={u3:"?v=5",u5:"?v=2",u10:"?v=6"}; // 个别单元图片更新时的版本参数
   function setPaths(u){
     A="assets/"+u+"/audio/"; I="assets/"+u+"/img/";
     if(u==="u1"){AV="?v=46";IV="?v=2";}else{AV="";IV=UNIT_IV[u]||"";}
@@ -480,8 +482,11 @@
       }).join("");
     }else if(p.type==="fill"){
       if(p.img)h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="情景图" decoding="async"></div>';
+      var fAns=p.underline
+        ?'<span class="ans-ul">'+p.answer+'</span>'
+        :'<span class="blank'+(p.show?' filled':'')+'" data-ans="'+p.answer+'" title="点击隐藏/显示答案">'+p.answer+'</span>';
       h+='<div class="fill-box">'+spkBtn(p.key)+
-        '<span class="fill-en">'+(p.before||'')+'<span class="blank'+(p.show?' filled':'')+'" data-ans="'+p.answer+'" title="点击隐藏/显示答案">'+p.answer+'</span>'+(p.after||'')+'</span></div>';
+        '<span class="fill-en">'+(p.before||'')+fAns+(p.after||'')+'</span></div>';
     }else if(p.type==="steps"){
       h+='<div class="steps-grid">'+p.items.map(function(it){
         return '<div class="step-card">'+

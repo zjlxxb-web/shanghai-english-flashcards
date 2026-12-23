@@ -223,13 +223,14 @@
     {
       "no": "V",
       "title": "Look and say",
-      "zh": "观察图片，你能找到哪些数字呢？点横线显示答案",
+      "zh": "观察图片，找一找图中有哪些数字，说一说吧",
       "type": "fill",
       "img": "look-numbers",
       "key": "i-can-see-one-2",
       "before": "I can see ",
       "answer": "one",
-      "after": "."
+      "after": ".",
+      "underline": true
     },
     {
       "no": "VI",
