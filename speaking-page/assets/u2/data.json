@@ -193,20 +193,36 @@
           "label": "跟读伴奏"
         }
       ]
-    }
-  ],
-  "challenge": [
+    },
     {
       "no": "VI",
-      "title": "Say and act & Choose and say",
-      "zh": "先看图补全对话，说一说，演一演；再选一张人物卡片，和 Xiaopu 一起创编对话（左右滑动切换场景，点下划线可隐藏答案）",
+      "title": "Say and act",
+      "zh": "看图补全对话，说一说，演一演（左右滑动切换场景，点下划线可隐藏答案）",
       "type": "talk",
+      "scenes": [
+        "talk-1"
+      ],
       "items": [
         {
           "img": "talk-1",
           "key": "talk-1",
           "label": "听场景1"
-        },
+        }
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "no": "VII",
+      "title": "Choose and say",
+      "zh": "同学们，请选择一张人物卡片，两人一组创编对话，轮流进行自我介绍、互相问候吧（左右滑动切换场景，点下划线可隐藏答案）",
+      "type": "talk",
+      "scenes": [
+        "talk-2",
+        "talk-3",
+        "talk-4"
+      ],
+      "items": [
         {
           "img": "talk-2",
           "key": "talk-2",

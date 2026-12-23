@@ -426,13 +426,19 @@
           return '<button class="speak big" data-key="'+k.k+'" style="width:auto;border-radius:14px;padding:10px 14px;font-weight:800;color:var(--blue)">'+SPK+' '+k.label+'</button>';
         }).join("")+'<div class="lbl">点音符，跟着节拍读一读</div></div></div>';
     }else if(p.type==="talk"){
-      h+='<div class="talk-deck" id="talkDeck">'+talkScenes().map(function(sc,i){
+      var scs=talkScenes();
+      if(p.scenes&&p.scenes.length){
+        var pick=p.scenes;
+        var sub=scs.filter(function(sc){return pick.indexOf(sc.key)>=0;});
+        if(sub.length)scs=sub;
+      }
+      h+='<div class="talk-deck" id="talkDeck" data-scenes="'+scs.map(function(sc){return sc.key;}).join(",")+'">'+scs.map(function(sc,i){
         return '<div class="talk-slide" data-scene="'+i+'"><div class="talk-card">'+
           '<img src="'+I+sc.key+'.webp'+IV+'" alt="'+sc.label+'" decoding="async" fetchpriority="high">'+
           '<div class="playrow">'+spkBtn(sc.key)+'<span>场景'+(i+1)+' · '+sc.label+'</span></div></div></div>';
       }).join("")+'</div>'+
       '<div class="deck-bar"><button type="button" class="deck-nav" data-dir="-1" aria-label="上一个场景">‹</button>'+
-        '<div class="deck-center"><div class="deck-counter" id="talkCounter">1 / '+talkScenes().length+'</div>'+
+        '<div class="deck-center"><div class="deck-counter" id="talkCounter">1 / '+scs.length+'</div>'+
         '<div class="deck-hint">左右滑动切换场景</div></div>'+
         '<button type="button" class="deck-nav" data-dir="1" aria-label="下一个场景">›</button></div>'+
       '<div class="say-wrap">'+
@@ -518,6 +524,8 @@
     var deck=scope.querySelector(".talk-deck");
     if(!deck)return;
     var scenes=talkScenes();
+    var only=(deck.getAttribute("data-scenes")||"").split(",").filter(Boolean);
+    if(only.length)scenes=scenes.filter(function(sc){return only.indexOf(sc.key)>=0;});
     if(!scenes.length)return;
     var blank=scope.querySelector("#talkBlank");
     var counter=scope.querySelector("#talkCounter");
@@ -627,7 +635,7 @@
       loading=false;cb();return;
     }
     loading=true;CUR=null;render();
-    fetch("assets/"+u+"/data.json?v=1",{cache:"no-cache"}).then(function(r){
+    fetch("assets/"+u+"/data.json?v=2",{cache:"no-cache"}).then(function(r){
       if(!r.ok)throw 0;return r.json();
     }).then(function(d){
       if(!d||!d.basic||!d.basic.length)throw 0;
