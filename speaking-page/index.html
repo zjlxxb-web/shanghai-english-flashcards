@@ -173,6 +173,7 @@
     .sent-scene img{max-height:230px}
     .sent{flex-wrap:wrap;row-gap:4px;padding:10px 12px}.sent .en{font-size:15px;white-space:nowrap}
     .sent .zh{flex:1 0 100%;padding-left:88px;margin-top:-2px}
+    .sent-list.nonum .sent .zh{padding-left:48px}
     .chant-box{gap:12px}
     .chant-text{flex:1 0 100%;min-width:0;width:100%;font-size:16px;padding:14px}
     .chant-side{width:100%;flex-direction:row;justify-content:center;flex-wrap:wrap;gap:10px}
@@ -422,8 +423,8 @@
       }).join("");
     }else if(p.type==="sents"){
       if(p.img)h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="情景图" decoding="async"></div>';
-      h+='<div class="sent-list">'+p.items.map(function(it,i){
-        return '<div class="sent"><span class="no">'+(i+1)+'</span>'+spkBtn(it.key)+
+      h+='<div class="sent-list'+(p.nonum?' nonum':'')+'">'+p.items.map(function(it,i){
+        return '<div class="sent">'+(p.nonum?'':'<span class="no">'+(i+1)+'</span>')+spkBtn(it.key)+
           '<span class="en">'+it.en+'</span><span class="zh">'+it.zh+'</span></div>';
       }).join("")+'</div>';
     }else if(p.type==="chant"){
@@ -641,7 +642,7 @@
       loading=false;cb();return;
     }
     loading=true;CUR=null;render();
-    fetch("assets/"+u+"/data.json?v=4",{cache:"no-cache"}).then(function(r){
+    fetch("assets/"+u+"/data.json?v=5",{cache:"no-cache"}).then(function(r){
       if(!r.ok)throw 0;return r.json();
     }).then(function(d){
       if(!d||!d.basic||!d.basic.length)throw 0;
