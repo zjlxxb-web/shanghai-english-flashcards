@@ -1,6 +1,6 @@
 // Service Worker for 沪教英语闪卡
 // 策略：核心资源预缓存；图片等运行时用 stale-while-revalidate
-const CACHE = "shanghai-flashcards-v51";
+const CACHE = "shanghai-flashcards-v52";
 // U1 口语发音（小文件）首次安装即预缓存，保证首次点击秒播
 const AUDIO_VER = "?v=47";
 const AUDIO = ["morning","afternoon","evening","good-morning","good-afternoon","good-evening","hello","fine","goodbye","thank-you","the-first-day","how-are-you","good-evening-dad","good-afternoon-class","im-fine-thank-you"]
@@ -16,6 +16,8 @@ const CORE = [
   "./words.js?v=10",
   "./critical.js?v=5",
   "./app.js?v=48",
+  "./u8-page/index.html",
+  "./review-data.js",
   "./credits.html"
 ];
 
@@ -86,6 +88,23 @@ self.addEventListener("fetch", e => {
 
   // HTML：网络优先，失败回退缓存（保证更新及时）
   if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
+    // 整理卷复习页：缓存优先（预缓存/上次访问/口语页预取已写入），后台静默刷新 → 口语页切过来秒开
+    if (/\/u8-page\/(index\.html)?$/.test(url.pathname)) {
+      const KEY = new URL("./u8-page/index.html", self.location.href).href;
+      e.respondWith(
+        caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match(KEY)).then(cached => {
+          const net = fetch(req).then(res => {
+            if (res && res.status === 200 && res.type !== "opaque") {
+              const copy = res.clone();
+              caches.open(CACHE).then(c => c.put(KEY, copy)).catch(() => {});
+            }
+            return res;
+          }).catch(() => cached);
+          return cached || net;
+        })
+      );
+      return;
+    }
     e.respondWith(
       fetch(req).then(res => {
         const copy = res.clone();

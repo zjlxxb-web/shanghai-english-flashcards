@@ -516,9 +516,66 @@
     (p.lineImgs||[]).forEach(function(x){if(typeof x==="string"&&x)out.push(x);});
     return out;
   }
+  /* ---------- 后台预热统一走低优先级限流队列：同一时刻最多 2 张图在传输，
+     离开页面 / 点击跳转（整理卷复习、闪卡首页）时立刻中止，避免抢走新页面的带宽 ---------- */
+  var bgQueue=[], bgImgs=[], bgCtrls=[], bgBusy=0, bgTimer=null, bgStopped=false, BG_MAX=2;
+  function bgPump(){
+    if(bgStopped||bgTimer)return;
+    while(bgBusy<BG_MAX&&bgQueue.length){
+      (function(u){
+        var im=new Image();im.decoding="async";
+        try{im.fetchPriority="low";}catch(e){}
+        bgBusy++;bgImgs.push(im);
+        var done=false;
+        function fin(){
+          if(done)return;done=true;
+          bgBusy--;
+          var i=bgImgs.indexOf(im);if(i>=0)bgImgs.splice(i,1);
+          bgTimer=setTimeout(function(){bgTimer=null;bgPump();},70);
+        }
+        im.onload=fin;im.onerror=fin;
+        im.src=u;
+      })(bgQueue.shift());
+    }
+  }
+  function bgEnqueue(url,urgent){
+    if(bgStopped||!url)return;
+    if(bgQueue.indexOf(url)>=0)return;
+    if(urgent)bgQueue.unshift(url);else bgQueue.push(url);
+    bgPump();
+  }
+  function bgFetch(url,opt){
+    if(bgStopped)return Promise.reject(new Error("stopped"));
+    var o=opt||{};
+    o.priority="low";
+    if("AbortController" in window){
+      var ctrl=new AbortController();o.signal=ctrl.signal;bgCtrls.push(ctrl);
+    }
+    return fetch(url,o);
+  }
+  function abortBg(){
+    if(bgStopped)return;
+    bgStopped=true;
+    bgQueue.length=0;
+    clearTimeout(bgTimer);bgTimer=null;
+    bgImgs.forEach(function(im){try{im.onload=im.onerror=null;im.src="";}catch(e){}});
+    bgImgs.length=0;bgBusy=0;
+    bgCtrls.forEach(function(c){try{c.abort();}catch(e){}});
+    bgCtrls.length=0;
+  }
+  window.addEventListener("pagehide",abortBg);
+  window.addEventListener("pageshow",function(e){if(e.persisted){bgStopped=false;bgPump();}});
+  /* 鼠标/手指一落到顶部跳转链接上就停掉后台预取，让整理卷复习/首页立刻拿到带宽 */
+  ["reviewLink","homeLink","brandLink"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(!el)return;
+    ["pointerdown","touchstart","click"].forEach(function(evt){
+      el.addEventListener(evt,abortBg,{passive:true});
+    });
+  });
   function warmImgUrl(url){
     if(imgWarmed[url])return;imgWarmed[url]=1;
-    var im=new Image();im.decoding="async";im.src=url;
+    bgEnqueue(url);
   }
   function warmImages(){
     if(!CUR)return;
@@ -560,9 +617,7 @@
       // 当前单元已经由页面本身加载/预热，跳过避免重复
       if(id===unit)return;
       if(imgWarmed[url])return;imgWarmed[url]=1;
-      var im=new Image();im.decoding="async";
-      try{im.fetchPriority="low";}catch(e){}
-      im.src=url;
+      bgEnqueue(url);
     });
   }
   /* 等首屏关键图片就绪后再做后台预热，避免音频/远处图片抢占首屏带宽 */
@@ -603,9 +658,32 @@
     function step(){
       if(i>=queue.length)return;
       var id=queue[i++];
-      fetchUnitData(id).then(function(d){warmUnitImages(id,d);}).catch(function(){}).then(function(){idle(step,{timeout:1200});});
+      fetchUnitData(id).then(function(d){warmUnitImages(id,d);}).catch(function(){}).then(function(){setTimeout(function(){idle(step,{timeout:1200});},380);});
     }
     idle(step,{timeout:1200});
+  }
+  /* 整理卷复习页预取：数据 + 当前单元首屏 3 张大图 + 页面 HTML（走 Service Worker 缓存），
+     点「整理卷复习」时直接命中缓存；慢网/省流跳过 */
+  var reviewPrefetched=false;
+  function prefetchReview(){
+    if(reviewPrefetched)return;reviewPrefetched=true;
+    var conn=navigator.connection;
+    if(conn&&(conn.saveData||/2g/.test(conn.effectiveType||"")||conn.effectiveType==="3g"))return;
+    try{bgFetch("../u8-page/index.html?unit="+encodeURIComponent(unit)).then(function(r){return r&&r.text?r.text():"";}).catch(function(){});}catch(e){}
+    try{
+      bgFetch("../review-data.js").then(function(r){return r&&r.ok?r.text():"";}).then(function(txt){
+        if(!txt||bgStopped)return;
+        var re=new RegExp('id:\\s*"'+unit+'"');
+        var mm=re.exec(txt);
+        if(!mm)return;
+        var rest=txt.slice(mm.index+8);
+        var nxt=/id:\s*"u\d+"/.exec(rest);
+        var block=nxt?rest.slice(0,nxt.index):rest;
+        var ids=[],r2=/[WPS]\("([a-z]\d+[a-z]?)"/g,x;
+        while((x=r2.exec(block))&&ids.length<3)ids.push(unit+"-"+x[1]);
+        ids.forEach(function(id){bgEnqueue("../u8-page/images/webp/"+id+".webp",true);});
+      }).catch(function(){});
+    }catch(e){}
   }
   function scheduleWarm(){
     if(!CUR)return;
@@ -622,6 +700,11 @@
       };
       if("requestIdleCallback" in window)requestIdleCallback(afterRest,{timeout:1500});
       else setTimeout(afterRest,300);
+      // 本单元图片/音频就绪后再预取整理卷复习资源，点顶部「整理卷复习」秒开
+      setTimeout(function(){
+        if("requestIdleCallback" in window)requestIdleCallback(prefetchReview,{timeout:2000});
+        else setTimeout(prefetchReview,600);
+      },1200);
     });
     // 大文件（儿歌伴奏 1.1MB）最后再拉
     setTimeout(function(){warmAudio(LARGE_KEYS);},4000);

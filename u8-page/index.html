@@ -838,7 +838,7 @@
       '</div></article>';
   }
 
-  var sectionsDirty = false; /* 单张模式下切单元不重建隐藏的多张网格，标记待切回多张时再渲染 */
+  var sectionsDirty = true; /* 单张模式下切单元不重建隐藏的多张网格，标记待切回多张时再渲染 */
   /* 单元级 DOM 缓存：切走时把整棵节点树 detach 保存，切回时直接挂载复用，
      避免重复 innerHTML 构建/解析（u6/u7 各 53 卡，全量重建是切单元卡顿主因） */
   var sectionsCache = {};   /* unitId -> 节点数组 */
@@ -888,8 +888,7 @@
       g.items.forEach(function (item) { flat.push({ item: item, group: g }); });
     });
   }
-  renderSections();
-  rebuildFlat();
+  rebuildFlat(); /* 多张网格延后到切到多张视图时再构建（单张首屏省一次全量 DOM 构建） */
 
   var deckView = document.getElementById("deckView");
   var deck = document.getElementById("deck");
@@ -1236,28 +1235,59 @@
   }
 
   /* 后台空闲预取其它单元单卡首屏 3 张图（单卡模式最费时的是首图下载）：
-     仅在非省流/4G 以上网络下进行，每单元只取开头 3 张，切到任意单元首屏立即可见 */
+     仅在非省流/4G 以上网络下进行，每单元只取开头 3 张，切到任意单元首屏立即可见。
+     优化：等当前单元首张图真正显示后才开始；一次只传 1 张、low 优先级、带间隔，
+     避免一上来并发几十张把带宽占满（原来跳到本页/再去口语页会被拖慢 2~3 秒） */
   var coverPrefetched = {};
+  var coverImgs = [];
+  var coverRunning = false;
+  var coverStopped = false;
+  function abortCovers() {
+    coverStopped = true;
+    coverRunning = false;
+    coverImgs.forEach(function (im) { try { im.onload = im.onerror = null; im.src = ""; } catch (e) {} });
+    coverImgs = [];
+  }
+  window.addEventListener("pagehide", abortCovers);
   function prefetchUnitCovers() {
-    if (view !== "single") return;
+    if (view !== "single" || coverStopped || coverRunning) return;
     var conn = navigator.connection;
     if (conn && (conn.saveData || /2g/.test(conn.effectiveType || "") || conn.effectiveType === "3g")) return;
     if (!window.Image) return;
-    var idle = window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 40; } }); }, 500); };
-    var list = DATA.units.filter(function (u) { return u.id !== unitId && !coverPrefetched[u.id]; });
+    var first = document.querySelector("#deck .slide img");
+    if (first && !(first.complete && first.naturalWidth > 0)) {
+      clearTimeout(prefetchUnitCovers._t);
+      prefetchUnitCovers._t = setTimeout(prefetchUnitCovers, 220);
+      return;
+    }
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 40; } }); }, 400); };
+    var urls = [];
+    DATA.units.forEach(function (u) {
+      if (u.id === unitId || coverPrefetched[u.id]) return;
+      coverPrefetched[u.id] = 1;
+      u.groups.reduce(function (a, g) { return a.concat(g.items); }, []).slice(0, 3).forEach(function (it) {
+        urls.push(DATA.imageBase + "webp/" + it.id + ".webp");
+      });
+    });
+    if (!urls.length) return;
+    coverRunning = true;
     var i = 0;
     function step() {
-      if (i >= list.length) return;
-      var u = list[i++];
-      coverPrefetched[u.id] = 1;
-      var items = u.groups.reduce(function (a, g) { return a.concat(g.items); }, []).slice(0, 3);
-      items.forEach(function (it, k) {
-        var im = new Image();
-        im.decoding = "async";
-        im.src = DATA.imageBase + "webp/" + it.id + ".webp";
-        if (k === 0 && im.decode) { try { im.decode().catch(function () {}); } catch (e) {} }
-      });
-      idle(step, { timeout: 900 });
+      if (coverStopped || i >= urls.length) { coverRunning = false; return; }
+      var url = urls[i++];
+      var im = new Image();
+      im.decoding = "async";
+      try { im.fetchPriority = "low"; } catch (e) {}
+      coverImgs.push(im);
+      var done = false;
+      function fin() {
+        if (done) return; done = true;
+        var k = coverImgs.indexOf(im); if (k >= 0) coverImgs.splice(k, 1);
+        setTimeout(function () { idle(step, { timeout: 900 }); }, 70);
+      }
+      im.onload = fin;
+      im.onerror = fin;
+      im.src = url;
     }
     idle(step, { timeout: 1200 });
   }
