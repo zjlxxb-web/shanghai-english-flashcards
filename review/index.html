@@ -584,12 +584,14 @@
   .single-speak {
     position: absolute; bottom: 12px; left: 12px;
     display: flex; align-items: center; justify-content: center; gap: 5px;
-    width: 66px; height: 48px; border-radius: 13px;
+    flex-wrap: nowrap; white-space: nowrap;
+    width: auto; min-width: 66px; height: 48px; padding: 0 9px; border-radius: 13px;
     background: #e7edff; border: 1px solid #c7d0ff; color: #3752b0;
-    font-family: var(--sans); font-size: 12px; font-weight: 800; cursor: pointer;
+    font-family: var(--sans); font-size: 12px; font-weight: 800; line-height: 1; cursor: pointer;
     transition: background 0.15s ease;
   }
-  .single-speak svg { width: 19px; height: 19px; fill: currentColor; }
+  .single-speak svg { width: 19px; height: 19px; flex: 0 0 auto; fill: currentColor; }
+  .single-speak span { white-space: nowrap; }
   .single-speak:hover { background: #dbe4fd; }
   .single-speak.playing, .single-card.playing .single-speak { background: var(--blue); color: #fff; border-color: var(--blue); }
   .word-actions button.playing, .actions button.playing { background: #e8edff; border-color: #a7b4e3; color: #2a3d8f; }
@@ -653,8 +655,8 @@
     .single-copy .tile b { font-size: 24px; }
     .single-copy .tile small { font-size: 11px; margin-top: 3px; }
     .single-speak {
-      width: 58px; height: 46px; bottom: 10px; left: 10px;
-      flex-direction: column; gap: 1px;
+      width: 58px; min-width: 0; height: 46px; bottom: 10px; left: 10px;
+      flex-direction: column; gap: 1px; padding: 0 2px;
     }
     .single-speak svg { width: 17px; height: 17px; }
     .single-hide { right: 10px; bottom: 10px; height: 46px; padding: 0 10px; font-size: 10px; border-radius: 12px; }
