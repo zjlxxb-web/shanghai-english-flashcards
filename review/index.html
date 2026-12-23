@@ -107,7 +107,6 @@
     padding: 9px 13px;
     margin-bottom: 20px;
     background: #fffdf8;
-    backdrop-filter: blur(8px);
     border: 1px solid var(--line);
     border-radius: 16px;
   }
@@ -544,6 +543,7 @@
   .deck::-webkit-scrollbar { display: none; }
   .slide {
     flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always;
+    contain: layout style; /* 隔离每张单卡的布局，滑动/测量时不牵动整列 43 张卡 */
   }
   .single-card {
     display: grid; grid-template-columns: 1fr 1fr; align-items: stretch;
@@ -903,8 +903,7 @@
     var isWord = entry.group.key === "words";
     var text = esc(item.en);
     var key = esc(item.audioKey);
-    return '<div class="slide" data-index="' + index + '" data-group="' + entry.group.key + '">' +
-      '<article class="single-card" data-card>' +
+    return '<article class="single-card" data-card>' +
         '<div class="single-pic">' + imgTag(item, index < 3) +
           '<span class="single-badge">' + (item.no || index + 1) + '</span>' +
           '<button type="button" class="single-speak speak" data-text="' + text + '" data-key="' + key + '" aria-label="朗读">' +
@@ -922,7 +921,7 @@
             '</div>' +
           '</div>' +
         '</div>' +
-      '</article></div>';
+      '</article>';
   }
 
   function updateCounter() {
@@ -931,15 +930,53 @@
     nextBtn.disabled = currentIndex === flat.length - 1;
   }
 
-  /* 单词卡若色块与完整单词不在同一行（换行到第二行），整卡改为左对齐 */
-  function syncWrap(slide) {
-    if (!slide) return;
-    var box = slide.querySelector(".single-copy");
-    var tiles = slide.querySelector(".tiles");
-    var meta = slide.querySelector(".single-meta");
-    if (!box || !tiles || !meta) return;
-    var wrapped = meta.getBoundingClientRect().top > tiles.getBoundingClientRect().top + 4;
-    box.classList.toggle("wrapped", wrapped);
+  /* 单词卡若色块与完整单词不在同一行（换行到第二行），整卡改为左对齐。
+     读/写分两批：先一次性量完所有未测卡片，再统一改 class，避免读写交替触发整列强制重排；
+     每张卡只测一次（resize / 字体就绪后重置重测），滑动时不再反复测量。
+     iPad 上旧实现逐张 rect + classList.toggle 会让首屏阻塞 1s+、滑动时反复重排掉帧。 */
+  var wrapRaf = 0;
+  function scheduleSyncWraps() {
+    if (wrapRaf) return;
+    wrapRaf = requestAnimationFrame(function () { wrapRaf = 0; syncWraps(false); });
+  }
+  /* 滑动停止后再统一量一次换行并清理远处卡片：滑动过程中不强制布局、不销毁节点，保证跟手不掉帧 */
+  var scrollEndTimer = null;
+  function settleDeck() {
+    trimFar(currentIndex);
+    scheduleSyncWraps();
+  }
+  deck.addEventListener("scroll", function () {
+    /* 按滚动位置提前填充即将进入视口的卡片，避免快速滑动时出现空白卡 */
+    var step = Math.max(1, deck.clientWidth + 14);
+    ensureWindow(Math.round(deck.scrollLeft / step));
+    clearTimeout(scrollEndTimer);
+    scrollEndTimer = setTimeout(settleDeck, 160);
+  }, { passive: true });
+  function syncWraps(force) {
+    if (view !== "single" || deckView.hidden || !deck) return;
+    var nodes = deck.children, reads = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var sl = nodes[i];
+      if (!force && sl.__wrapDone) continue;
+      var box = sl.querySelector(".single-copy");
+      var tiles = sl.querySelector(".tiles");
+      var meta = sl.querySelector(".single-meta");
+      if (!box || !tiles || !meta) { sl.__wrapDone = 1; continue; }
+      reads.push({
+        sl: sl, box: box,
+        wrapped: meta.getBoundingClientRect().top > tiles.getBoundingClientRect().top + 4
+      });
+    }
+    for (var j = 0; j < reads.length; j++) {
+      reads[j].box.classList.toggle("wrapped", reads[j].wrapped);
+      reads[j].sl.__wrapDone = 1;
+    }
+  }
+  function resetWraps() {
+    if (!deck) return;
+    var nodes = deck.children;
+    for (var i = 0; i < nodes.length; i++) nodes[i].__wrapDone = 0;
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(function () { syncWraps(true); });
   }
 
   /* 参考首页闪卡的图片调度：持有 Image 对象引用 + decode 后台预解码，
@@ -981,12 +1018,44 @@
       entries.forEach(function (e) {
         if (e.isIntersecting && e.intersectionRatio >= 0.55) {
           currentIndex = Number(e.target.dataset.index);
+          ensureWindow(currentIndex);
           updateCounter();
-          requestAnimationFrame(function () { syncWrap(e.target); });
           preloadAround(currentIndex);
         }
       });
     }, { root: deck, threshold: [0.55] });
+  }
+  /* 单卡懒填充：只给当前卡 ±2 填内容，其余保持空壳。
+     43 张复杂卡片一次性解析+布局在 iPad 上要 1s+（首次进页/切单元都会卡住主线程），
+     空壳布局几乎零成本，滑到哪张再填哪张（内容生成也有缓存，来回滑不重复拼 HTML）。 */
+  var slidesHTMLCache = {}; /* unitId -> 单卡 HTML 字符串数组 */
+  function slideHTML(i) {
+    var arr = slidesHTMLCache[unit.id];
+    if (!arr) { arr = flat.map(singleCardHTML); slidesHTMLCache[unit.id] = arr; }
+    return arr[i];
+  }
+  function fillSlide(slide) {
+    if (!slide || slide.__filled) return;
+    slide.innerHTML = slideHTML(Number(slide.dataset.index));
+    slide.__filled = 1;
+    slide.__wrapDone = 0;
+  }
+  function trimSlide(slide) {
+    if (!slide || !slide.__filled) return;
+    slide.innerHTML = "";
+    slide.__filled = 0;
+    slide.__wrapDone = 0;
+  }
+  function ensureWindow(i) {
+    var nodes = deck.children;
+    for (var k = i - 2; k <= i + 2; k++) if (k >= 0 && k < nodes.length) fillSlide(nodes[k]);
+  }
+  /* 远离当前卡的清空只在滑动停止后做，避免滑动过程中反复销毁/重排引起掉帧 */
+  function trimFar(i) {
+    var nodes = deck.children;
+    for (var j = 0; j < nodes.length; j++) {
+      if (j < i - 4 || j > i + 4) trimSlide(nodes[j]);
+    }
   }
   function renderDeck() {
     if (deckMounted && deckMounted !== unit.id) {
@@ -996,9 +1065,11 @@
     }
     var rebuilt = !deckCache[unit.id];
     if (rebuilt) {
-      var html = flat.map(singleCardHTML).join("");
+      var shell = flat.map(function (e, i) {
+        return '<div class="slide" data-index="' + i + '" data-group="' + e.group.key + '"></div>';
+      }).join("");
       var tmp = document.createElement("div");
-      tmp.innerHTML = html;
+      tmp.innerHTML = shell;
       var arr = [];
       while (tmp.firstChild) arr.push(tmp.removeChild(tmp.firstChild));
       deckCache[unit.id] = arr;
@@ -1013,9 +1084,11 @@
     if (deckIO) [].forEach.call(nodes, function (el) {
       if (!el.__ioBound) { deckIO.observe(el); el.__ioBound = true; }
     });
+    ensureWindow(0);
+    trimFar(0);
     preloadAround(0);
     updateCounter();
-    requestAnimationFrame(function () { syncWrap(deck.children[0]); });
+    scheduleSyncWraps();
     /* 后台分批预热各分区起始卡，避免点击「二、词组认读」跳转时图片现解码造成卡顿（每单元仅一次） */
     if (!deckWarmed[unit.id]) {
       deckWarmed[unit.id] = true;
@@ -1038,14 +1111,16 @@
 
   function goTo(i, instant) {
     i = Math.max(0, Math.min(flat.length - 1, i));
+    ensureWindow(i);
+    trimFar(i);
     var el = deck.children[i];
     if (el) {
       el.scrollIntoView({ behavior: instant ? "auto" : "smooth", inline: "center", block: "nearest" });
     }
     currentIndex = i;
     updateCounter();
-    if (el) requestAnimationFrame(function () { syncWrap(el); });
     preloadAround(i);
+    scheduleSyncWraps();
   }
 
   function storedView() {
@@ -1078,19 +1153,24 @@
     document.documentElement.style.setProperty("--card-h", Math.round(h) + "px");
   }
 
+  var deckViewHidden = true;
   function setView(v, updateUrl) {
     view = v;
     if (v === "grid" && sectionsDirty) { renderSections(); sectionsDirty = false; }
+    if (v === "grid" && !warmRunning) setTimeout(warmSectionsIdle, 800);
     sections.hidden = (v === "single");
     deckView.hidden = (v !== "single");
+    if (v !== "single") deckViewHidden = true;
     document.body.classList.toggle("single-mode", v === "single");
     document.querySelectorAll(".view-toggle button").forEach(function (b) {
       b.classList.toggle("on", b.dataset.view === v);
     });
     if (v === "single") {
+      var wasHidden = deckViewHidden;
+      deckViewHidden = false;
       if (!deckReady || deckMounted !== unit.id) renderDeck();
       fitDeck();
-      requestAnimationFrame(function () { goTo(currentIndex); });
+      requestAnimationFrame(function () { goTo(currentIndex); if (wasHidden) resetWraps(); });
       setTimeout(prefetchUnitCovers, 600);
     }
     try { localStorage.setItem("review-view", v); } catch (e) {}
@@ -1101,7 +1181,10 @@
     }
   }
   setView(view, false);
-  window.addEventListener("resize", fitDeck);
+  window.addEventListener("resize", function () { fitDeck(); resetWraps(); });
+  if (document.fonts && document.fonts.status !== "loaded") {
+    document.fonts.ready.then(function () { setTimeout(resetWraps, 0); });
+  }
 
   /* ---------- audio & interactions ---------- */
   var audio = new Audio();
@@ -1221,7 +1304,7 @@
       renderDeck();
       deck.scrollLeft = 0;
       fitDeck();
-      requestAnimationFrame(function () { syncWrap(deck.children[0]); });
+      scheduleSyncWraps();
     } else {
       renderSections();
     }
@@ -1229,8 +1312,8 @@
     var url = new URL(window.location.href);
     url.searchParams.set("unit", next.id);
     window.history.replaceState(null, "", url);
-    /* 每次切单元自动补跑预热：补齐尚未缓存的单元，保证后续首次切换也不卡 */
-    warmSectionsIdle();
+    /* 每次切单元自动补跑预热（仅多张视图需要）：补齐尚未缓存的单元 */
+    if (view === "grid") warmSectionsIdle();
     prefetchUnitCovers();
   }
 
@@ -1309,8 +1392,10 @@
      - 每次 idle 只建一个单元，避免一次性长任务影响交互。 */
   var warmRunning = false;
   var warmInteracting = false; /* 用户正在交互时不预热，避免抢主线程 */
-  var warmIdle = window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 50; } }); }, 240); };
+  var warmIdle = window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 50; } }); }, 700); };
   function warmSectionsIdle() {
+    /* 单张视图不需要隐藏的多张网格 DOM；只在多张视图下后台预建，避免 iPad 上白白占用主线程 */
+    if (view !== "grid") return;
     if (warmRunning) return;
     warmRunning = true;
     function step(deadline) {
@@ -1337,8 +1422,8 @@
   var warmResumeTimer = null;
   /* 首屏关键渲染完成后，用 requestIdleCallback 让浏览器挑真正空闲时机启动 */
   (function scheduleWarm() {
-    var start = function () { warmIdle(warmSectionsIdle, { timeout: 600 }); };
-    setTimeout(start, 1500);
+    var start = function () { warmSectionsIdle(); };
+    setTimeout(start, 1800);
     setTimeout(function () { prefetchUnitCovers(); }, 1800);
   })();
 })();
