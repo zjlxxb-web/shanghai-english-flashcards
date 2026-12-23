@@ -206,13 +206,33 @@
     window.addEventListener("load", function () {
       function startPrefetch() {
         var style = document.getElementById("style-select") ? document.getElementById("style-select").value : "textbook";
+        var conn = navigator.connection || {};
+        if (conn.saveData || /2g/.test(conn.effectiveType || "") || conn.effectiveType === "3g") return;
         fetch("assets/navigation-readable/" + style + ".bin", { priority: "low", mode: "same-origin" }).catch(function () {});
-        if (window.lessons && window.lessons.length > 1) {
-          var nextWords = window.lessons[1][5];
-          for (var i = 0; i < nextWords.length; i++) {
-            fetch("assets/scenes-card-lite/" + style + "/" + nextWords[i][0] + ".avif", { priority: "low", mode: "same-origin" }).catch(function () {});
+        // 逐单元预取每课开头 2 张卡片图（low 优先级、空闲时段分批），切换单元时首屏图片直接从缓存出
+        var lessons = window.lessons || [];
+        var seen = {}, queue = [];
+        var currentIdx = 1;
+        try { var st = JSON.parse(localStorage.getItem("shanghai-flashcards-v2") || "{}"); if (Number.isInteger(st.lesson) && lessons[st.lesson]) currentIdx = st.lesson; } catch (e) {}
+        lessons.forEach(function (ls, idx) {
+          var words = ls[5] || [];
+          for (var i = 0; i < Math.min(2, words.length); i++) {
+            var k = style + "/" + words[i][0];
+            if (seen[k]) continue;
+            seen[k] = 1;
+            if (idx === currentIdx) continue;
+            queue.push(k);
           }
+        });
+        var idle = window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 20; } }); }, 250); };
+        var qi = 0;
+        function step() {
+          if (qi >= queue.length) return;
+          var key = queue[qi++];
+          fetch("assets/scenes-card-lite/" + key + ".avif", { priority: "low", mode: "same-origin" }).catch(function () {});
+          idle(step, { timeout: 800 });
         }
+        idle(step, { timeout: 1000 });
       }
       function checkAllLoaded() {
         var imgs = document.querySelectorAll("#cards img[data-image]");

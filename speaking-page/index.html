@@ -456,8 +456,9 @@
   ];
   var curTier="basic";
 
-  // 音频预热：立即预加载基础型与当前分层的小音频（首次点击零延迟），大文件最后补
-  var audioCache={};
+  // 音频预热：立即预加载当前分层的小音频（首次点击零延迟），大文件最后补
+  // audioCache 以完整 URL 为键、跨单元保留（LRU 上限 42 条），切回听过的单元零等待
+  var audioCache={}, audioOrder=[], AUDIO_MAX=42;
   var LARGE_KEYS=["chant-beat"];
   function collectKeys(tierIds){
     var keys={};
@@ -472,46 +473,117 @@
     });
     return Object.keys(keys);
   }
+  function audioUrl(k){return A+k+".mp3"+AV;}
+  function audioFor(k){
+    var u=audioUrl(k), a=audioCache[u];
+    if(a){var i=audioOrder.indexOf(u);if(i>=0){audioOrder.splice(i,1);audioOrder.push(u);}}
+    return a;
+  }
+  function putAudio(k,a){
+    var u=audioUrl(k);
+    if(audioCache[u])return audioCache[u];
+    audioCache[u]=a;audioOrder.push(u);
+    while(audioOrder.length>AUDIO_MAX){
+      var old=audioOrder.shift(), o=audioCache[old];
+      if(o){try{o.pause();o.removeAttribute("src");o.load();}catch(e){}}
+      delete audioCache[old];
+    }
+    return a;
+  }
   function ensureAudio(k){
-    if(audioCache[k])return;
-    var a=new Audio(A+k+".mp3"+AV);a.preload="auto";audioCache[k]=a;a.load();
+    if(audioFor(k))return;
+    var a=new Audio(audioUrl(k));a.preload="auto";putAudio(k,a);a.load();
   }
   function warmAudio(keys){
     keys.forEach(function(k){
       if(LARGE_KEYS.indexOf(k)<0)ensureAudio(k);
     });
   }
+  var imgWarmed={};
   function warmImages(){
     if(!CUR)return;
     var set={};
     ["basic","extend","challenge"].forEach(function(t){
       (CUR[t]||[]).forEach(function(p){
-        if(p.img)set[p.img]=1;
+        if(typeof p.img==="string")set[p.img]=1;
         (p.items||[]).forEach(function(it){if(it.img)set[it.img]=1;});
+        (p.imgs||[]).forEach(function(im){if(typeof im==="string")set[im]=1;});
       });
     });
     Object.keys(set).forEach(function(n){
-      var im=new Image();im.src=I+n+".webp"+IV;
+      var url=I+n+".webp"+IV;
+      if(imgWarmed[url])return;imgWarmed[url]=1;
+      var im=new Image();im.decoding="async";im.src=url;
     });
   }
   function warmTalkImages(){
     if(!CUR)return;
-    (CUR.talk||[]).forEach(function(sc){var im=new Image();im.src=I+(sc.img||sc.key)+".webp"+IV;});
+    (CUR.talk||[]).forEach(function(sc){
+      var url=I+(sc.img||sc.key)+".webp"+IV;
+      if(imgWarmed[url])return;imgWarmed[url]=1;
+      var im=new Image();im.decoding="async";im.src=url;
+    });
+  }
+  /* 等首屏关键图片就绪后再做后台预热，避免音频/远处图片抢占首屏带宽 */
+  function whenImgsReady(cb){
+    var box=document.getElementById("content");
+    var imgs=box?[].slice.call(box.querySelectorAll(".panel img")).slice(0,3):[];
+    var left=imgs.length, done=false;
+    function fin(){if(done)return;done=true;cb();}
+    if(!left){fin();return;}
+    imgs.forEach(function(im){
+      if(im.complete&&im.naturalWidth>0){if(--left<=0)fin();return;}
+      var on=function(){if(--left<=0)fin();};
+      im.addEventListener("load",on,{once:true});
+      im.addEventListener("error",on,{once:true});
+    });
+    setTimeout(fin,2600);
+  }
+  /* ---------- 单元数据缓存 + 全单元预取：切换单元零请求 ---------- */
+  var unitData={}, unitPending={}, dataPrefetchStarted=false;
+  function fetchUnitData(u){
+    if(unitData[u])return Promise.resolve(unitData[u]);
+    if(!unitPending[u]){
+      unitPending[u]=fetch("assets/"+u+"/data.json?v=7").then(function(r){
+        if(!r.ok)throw 0;return r.json();
+      }).then(function(d){
+        if(!d||!d.basic||!d.basic.length)throw 0;
+        d.talk=d.talk||[];
+        unitData[u]=d;return d;
+      }).catch(function(){delete unitPending[u];throw 0;});
+    }
+    return unitPending[u];
+  }
+  function prefetchUnitData(){
+    if(dataPrefetchStarted)return;dataPrefetchStarted=true;
+    var idle=window.requestIdleCallback||function(f){return setTimeout(function(){f({timeRemaining:function(){return 30;}});},300);};
+    var queue=UNITS.map(function(x){return x.id;}).filter(function(id){return id!=="u1"&&!unitData[id];});
+    var i=0;
+    function step(){
+      if(i>=queue.length)return;
+      var id=queue[i++];
+      fetchUnitData(id).catch(function(){}).then(function(){idle(step,{timeout:1200});});
+    }
+    idle(step,{timeout:1200});
   }
   function scheduleWarm(){
     if(!CUR)return;
-    var basicKeys=collectKeys(["basic"]);
-    // 立即：基础型全部（默认页） + 当前分层
-    warmAudio(basicKeys);
+    var primary=collectKeys([curTier]);
     warmTalkImages();
-    if(curTier!=="basic")warmAudio(collectKeys([curTier]));
-    // 其余分层的音频、其他图片：空闲时补
-    var rest=collectKeys().filter(function(k){return basicKeys.indexOf(k)<0 && (curTier==="basic"||collectKeys([curTier]).indexOf(k)<0);});
-    var doRest=function(){warmAudio(rest);warmImages();};
-    if("requestIdleCallback" in window)requestIdleCallback(doRest,{timeout:1200});
-    else setTimeout(doRest,250);
+    // 先让首屏图片拿到带宽并显示，再预热音频（当前分层先来，其余分层与图片空闲补）
+    whenImgsReady(function(){
+      warmAudio(primary);
+      var afterRest=function(){
+        var rest=collectKeys().filter(function(k){return primary.indexOf(k)<0;});
+        warmAudio(rest);
+        warmImages();
+        prefetchUnitData();
+      };
+      if("requestIdleCallback" in window)requestIdleCallback(afterRest,{timeout:1500});
+      else setTimeout(afterRest,300);
+    });
     // 大文件（儿歌伴奏 1.1MB）最后再拉
-    setTimeout(function(){warmAudio(LARGE_KEYS);},3000);
+    setTimeout(function(){warmAudio(LARGE_KEYS);},4000);
   }
 
   function syncReviewLink(){
@@ -541,7 +613,7 @@
     if(p.type==="frame"){
       if(p.items&&p.items.length){
         h+='<div class="face-grid">'+p.items.map(function(it){
-          return '<div class="pic-card"><img class="pic" src="'+I+it.img+'.webp'+IV+'" alt="'+it.en+'" decoding="async">'+
+          return '<div class="pic-card"><img class="pic" src="'+I+it.img+'.webp'+IV+'" alt="'+it.en+'" decoding="async" loading="lazy">'+
             '<div class="cap">'+spkBtn(it.key)+'<span>'+it.en+'</span></div></div>';
         }).join("")+'</div>';
       }
@@ -556,7 +628,7 @@
         }).join("")+'</table></div></div>';
     }else if(p.type==="pics"){
       h+='<div class="pic-deck" id="picDeck">'+p.items.map(function(it){
-        return '<div class="pic-slide"><div class="pic-card"><img class="pic" src="'+I+it.img+'.webp'+IV+'" alt="'+it.en+'" decoding="async" data-key="'+it.key+'">'+
+        return '<div class="pic-slide"><div class="pic-card"><img class="pic" src="'+I+it.img+'.webp'+IV+'" alt="'+it.en+'" decoding="async" loading="lazy" data-key="'+it.key+'">'+
           '<div class="cap">'+spkBtn(it.key)+'<span>'+it.en+'</span></div></div></div>';
       }).join("")+'</div>'+
       (p.items.length>1?'<div class="deck-bar pic-bar"><button type="button" class="deck-nav" data-dir="-1" aria-label="上一张">‹</button>'+
@@ -566,11 +638,11 @@
     }else if(p.type==="chips"){
       if(p.imgs&&p.imgs.length>1){
         h+=galleryDeck(p.imgs.map(function(im){
-          return '<div class="gallery-slide"><div class="scene-card"><img src="'+I+im.img+'.webp'+IV+'" alt="场景图" decoding="async"><div class="scene-cap">'+im.text+'</div></div></div>';
+          return '<div class="gallery-slide"><div class="scene-card"><img src="'+I+im.img+'.webp'+IV+'" alt="场景图" decoding="async" loading="lazy"><div class="scene-cap">'+im.text+'</div></div></div>';
         }).join(""),p.imgs.length);
       }else if(p.imgs&&p.imgs.length){
         h+='<div class="scene-grid">'+p.imgs.map(function(im){
-          return '<div class="scene-card"><img src="'+I+im.img+'.webp'+IV+'" alt="场景图" decoding="async"><div class="scene-cap">'+im.text+'</div></div>';
+          return '<div class="scene-card"><img src="'+I+im.img+'.webp'+IV+'" alt="场景图" decoding="async" loading="lazy"><div class="scene-cap">'+im.text+'</div></div>';
         }).join("")+'</div>';
       }
       var groups=p.groups?p.groups:[{name:"",items:p.items}];
@@ -581,7 +653,7 @@
         }).join("")+'</div></div>';
       }).join("");
     }else if(p.type==="fill"){
-      if(p.img)h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="情景图" decoding="async"></div>';
+      if(p.img)h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="情景图" decoding="async" loading="lazy"></div>';
       var fAns=p.underline
         ?'<span class="ans-ul">'+p.answer+'</span>'
         :'<span class="blank'+(p.show?' filled':'')+'" data-ans="'+p.answer+'" title="点击隐藏/显示答案">'+p.answer+'</span>';
@@ -590,7 +662,7 @@
     }else if(p.type==="steps"){
       h+='<div class="steps-deck">'+p.items.map(function(it){
         return '<div class="step-slide"><div class="step-card">'+
-          (it.img?'<div class="step-pic"><img src="'+I+it.img+'.webp'+IV+'" alt="" decoding="async"></div>':'')+
+          (it.img?'<div class="step-pic"><img src="'+I+it.img+'.webp'+IV+'" alt="" decoding="async" loading="lazy"></div>':'')+
           '<div class="step-info">'+
             (it.tag?'<div class="step-tag">'+it.tag+'</div>':'')+
             (it.heading?'<div class="step-head">'+it.heading+'</div>':'')+
@@ -606,10 +678,10 @@
     }else if(p.type==="sents"){
       if(p.imgs&&p.imgs.length){
         h+='<div class="sent-gallery">'+p.imgs.map(function(im){
-          return '<div class="gallery-card"><img src="'+I+im+'.webp'+IV+'" alt="场景图" decoding="async"></div>';
+          return '<div class="gallery-card"><img src="'+I+im+'.webp'+IV+'" alt="场景图" decoding="async" loading="lazy"></div>';
         }).join("")+'</div>';
       }else if(p.img){
-        h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="情景图" decoding="async"></div>';
+        h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="情景图" decoding="async" loading="lazy"></div>';
       }
       h+='<div class="sent-list">'+p.items.map(function(it,i){
         var en=it.en;
@@ -630,7 +702,7 @@
       if(p.imgs&&p.imgs.length>1){
         h+=galleryDeck(p.imgs.map(function(im){
           var ns=p.names&&p.names[im]||[];
-          return '<div class="gallery-slide"><div class="gallery-card"><img src="'+I+im+'.webp'+IV+'" alt="配图" decoding="async">'+
+          return '<div class="gallery-slide"><div class="gallery-card"><img src="'+I+im+'.webp'+IV+'" alt="配图" decoding="async" loading="lazy">'+
             (ns.length?'<div class="name-layer">'+ns.map(function(n){
               return '<span class="pet-name" style="left:'+n.x+'%;top:'+n.y+'%">'+n.t+'</span>';
             }).join("")+'</div>':'')+'</div></div>';
@@ -638,20 +710,20 @@
       }else if(p.imgs&&p.imgs.length){
         h+='<div class="sent-gallery'+(p.names?' named':'')+'">'+p.imgs.map(function(im){
           var ns=p.names&&p.names[im]||[];
-          return '<div class="gallery-card"><img src="'+I+im+'.webp'+IV+'" alt="配图" decoding="async">'+
+          return '<div class="gallery-card"><img src="'+I+im+'.webp'+IV+'" alt="配图" decoding="async" loading="lazy">'+
             (ns.length?'<div class="name-layer">'+ns.map(function(n){
               return '<span class="pet-name" style="left:'+n.x+'%;top:'+n.y+'%">'+n.t+'</span>';
             }).join("")+'</div>':'')+'</div>';
         }).join("")+'</div>';
       }else if(p.img){
-        h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="配图" decoding="async"></div>';
+        h+='<div class="sent-scene"><img src="'+I+p.img+'.webp'+IV+'" alt="配图" decoding="async" loading="lazy"></div>';
       }
       var limgs=p.lineImgs||[];
       h+='<div class="chant-box"><div class="chant-text">'+lines.map(function(l,i){
         if(!l)return '<br>';
         var lk=lineKey[i+1], li=limgs[i];
         var cls='chant-row'+(lk?' chant-line':'')+(li?' has-logo':'')+(i===0&&p.titleFirst?' chant-title':'');
-        return '<div class="'+cls+'">'+(lk?spkBtn(lk.k):'')+'<span>'+l+'</span>'+(li?'<img class="chant-logo" src="'+I+li+'.webp'+IV+'" alt="" decoding="async">':'')+'</div>';
+        return '<div class="'+cls+'">'+(lk?spkBtn(lk.k):'')+'<span>'+l+'</span>'+(li?'<img class="chant-logo" src="'+I+li+'.webp'+IV+'" alt="" decoding="async" loading="lazy">':'')+'</div>';
       }).join("")+'</div>'+
         (side.length?'<div class="chant-side">'+side.map(function(k){
           return '<button class="speak big chant-btn" data-key="'+k.k+'">'+SPK+'<span>'+k.label+'</span></button>';
@@ -660,7 +732,7 @@
       h+='<div class="choice-wrap"><div class="choice-opts">'+(p.groups||[]).map(function(g){
         return g.items.map(function(t){return '<div class="choice-item '+(g.tone||'')+'">'+t+'</div>';}).join("");
       }).join("")+'</div><div class="choice-main">'+
-        (p.img?'<img class="choice-img" src="'+I+p.img+'.webp'+IV+'" alt="配图" decoding="async">':'')+
+        (p.img?'<img class="choice-img" src="'+I+p.img+'.webp'+IV+'" alt="配图" decoding="async" loading="lazy">':'')+
         (p.frame&&p.frame.length?'<div class="choice-frame">'+p.frame.map(function(l){return '<div class="frame-line">'+l+'</div>';}).join("")+'</div>':'')+
       '</div></div>';
     }else if(p.type==="talk"){
@@ -718,7 +790,7 @@
     var foot=document.getElementById("foot");
     if(foot)foot.textContent="口语练习资源 · 供教师参考使用"+(d.credit?"（"+d.credit+"）":"");
     tabsWrap.querySelectorAll(".tier-tab").forEach(function(b){
-      b.addEventListener("click",function(){curTier=b.dataset.tier;render();});
+      b.addEventListener("click",function(){curTier=b.dataset.tier;render();warmAudio(collectKeys([curTier]));});
     });
     wrap.querySelectorAll(".blank").forEach(function(b){
       if(b.closest(".say-tbl"))return; // 挖空练习的下划线由场景切换统一刷新
@@ -972,8 +1044,8 @@
   function play(key,el){
     if(!key)return;
     stopAudio();
-    var a=audioCache[key];
-    if(!a){a=new Audio(A+key+".mp3"+AV);a.preload="auto";audioCache[key]=a;}
+    var a=audioFor(key);
+    if(!a){a=putAudio(key,new Audio(audioUrl(key)));a.preload="auto";}
     document.querySelectorAll(".speak.playing").forEach(function(b){b.classList.remove("playing");});
     try{a.pause();a.currentTime=0;}catch(e){}
     if(el&&el.classList.contains("speak"))el.classList.add("playing");
@@ -990,15 +1062,13 @@
   function loadUnit(u,cb){
     setPaths(u);
     if(u==="u1"){
-      CUR={basic:DATA_U1.basic,extend:DATA_U1.extend,challenge:DATA_U1.challenge,talk:TALK_SCENES,credit:"万科实验小学 杨蓓丽"};
+      if(!unitData.u1)unitData.u1={basic:DATA_U1.basic,extend:DATA_U1.extend,challenge:DATA_U1.challenge,talk:TALK_SCENES,credit:"万科实验小学 杨蓓丽"};
+      CUR=unitData.u1;
       loading=false;cb();return;
     }
+    if(unitData[u]){CUR=unitData[u];loading=false;cb();return;}
     loading=true;CUR=null;render();
-    fetch("assets/"+u+"/data.json?v=6",{cache:"no-cache"}).then(function(r){
-      if(!r.ok)throw 0;return r.json();
-    }).then(function(d){
-      if(!d||!d.basic||!d.basic.length)throw 0;
-      d.talk=d.talk||[];
+    fetchUnitData(u).then(function(d){
       CUR=d;loading=false;cb();
     }).catch(function(){CUR=null;loading=false;cb();});
   }
@@ -1006,7 +1076,7 @@
     unit=e.target.value;
     var url=new URL(location.href);url.searchParams.set("unit",unit);history.replaceState(null,"",url);
     syncReviewLink();
-    curTier="basic";audioCache={};stopAudio();
+    curTier="basic";stopAudio();
     loadUnit(unit,function(){render();scheduleWarm();});
   });
   buildSelect();

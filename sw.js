@@ -67,14 +67,19 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // 单元数据 JSON：网络优先，失败回退缓存（保证内容更新及时）
+  // 单元数据 JSON：网络优先；网络超过 600ms 未返回且已有缓存时先用缓存（后台仍会更新缓存）
   if (/\/assets\/u\d+\/data\.json$/.test(url.pathname)) {
     e.respondWith(
-      fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
-        return res;
-      }).catch(() => caches.match(req))
+      (function () {
+        const cacheP = caches.match(req);
+        const netP = fetch(req).then(res => {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+          return res;
+        }).catch(() => cacheP.then(r => r || Response.error()));
+        const slowP = cacheP.then(r => r ? new Promise(resolve => { setTimeout(() => resolve(r), 600); }) : new Promise(() => {}));
+        return Promise.race([netP, slowP]);
+      })()
     );
     return;
   }

@@ -1093,6 +1093,7 @@
       if (!deckReady || deckMounted !== unit.id) renderDeck();
       fitDeck();
       requestAnimationFrame(function () { goTo(currentIndex); });
+      setTimeout(prefetchUnitCovers, 600);
     }
     try { localStorage.setItem("review-view", v); } catch (e) {}
     if (updateUrl) {
@@ -1232,8 +1233,35 @@
     window.history.replaceState(null, "", url);
     /* 每次切单元自动补跑预热：补齐尚未缓存的单元，保证后续首次切换也不卡 */
     warmSectionsIdle();
+    prefetchUnitCovers();
   }
 
+  /* 后台空闲预取其它单元单卡首屏 3 张图（单卡模式最费时的是首图下载）：
+     仅在非省流/4G 以上网络下进行，每单元只取开头 3 张，切到任意单元首屏立即可见 */
+  var coverPrefetched = {};
+  function prefetchUnitCovers() {
+    if (view !== "single") return;
+    var conn = navigator.connection;
+    if (conn && (conn.saveData || /2g/.test(conn.effectiveType || "") || conn.effectiveType === "3g")) return;
+    if (!window.Image) return;
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 40; } }); }, 500); };
+    var list = DATA.units.filter(function (u) { return u.id !== unitId && !coverPrefetched[u.id]; });
+    var i = 0;
+    function step() {
+      if (i >= list.length) return;
+      var u = list[i++];
+      coverPrefetched[u.id] = 1;
+      var items = u.groups.reduce(function (a, g) { return a.concat(g.items); }, []).slice(0, 3);
+      items.forEach(function (it, k) {
+        var im = new Image();
+        im.decoding = "async";
+        im.src = DATA.imageBase + "webp/" + it.id + ".webp";
+        if (k === 0 && im.decode) { try { im.decode().catch(function () {}); } catch (e) {} }
+      });
+      idle(step, { timeout: 900 });
+    }
+    idle(step, { timeout: 1200 });
+  }
   /* 后台空闲预热：逐个单元预先构建 sections DOM 缓存（detach 状态，不挂载/不布局），
      让首次切到任意单元也直接命中缓存，不再卡在 innerHTML 全量构建。
      - 首屏稳定后（load + 延时）才启动，避免抢占首次渲染主线程导致首屏慢。
@@ -1272,6 +1300,7 @@
   (function scheduleWarm() {
     var start = function () { warmIdle(warmSectionsIdle, { timeout: 600 }); };
     setTimeout(start, 1500);
+    setTimeout(function () { prefetchUnitCovers(); }, 1800);
   })();
 })();
 </script>
