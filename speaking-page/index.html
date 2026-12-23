@@ -109,6 +109,9 @@
   .chant-side{width:230px;display:flex;flex-direction:column;gap:12px;align-items:center}
   .chant-side .note{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:14px;cursor:pointer}
   .chant-side .lbl{font-size:12px;color:var(--ink-soft);font-weight:700;text-align:center}
+  .chant-side .chant-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;height:auto;
+    padding:13px 20px;border-radius:15px;font-family:var(--sans);font-size:16px;font-weight:800;color:var(--blue);white-space:nowrap}
+  .chant-side .chant-btn svg{width:24px;height:24px;flex:0 0 auto}
 
   /* Try to say：一行一个场景，左右滑动切换（同整理卷单卡样式） */
   .talk-deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
@@ -430,8 +433,8 @@
     }else if(p.type==="chant"){
       h+='<div class="chant-box"><div class="chant-text">'+p.lines.split("\n").map(function(l){return l?'<div>'+l+'</div>':'<br>';}).join("")+'</div>'+
         '<div class="chant-side">'+p.keys.map(function(k){
-          return '<button class="speak big" data-key="'+k.k+'" style="width:auto;border-radius:14px;padding:10px 14px;font-weight:800;color:var(--blue)">'+SPK+' '+k.label+'</button>';
-        }).join("")+'<div class="lbl">点音符，跟着节拍读一读</div></div></div>';
+          return '<button class="speak big chant-btn" data-key="'+k.k+'">'+SPK+'<span>'+k.label+'</span></button>';
+        }).join("")+'</div></div>';
     }else if(p.type==="talk"){
       var scs=talkScenes();
       if(p.scenes&&p.scenes.length){
