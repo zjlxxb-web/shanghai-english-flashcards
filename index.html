@@ -71,7 +71,7 @@
   </style>
   <script src="words.js?v=10" defer></script>
   <script src="critical.js?v=5" defer></script>
-  <script src="app.js?v=49" defer></script>
+  <script src="app.js?v=50" defer></script>
 </head>
 <body>
   <header class="top">
@@ -204,9 +204,11 @@
     }
     // 首屏所有卡片加载完成后，延迟预取下一个单元图片（不影响首屏和后续切换）
     window.addEventListener("load", function () {
-      var prefetchCtrl = null;
+      var prefetchCtrls = [];
+      function newCtrl() { var c = new AbortController(); prefetchCtrls.push(c); return c; }
       function stopPrefetch() {
-        if (prefetchCtrl) { try { prefetchCtrl.abort(); } catch (e) {} prefetchCtrl = null; }
+        prefetchCtrls.forEach(function (c) { try { c.abort(); } catch (e) {} });
+        prefetchCtrls = [];
       }
       // 用户开始交互或离开页面时立即中止后台预热，把带宽让给当前操作
       ["pointerdown", "touchstart", "keydown", "wheel"].forEach(function (evt) {
@@ -222,8 +224,7 @@
         var style = document.getElementById("style-select") ? document.getElementById("style-select").value : "textbook";
         var conn = navigator.connection || {};
         if (conn.saveData || /2g/.test(conn.effectiveType || "") || conn.effectiveType === "3g") return;
-        var ctrl = new AbortController();
-        prefetchCtrl = ctrl;
+        var ctrl = newCtrl();
         fetch("assets/navigation-readable/" + style + ".bin", { priority: "low", mode: "same-origin", signal: ctrl.signal }).catch(function () {});
         // 逐单元预取每课第一张卡片图（low 优先级、空闲时段分批），切换单元时首屏图片直接从缓存出
         // 版本参数必须与 app.js 的 le() 一致，否则预热的是另一份 URL，缓存永远不会命中
@@ -256,7 +257,29 @@
             });
         }
         idle(step, { timeout: 1000 });
+        window.__prefetchPacks(style, currentIdx);
       }
+      /* 切单元/切风格时预热 grid 单元打包图（1 个请求代替 6~9 张场景图），low 优先级串行、最多 3 个 */
+      window.__prefetchPacks = function (st, unit) {
+        var conn = navigator.connection || {};
+        if (conn.saveData || /2g/.test(conn.effectiveType || "") || conn.effectiveType === "3g") return;
+        var c = newCtrl();
+        var units = window.lessons || [];
+        var order = [];
+        if (Number.isInteger(unit) && units[unit]) order.push(unit);
+        for (var i = 1; i < units.length && order.length < 3; i++) {
+          var k = (Number.isInteger(unit) ? unit : 0) + i;
+          if (k >= 0 && k < units.length && order.indexOf(k) < 0) order.push(k);
+        }
+        var qi = 0;
+        function step() {
+          if (c.signal.aborted || qi >= order.length || document.hidden) return;
+          var u = order[qi++];
+          fetch("assets/scenes-grid-packs/" + st + "/" + u + ".webp.bin", { priority: "low", mode: "same-origin", signal: c.signal })
+            .catch(function () {}).then(function () { if (!c.signal.aborted) setTimeout(step, 600); });
+        }
+        step();
+      };
       function checkAllLoaded() {
         var imgs = document.querySelectorAll("#cards img[data-image]");
         if (imgs.length > 0 && Array.from(imgs).every(function(i) { return i.complete && i.naturalWidth > 0; })) {
