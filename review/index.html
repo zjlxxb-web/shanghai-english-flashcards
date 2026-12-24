@@ -810,6 +810,13 @@
       (eager ? 'eager' : 'lazy') + '" decoding="async"' +
       (high ? ' fetchpriority="high"' : '') + ' />';
   }
+  function singleImgTag(item, eager, high) {
+    /* 单卡首屏先用 320px 缩略图（多卡视图通常已缓存）秒出，720px 大图由后台渐进升级替换 */
+    return '<img src="' + DATA.imageBase + 'thumb/' + item.id + '.webp" data-full="' +
+      DATA.imageBase + 'webp/' + item.id + '.webp" alt="' + esc(item.en) + '" loading="' +
+      (eager ? 'eager' : 'lazy') + '" decoding="async"' +
+      (high ? ' fetchpriority="high"' : '') + ' />';
+  }
   function tileClass(text, i) {
     if (i === 0) return text.length === 1 ? "t-orange" : "t-yellow";
     if (i === 1) return "t-purple";
@@ -860,10 +867,12 @@
   var sectionsCache = {};   /* unitId -> 节点数组 */
   var sectionsMounted = null; /* 当前挂载在 #sections 的 unitId */
   function buildSectionsNodes(u) {
+    /* PC 宽屏首屏可见 8~10 张卡，高优先级提权数量随宽度调整 */
+    var eagerN = window.innerWidth >= 1200 ? 10 : 6;
     var html = u.groups.map(function (g, gi) {
       var cards = g.key === "words"
-        ? g.items.map(function (it, i) { return wordCardHTML(it, i, gi === 0 && i < 6); }).join("")
-        : g.items.map(function (it, i) { return cardHTML(it, i, gi === 0 && i < 6); }).join("");
+        ? g.items.map(function (it, i) { return wordCardHTML(it, i, gi === 0 && i < eagerN); }).join("")
+        : g.items.map(function (it, i) { return cardHTML(it, i, gi === 0 && i < eagerN); }).join("");
       return '<section id="' + g.key + '" class="' + g.key + '">' +
         '<div class="section-head">' +
           '<div class="section-no">' + g.no + '</div>' +
@@ -920,7 +929,7 @@
     var text = esc(item.en);
     var key = esc(item.audioKey);
     return '<article class="single-card" data-card>' +
-        '<div class="single-pic">' + imgTag(item, index < 3) +
+        '<div class="single-pic">' + singleImgTag(item, index < 3, index === 0) +
           '<span class="single-badge">' + (item.no || index + 1) + '</span>' +
           '<button type="button" class="single-speak speak" data-text="' + text + '" data-key="' + key + '" aria-label="朗读">' +
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>' +
@@ -1016,12 +1025,45 @@
       pic.decode().then(function () { pic.dataset.ready = "1"; }).catch(function () {});
     }
   }
+  /* 大图渐进升级：thumb 已显示后按当前卡优先、限流 2 并发下载 720px 大图并替换，
+     冷启动/切单元时不再一次性拉 7 张大图（约 590KB）把慢网带宽占满 */
+  var upgradeQ = [], upgradeBusy = 0, UPGRADE_MAX = 2;
+  function pumpUpgrade() {
+    while (upgradeBusy < UPGRADE_MAX && upgradeQ.length) {
+      (function (job) {
+        if (job.unit !== unit.id || view !== "single") return;
+        var slide = deck.children[job.i];
+        var img = slide && slide.querySelector(".single-pic img[data-full]");
+        if (!img || img.dataset.done) return;
+        var pic = getImg(job.i);
+        if (!pic) return;
+        upgradeBusy++;
+        var fin = function () {
+          upgradeBusy--;
+          if (img.isConnected && !img.dataset.done && (img.getAttribute("src") || "").indexOf("/thumb/") >= 0) {
+            img.src = pic.src;
+            img.dataset.done = "1";
+          }
+          setTimeout(pumpUpgrade, 120);
+        };
+        if (pic.decode) pic.decode().catch(function () {}).then(fin);
+        else if (pic.complete) fin();
+        else { pic.onload = fin; pic.onerror = fin; }
+      })(upgradeQ.shift());
+    }
+  }
+  function queueUpgrade(i, urgent) {
+    if (i < 0 || i >= flat.length) return;
+    if (upgradeQ.some(function (j) { return j.i === i && j.unit === unit.id; })) return;
+    var job = { i: i, unit: unit.id };
+    if (urgent) upgradeQ.unshift(job); else upgradeQ.push(job);
+    pumpUpgrade();
+  }
+  function clearUpgrade() { upgradeQ.length = 0; }
   function preloadAround(i) {
-    warmImg(i);
-    warmImg(i - 1);
-    warmImg(i + 1);
-    // 更远的两张只发起请求不强制解码，减少内存
-    getImg(i - 2); getImg(i + 2);
+    queueUpgrade(i, true);
+    queueUpgrade(i - 1);
+    queueUpgrade(i + 1);
   }
 
   /* deck 节点缓存：与 sections 同理，切单元时 detach/复用，避免全量重建 */
@@ -1114,7 +1156,7 @@
         var si = 0;
         function warmNext() {
           if (si >= starts.length) return;
-          warmImg(starts[si]); warmImg(starts[si] + 1);
+          queueUpgrade(starts[si]); queueUpgrade(starts[si] + 1);
           si++;
           var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 120); };
           idle(warmNext, { timeout: 600 });
@@ -1172,6 +1214,7 @@
   var deckViewHidden = true;
   function setView(v, updateUrl) {
     view = v;
+    if (v !== "single") clearUpgrade();
     if (v === "grid" && sectionsDirty) { renderSections(); sectionsDirty = false; }
     if (v === "grid" && !warmRunning) setTimeout(warmSectionsIdle, 800);
     sections.hidden = (v === "single");
@@ -1322,6 +1365,7 @@
     if (!next || next.id === unit.id) return;
     clearPlaying();
     audio.pause();
+    clearUpgrade();
     pauseCovers(1800);
     pauseThumbWarm(2200);
     pauseThumbWarm(2200);
