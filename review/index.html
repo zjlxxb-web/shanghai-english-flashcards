@@ -801,13 +801,14 @@
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   }
-  function imgTag(item, eager, thumb) {
+  function imgTag(item, eager, thumb, high) {
     var base = DATA.imageBase;
     /* 多卡网格用 320px 缩略图（卡片仅 ~286px，解码面积省 84%）；单卡滑动用 720px 大图 */
     var webp = (thumb ? "thumb/" : "webp/") + item.id + ".webp";
     /* 只保留 webp（modern browsers 全支持），不再输出 png 兜底 */
     return '<img src="' + base + webp + '" alt="' + esc(item.en) + '" loading="' +
-      (eager ? 'eager' : 'lazy') + '" decoding="async" />';
+      (eager ? 'eager' : 'lazy') + '" decoding="async"' +
+      (high ? ' fetchpriority="high"' : '') + ' />';
   }
   function tileClass(text, i) {
     if (i === 0) return text.length === 1 ? "t-orange" : "t-yellow";
@@ -825,9 +826,9 @@
       '<button type="button" class="hidezh">隐藏释义</button>' +
       '</div>';
   }
-  function wordCardHTML(item, index) {
+  function wordCardHTML(item, index, eager) {
     return '<article class="word-card" data-card>' +
-      '<div class="word-pic">' + imgTag(item, false, true) + '<div class="badge">' + (item.no || index + 1) + '</div></div>' +
+      '<div class="word-pic">' + imgTag(item, false, true, eager) + '<div class="badge">' + (item.no || index + 1) + '</div></div>' +
       '<div class="word-panel">' +
         '<div class="word-panel-top">' +
           '<div class="tiles">' + tilesHTML(item) + '</div>' +
@@ -840,9 +841,9 @@
         '<div class="word-divider"></div>' + actions(item) +
       '</div></article>';
   }
-  function cardHTML(item, index) {
+  function cardHTML(item, index, eager) {
     return '<article class="card" data-card>' +
-      '<div class="pic">' + imgTag(item, false, true) + '<div class="badge">' + (index + 1) + '</div></div>' +
+      '<div class="pic">' + imgTag(item, false, true, eager) + '<div class="badge">' + (index + 1) + '</div></div>' +
       '<div class="body">' +
         '<p class="en">' + esc(item.en) + '</p>' +
         '<p class="zh">' + esc(item.zh) + '</p>' +
@@ -859,10 +860,10 @@
   var sectionsCache = {};   /* unitId -> 节点数组 */
   var sectionsMounted = null; /* 当前挂载在 #sections 的 unitId */
   function buildSectionsNodes(u) {
-    var html = u.groups.map(function (g) {
+    var html = u.groups.map(function (g, gi) {
       var cards = g.key === "words"
-        ? g.items.map(wordCardHTML).join("")
-        : g.items.map(cardHTML).join("");
+        ? g.items.map(function (it, i) { return wordCardHTML(it, i, gi === 0 && i < 6); }).join("")
+        : g.items.map(function (it, i) { return cardHTML(it, i, gi === 0 && i < 6); }).join("");
       return '<section id="' + g.key + '" class="' + g.key + '">' +
         '<div class="section-head">' +
           '<div class="section-no">' + g.no + '</div>' +
@@ -1321,6 +1322,9 @@
     if (!next || next.id === unit.id) return;
     clearPlaying();
     audio.pause();
+    pauseCovers(1800);
+    pauseThumbWarm(2200);
+    pauseThumbWarm(2200);
     unit = next;
     unitId = next.id;
     applyUnitMeta();
@@ -1355,14 +1359,45 @@
   var coverImgs = [];
   var coverRunning = false;
   var coverStopped = false;
+  var coverPauseUntil = 0, coverPauseTimer = null;
+  function pauseCovers(ms) {
+    coverPauseUntil = Date.now() + ms;
+    clearTimeout(coverPauseTimer);
+    clearTimeout(prefetchUnitCovers._t);
+    coverImgs.forEach(function (im) { try { im.onload = im.onerror = null; im.removeAttribute("src"); } catch (e) {} });
+    coverImgs = [];
+    coverRunning = false;
+    coverPauseTimer = setTimeout(function () { prefetchUnitCovers(); }, ms + 30);
+  }
   function abortCovers() {
     coverStopped = true;
     coverRunning = false;
-    coverImgs.forEach(function (im) { try { im.onload = im.onerror = null; im.src = ""; } catch (e) {} });
+    coverImgs.forEach(function (im) { try { im.onload = im.onerror = null; im.removeAttribute("src"); } catch (e) {} });
     coverImgs = [];
+    if (typeof thumbWarm !== "undefined") {
+      thumbWarm.stopped = true;
+      clearTimeout(thumbWarm.timer);
+    }
   }
   window.addEventListener("pagehide", abortCovers);
+  /* 点击顶部跳转链接时立即停止后台预热，把带宽让给下一个页面 */
+  ["homeLink", "speakLink"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    ["pointerdown", "touchstart", "click"].forEach(function (evt) {
+      el.addEventListener(evt, abortCovers, { passive: true });
+    });
+  });
+  /* 点击顶部跳转链接时立即停止后台预热，把带宽让给下一个页面 */
+  ["homeLink", "speakLink"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    ["pointerdown", "touchstart", "click"].forEach(function (evt) {
+      el.addEventListener(evt, abortCovers, { passive: true });
+    });
+  });
   function prefetchUnitCovers() {
+    /* 多卡视图下后台预热其它单元缩略图会与当前单元抢占带宽，切单元反而更慢 */
     if (view !== "single" || coverStopped || coverRunning) return;
     var conn = navigator.connection;
     if (conn && (conn.saveData || /2g/.test(conn.effectiveType || "") || conn.effectiveType === "3g")) return;
@@ -1392,7 +1427,7 @@
     coverRunning = true;
     var i = 0;
     function step() {
-      if (coverStopped || i >= urls.length) { coverRunning = false; return; }
+      if (coverStopped || i >= urls.length || Date.now() < coverPauseUntil) { coverRunning = false; return; }
       if (document.hidden || warmInteracting) {
         setTimeout(function () { idle(step, { timeout: 900 }); }, 900);
         return;
@@ -1406,7 +1441,7 @@
       function fin() {
         if (done) return; done = true;
         var k = coverImgs.indexOf(im); if (k >= 0) coverImgs.splice(k, 1);
-        setTimeout(function () { idle(step, { timeout: 900 }); }, 160);
+        setTimeout(function () { idle(step, { timeout: 900 }); }, 320);
       }
       im.onload = fin;
       im.onerror = fin;
@@ -1414,6 +1449,41 @@
     }
     idle(step, { timeout: 1200 });
   }
+  /* 后台低频预热各单元首屏缩略图：用 fetch(priority=low) 让 Service Worker 缓存，
+     切到该单元时图片直接命中缓存；1 并发、间隔 500ms，交互/切单元时暂停，不抢当前页带宽 */
+  var thumbWarm = { stopped: false, running: false, pausedUntil: 0, queue: [], timer: null };
+  function pauseThumbWarm(ms) {
+    thumbWarm.pausedUntil = Date.now() + ms;
+    clearTimeout(thumbWarm.timer);
+  }
+  function startThumbWarm() {
+    if (thumbWarm.running || thumbWarm.stopped || !window.fetch) return;
+    var conn = navigator.connection;
+    if (conn && (conn.saveData || /2g/.test(conn.effectiveType || "") || conn.effectiveType === "3g")) return;
+    var urls = [];
+    DATA.units.forEach(function (u) {
+      if (u.id === unitId) return;
+      u.groups.reduce(function (a, g) { return a.concat(g.items); }, []).slice(0, 8).forEach(function (it) {
+        urls.push(DATA.imageBase + "thumb/" + it.id + ".webp");
+      });
+    });
+    if (!urls.length) return;
+    thumbWarm.queue = urls;
+    thumbWarm.running = true;
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 40; } }); }, 500); };
+    function step() {
+      if (thumbWarm.stopped || !thumbWarm.queue.length) { thumbWarm.running = false; return; }
+      if (document.hidden || warmInteracting || Date.now() < thumbWarm.pausedUntil) {
+        thumbWarm.timer = setTimeout(function () { idle(step, { timeout: 1200 }); }, 600);
+        return;
+      }
+      var opt = {}; try { opt.priority = "low"; } catch (e) {}
+      fetch(thumbWarm.queue.shift(), opt).catch(function () {});
+      thumbWarm.timer = setTimeout(function () { idle(step, { timeout: 1200 }); }, 500);
+    }
+    idle(step, { timeout: 1500 });
+  }
+  window.addEventListener("pagehide", function () { thumbWarm.stopped = true; });
   /* 后台空闲预热：逐个单元预先构建 sections DOM 缓存（detach 状态，不挂载/不布局），
      让首次切到任意单元也直接命中缓存，不再卡在 innerHTML 全量构建。
      - 首屏稳定后（load + 延时）才启动，避免抢占首次渲染主线程导致首屏慢。
@@ -1455,7 +1525,17 @@
     var start = function () { warmSectionsIdle(); };
     setTimeout(start, 1800);
     setTimeout(function () { prefetchUnitCovers(); }, 1800);
+    /* 等 SW 激活后再预热，避免与 SW 首次安装预缓存抢带宽；没有 SW 时直接走 HTTP 缓存 */
+    if ("serviceWorker" in navigator && navigator.serviceWorker.ready) {
+      navigator.serviceWorker.ready.then(function () { setTimeout(startThumbWarm, 2200); }).catch(function () {});
+    } else {
+      setTimeout(startThumbWarm, 2600);
+    }
   })();
+  /* 直接访问整理卷时也注册 SW，让图片/页面命中离线缓存 */
+  if ("serviceWorker" in navigator) {
+    try { navigator.serviceWorker.register("../sw.js").catch(function () {}); } catch (e) {}
+  }
 })();
 </script>
 </body>
