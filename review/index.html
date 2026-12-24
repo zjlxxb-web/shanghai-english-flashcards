@@ -810,10 +810,11 @@
       (eager ? 'eager' : 'lazy') + '" decoding="async"' +
       (high ? ' fetchpriority="high"' : '') + ' />';
   }
+  var FULL_VER = "?v=2"; /* 单卡 720 大图重压缩版本，换版本号即可让 SW 缓存失效 */
   function singleImgTag(item, eager, high) {
     /* 单卡首屏先用 320px 缩略图（多卡视图通常已缓存）秒出，720px 大图由后台渐进升级替换 */
     return '<img src="' + DATA.imageBase + 'thumb/' + item.id + '.webp" data-full="' +
-      DATA.imageBase + 'webp/' + item.id + '.webp" alt="' + esc(item.en) + '" loading="' +
+      DATA.imageBase + 'webp/' + item.id + '.webp' + FULL_VER + '" alt="' + esc(item.en) + '" loading="' +
       (eager ? 'eager' : 'lazy') + '" decoding="async"' +
       (high ? ' fetchpriority="high"' : '') + ' />';
   }
@@ -1014,7 +1015,7 @@
     if (!pic) {
       pic = new Image();
       pic.decoding = "async";
-      pic.src = DATA.imageBase + "webp/" + id + ".webp";
+      pic.src = DATA.imageBase + "webp/" + id + ".webp" + FULL_VER;
       imgPool[id] = pic;
     }
     return pic;
@@ -1464,7 +1465,7 @@
       if (u.id === unitId || coverPrefetched[u.id]) return;
       coverPrefetched[u.id] = 1;
       u.groups.reduce(function (a, g) { return a.concat(g.items); }, []).slice(0, 1).forEach(function (it) {
-        urls.push(DATA.imageBase + "webp/" + it.id + ".webp");
+        urls.push(DATA.imageBase + "webp/" + it.id + ".webp" + FULL_VER);
       });
     });
     if (!urls.length) return;
