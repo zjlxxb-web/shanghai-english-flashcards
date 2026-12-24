@@ -259,18 +259,16 @@
         idle(step, { timeout: 1000 });
         window.__prefetchPacks(style, currentIdx);
       }
-      /* 切单元/切风格时预热 grid 单元打包图（1 个请求代替 6~9 张场景图），low 优先级串行、最多 3 个 */
+      /* 切单元/切风格时预热 grid 单元打包图（1 个请求代替 6~9 张场景图），low 优先级串行、相邻单元优先最多 5 个 */
       window.__prefetchPacks = function (st, unit) {
         var conn = navigator.connection || {};
         if (conn.saveData || /2g/.test(conn.effectiveType || "") || conn.effectiveType === "3g") return;
         var c = newCtrl();
         var units = window.lessons || [];
-        var order = [];
-        if (Number.isInteger(unit) && units[unit]) order.push(unit);
-        for (var i = 1; i < units.length && order.length < 3; i++) {
-          var k = (Number.isInteger(unit) ? unit : 0) + i;
-          if (k >= 0 && k < units.length && order.indexOf(k) < 0) order.push(k);
-        }
+        var order = [], base = Number.isInteger(unit) ? unit : 0;
+        [base, base + 1, base - 1, base + 2, base - 2].forEach(function (k) {
+          if (k >= 0 && k < units.length && order.length < 5 && order.indexOf(k) < 0) order.push(k);
+        });
         var qi = 0;
         function step() {
           if (c.signal.aborted || qi >= order.length || document.hidden) return;
