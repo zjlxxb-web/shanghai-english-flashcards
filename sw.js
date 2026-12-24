@@ -1,6 +1,6 @@
 // Service Worker for 沪教英语闪卡
 // 策略：核心资源预缓存；图片等运行时用 stale-while-revalidate
-const CACHE = "shanghai-flashcards-v61";
+const CACHE = "shanghai-flashcards-v62";
 // U1 口语发音（小文件）首次安装即预缓存，保证首次点击秒播
 const AUDIO_VER = "?v=47";
 const AUDIO = ["morning","afternoon","evening","good-morning","good-afternoon","good-evening","hello","fine","goodbye","thank-you","the-first-day","how-are-you","good-evening-dad","good-afternoon-class","im-fine-thank-you"]

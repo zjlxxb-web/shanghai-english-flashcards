@@ -204,12 +204,30 @@
     }
     // 首屏所有卡片加载完成后，延迟预取下一个单元图片（不影响首屏和后续切换）
     window.addEventListener("load", function () {
+      var prefetchCtrl = null;
+      function stopPrefetch() {
+        if (prefetchCtrl) { try { prefetchCtrl.abort(); } catch (e) {} prefetchCtrl = null; }
+      }
+      // 用户开始交互或离开页面时立即中止后台预热，把带宽让给当前操作
+      ["pointerdown", "touchstart", "keydown", "wheel"].forEach(function (evt) {
+        window.addEventListener(evt, stopPrefetch, { passive: true, capture: true });
+      });
+      window.addEventListener("pagehide", stopPrefetch);
+      document.querySelectorAll('a[href^="speaking-page"], a[href^="review"], a[href^="credits"]').forEach(function (a) {
+        ["pointerdown", "touchstart", "click"].forEach(function (evt) {
+          a.addEventListener(evt, stopPrefetch, { passive: true });
+        });
+      });
       function startPrefetch() {
         var style = document.getElementById("style-select") ? document.getElementById("style-select").value : "textbook";
         var conn = navigator.connection || {};
         if (conn.saveData || /2g/.test(conn.effectiveType || "") || conn.effectiveType === "3g") return;
-        fetch("assets/navigation-readable/" + style + ".bin", { priority: "low", mode: "same-origin" }).catch(function () {});
-        // 逐单元预取每课开头 2 张卡片图（low 优先级、空闲时段分批），切换单元时首屏图片直接从缓存出
+        var ctrl = new AbortController();
+        prefetchCtrl = ctrl;
+        fetch("assets/navigation-readable/" + style + ".bin", { priority: "low", mode: "same-origin", signal: ctrl.signal }).catch(function () {});
+        // 逐单元预取每课第一张卡片图（low 优先级、空闲时段分批），切换单元时首屏图片直接从缓存出
+        // 版本参数必须与 app.js 的 le() 一致，否则预热的是另一份 URL，缓存永远不会命中
+        var iv = style === "cute" ? "?v=5" : "?v=4";
         var lessons = window.lessons || [];
         var seen = {}, queue = [];
         var currentIdx = 1;
@@ -227,10 +245,15 @@
         var idle = window.requestIdleCallback || function (f) { return setTimeout(function () { f({ timeRemaining: function () { return 20; } }); }, 250); };
         var qi = 0;
         function step() {
-          if (qi >= queue.length) return;
+          if (ctrl.signal.aborted || qi >= queue.length || document.hidden) return;
           var key = queue[qi++];
-          fetch("assets/scenes-card-lite/" + key + ".avif", { priority: "low", mode: "same-origin" }).catch(function () {});
-          idle(step, { timeout: 800 });
+          /* 串行、低优先级：慢网下避免一次发出 10 个请求抢当前页带宽 */
+          fetch("assets/scenes-card-lite/" + key + ".avif" + iv, { priority: "low", mode: "same-origin", signal: ctrl.signal })
+            .catch(function () {})
+            .then(function () {
+              if (ctrl.signal.aborted) return;
+              setTimeout(function () { idle(step, { timeout: 800 }); }, 400);
+            });
         }
         idle(step, { timeout: 1000 });
       }
