@@ -17,7 +17,7 @@ const CORE = [
   "./critical.js?v=5",
   "./app.js?v=54",
   "./review/",
-  "./review-data.js",
+  "./review-data.js?v=2",
   "./credits.html"
 ];
 
