@@ -12,10 +12,10 @@ const IMG = ["look-morning","look-afternoon","look-evening","look-gm","look-ga",
 const CORE = [
   "./",
   "./speaking-page/",
-  "./style.css?v=20",
+  "./style.css?v=21",
   "./words.js?v=10",
   "./critical.js?v=5",
-  "./app.js?v=51",
+  "./app.js?v=52",
   "./review/",
   "./review-data.js",
   "./credits.html"
