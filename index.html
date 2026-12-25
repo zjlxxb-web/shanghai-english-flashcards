@@ -71,7 +71,7 @@
   </style>
   <script src="words.js?v=10" defer></script>
   <script src="critical.js?v=5" defer></script>
-  <script src="app.js?v=53" defer></script>
+  <script src="app.js?v=54" defer></script>
 </head>
 <body>
   <header class="top">
@@ -275,7 +275,7 @@
         function step() {
           if (c.signal.aborted || qi >= order.length || document.hidden) return;
           var u = order[qi++];
-          fetch("assets/scenes-grid-packs/" + st + "/" + u + ".webp.bin" + (st === "chinese" && u === 10 ? "?v=3" : ""), { priority: "low", mode: "same-origin", signal: c.signal })
+          fetch("assets/scenes-grid-packs/" + st + "/" + u + ".webp.bin" + (st === "chinese" && u === 10 ? "?v=4" : ""), { priority: "low", mode: "same-origin", signal: c.signal })
             .catch(function () {}).then(function () { if (!c.signal.aborted) setTimeout(step, 600); });
         }
         step();
