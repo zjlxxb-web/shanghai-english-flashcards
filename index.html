@@ -236,7 +236,9 @@
         lessons.forEach(function (ls, idx) {
           var words = ls[5] || [];
           for (var i = 0; i < Math.min(1, words.length); i++) {
-            var k = style + "/" + words[i][0];
+            /* 与 app.js 的 fe() 保持一致：词里的空格/标点要转成 slug，否则会请求 fly%20away.avif 这类 404 */
+            var slug = String(words[i][0]).toLowerCase().replace(/[^a-z ]/g, "").trim().replace(/ +/g, "-");
+            var k = style + "/" + slug;
             if (seen[k]) continue;
             seen[k] = 1;
             if (idx === currentIdx) continue;
