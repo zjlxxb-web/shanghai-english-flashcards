@@ -801,10 +801,19 @@
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   }
+  /* 词组配图勘误：仅对这些换图条目加版本参数失效 SW 缓存，避免 bump 全站 CACHE */
+  var IMG_FIX = {
+    "u4-p02": "?v=3",
+    "u6-p01": "?v=3", "u6-p02": "?v=3", "u6-p03": "?v=3", "u6-p04": "?v=3", "u6-p05": "?v=3",
+    "u6-p06": "?v=3", "u6-p07": "?v=3", "u6-p08": "?v=3", "u6-p09": "?v=3",
+    "u7-p01": "?v=3", "u7-p02": "?v=3", "u7-p03": "?v=3", "u7-p04": "?v=3", "u7-p05": "?v=3",
+    "u7-p06": "?v=3", "u7-p07": "?v=3", "u7-p08": "?v=3"
+  };
+  function imgVer(id) { return IMG_FIX[id] || ""; }
   function imgTag(item, eager, thumb, high) {
     var base = DATA.imageBase;
     /* 多卡网格用 320px 缩略图（卡片仅 ~286px，解码面积省 84%）；单卡滑动用 720px 大图 */
-    var webp = (thumb ? "thumb/" : "webp/") + item.id + ".webp";
+    var webp = (thumb ? "thumb/" : "webp/") + item.id + ".webp" + imgVer(item.id);
     /* 只保留 webp（modern browsers 全支持），不再输出 png 兜底 */
     return '<img src="' + base + webp + '" alt="' + esc(item.en) + '" loading="' +
       (eager ? 'eager' : 'lazy') + '" decoding="async"' +
@@ -813,8 +822,9 @@
   var FULL_VER = "?v=2"; /* 单卡 720 大图重压缩版本，换版本号即可让 SW 缓存失效 */
   function singleImgTag(item, eager, high) {
     /* 单卡首屏先用 320px 缩略图（多卡视图通常已缓存）秒出，720px 大图由后台渐进升级替换 */
-    return '<img src="' + DATA.imageBase + 'thumb/' + item.id + '.webp" data-full="' +
-      DATA.imageBase + 'webp/' + item.id + '.webp' + FULL_VER + '" alt="' + esc(item.en) + '" loading="' +
+    var v = IMG_FIX[item.id] || FULL_VER;
+    return '<img src="' + DATA.imageBase + 'thumb/' + item.id + '.webp' + imgVer(item.id) + '" data-full="' +
+      DATA.imageBase + 'webp/' + item.id + '.webp' + v + '" alt="' + esc(item.en) + '" loading="' +
       (eager ? 'eager' : 'lazy') + '" decoding="async"' +
       (high ? ' fetchpriority="high"' : '') + ' />';
   }
@@ -1015,7 +1025,7 @@
     if (!pic) {
       pic = new Image();
       pic.decoding = "async";
-      pic.src = DATA.imageBase + "webp/" + id + ".webp" + FULL_VER;
+      pic.src = DATA.imageBase + "webp/" + id + ".webp" + (IMG_FIX[id] || FULL_VER);
       imgPool[id] = pic;
     }
     return pic;
@@ -1465,7 +1475,7 @@
       if (u.id === unitId || coverPrefetched[u.id]) return;
       coverPrefetched[u.id] = 1;
       u.groups.reduce(function (a, g) { return a.concat(g.items); }, []).slice(0, 1).forEach(function (it) {
-        urls.push(DATA.imageBase + "webp/" + it.id + ".webp" + FULL_VER);
+        urls.push(DATA.imageBase + "webp/" + it.id + ".webp" + (IMG_FIX[it.id] || FULL_VER));
       });
     });
     if (!urls.length) return;
@@ -1509,7 +1519,7 @@
     DATA.units.forEach(function (u) {
       if (u.id === unitId) return;
       u.groups.reduce(function (a, g) { return a.concat(g.items); }, []).slice(0, 8).forEach(function (it) {
-        urls.push(DATA.imageBase + "thumb/" + it.id + ".webp");
+        urls.push(DATA.imageBase + "thumb/" + it.id + ".webp" + imgVer(it.id));
       });
     });
     if (!urls.length) return;
